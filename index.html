@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Robot Harness · 机器人技能开发框架与技术指南</title>
-  <meta name="description" content="了解 Robot Harness 如何描述机器人硬件、技能接口和现场条件，借助任务编排、离线校验和真机验收复用已有技能。">
+  <title>Robot Harness · sudo 机器人技能开发指南</title>
+  <meta name="description" content="了解 Robot Harness 如何描述 sudo 机器人的硬件、技能接口和现场条件，借助任务编排、离线校验和真机验收复用已有技能。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/">
-  <meta property="og:title" content="Robot Harness · 机器人技能开发框架与技术指南">
-  <meta property="og:description" content="了解机器人档案、技能卡、任务编排和真机验收如何帮助开发者复用已有能力。">
+  <meta property="og:title" content="Robot Harness · sudo 机器人技能开发指南">
+  <meta property="og:description" content="从 sudo 双臂移动机器人的硬件档案到技能卡，了解如何复用动作、编排任务和验证实物。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guiliangz.github.io/robot-harness-guide/">
-  <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/mobile-manipulator.png">
+  <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/sudo-mobile.png">
+  <meta property="og:image:alt" content="参考 sudo 双臂移动机器人外观生成的 AI 示意图">
   <meta property="og:locale" content="zh_CN">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="guide.js" defer></script>
   <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.card-controls,.profile-select{display:none}.profiles{display:block}.profile-data article[hidden],.cards article[hidden]{display:block}</style></noscript>
@@ -36,7 +37,7 @@
 </svg>
 <header class="header">
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">Robot Harness</a>
+    <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
     <nav id="nav" aria-label="页面导航">
       <a href="#workflow">系统架构</a><a href="#profile">机器人档案</a><a href="#example">技能开发</a><a href="#start">快速上手</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
     </nav>
@@ -49,21 +50,33 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="title">
     <div class="intro">
-      <div class="eyebrow"><span></span> ROBOTICS DEVELOPER TOOLKIT</div>
+      <div class="eyebrow"><span></span> DUAL-ARM MOBILE ROBOT</div>
       <h1 id="title">Robot Harness</h1>
-      <p class="lead">让 AI 读懂机器人，复用已有技能</p>
-      <p class="summary">这套开发工具把每台机器的硬件约束、技能接口和验收条件写进手册。Codex 和 Claude Code 据此组合已有动作，找出需要补写和验证的部分。</p>
+      <p class="lead">为 sudo 机器人开发可复用技能</p>
+      <p class="summary">从双臂、夹爪到底盘，Robot Harness 把每台机器的硬件约束、技能接口和验收条件写进手册。Codex 与 Claude Code 据此组合已有动作，找出需要开发和验证的部分。</p>
       <div class="actions">
         <a class="btn primary" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>探索机器人档案</a>
         <a class="btn" href="#start"><svg aria-hidden="true"><use href="#i-terminal"/></svg>快速上手</a>
       </div>
     </div>
     <figure class="hero-art">
-      <img src="assets/mobile-manipulator.png" width="1402" height="1122" alt="双臂移动机器人的概念图，点选相机、机械臂、夹爪或底盘查看档案" fetchpriority="high">
-      <a href="#profile" data-jump="1" class="part vision" aria-label="查看相机与感知输入">相机</a>
+      <div class="robot-figure">
+      <img src="assets/sudo-mobile.png" width="1402" height="1122" alt="参考 sudo 实机外观生成的双臂移动机器人示意图。上方为相机和双臂，下方是升降导轨和移动底盘。" fetchpriority="high">
+      <img class="chest-mark" src="assets/sudo.svg" width="84" height="24" alt="">
+      <svg class="leader-lines" viewBox="0 0 1402 1122" aria-hidden="true">
+        <g class="wire camera-wire"><path d="M756 68H1270"/><circle cx="756" cy="68" r="9"/></g>
+        <g class="wire arm-wire"><path d="M480 125L428 72H133"/><circle cx="480" cy="125" r="9"/></g>
+        <g class="wire grip-wire"><path d="M933 513L986 568H1270"/><circle cx="933" cy="513" r="9"/></g>
+        <g class="wire rail-wire"><path d="M657 683H142"/><circle cx="657" cy="683" r="9"/></g>
+        <g class="wire base-wire"><path d="M901 883H1270"/><circle cx="901" cy="883" r="9"/></g>
+      </svg>
+      <a href="#profile" data-jump="1" class="part vision" aria-label="查看相机与感知输入">双目相机</a>
       <a href="#profile" data-jump="0" class="part arm" aria-label="查看机械臂与坐标系">机械臂</a>
       <a href="#profile" data-jump="2" class="part grip" aria-label="查看夹爪与力反馈">夹爪</a>
-      <a href="#profile" data-jump="3" class="part base" aria-label="查看底盘与作业环境">底盘</a>
+      <a href="#profile" data-jump="0" class="part rail" aria-label="查看升降导轨与坐标系">升降导轨</a>
+      <a href="#profile" data-jump="3" class="part base" aria-label="查看底盘与作业环境">移动底盘</a>
+      </div>
+      <figcaption><a href="https://www.sudo.ai/zh/bothaus">sudo 实机参考</a><span aria-hidden="true">·</span> AI 示意图，点选部件查看档案</figcaption>
     </figure>
   </section>
 
@@ -92,8 +105,8 @@
 
   <section id="profile" class="wrap chapter">
     <div class="eyebrow"><span></span> ROBOT KNOWLEDGE BASE</div>
-    <h2>机器人档案里有什么？</h2>
-    <p class="dek">开发者把硬件、技能和验证记录写进结构化事实库。工具按通用规则、机型、单机和技能整理成手册。AI 先读近期变动与必读页，需要某个动作时，再查对应的技能卡。</p>
+    <h2>sudo 机器人档案里有什么？</h2>
+    <p class="dek">开发者把 sudo 机器人的硬件、技能和验证记录写进结构化事实库。工具按通用规则、机型、单机和技能整理成手册。AI 先读近期变动与必读页，需要某个动作时，再查对应的技能卡。</p>
     <div id="profiles" class="profiles">
       <div class="profile-select" role="group" aria-label="选择档案类别">
         <button data-profile="0" aria-pressed="true" aria-controls="profile-0">机械结构与坐标系</button>
@@ -282,10 +295,12 @@
   </div></section>
 </main>
 <footer class="wrap footer">
-  <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Robot Harness</a>
+  <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
   <a class="offline" download href="https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip">下载指南 ZIP</a>
+  <a href="https://www.sudo.ai/zh">sudo robotics 官网</a>
   <a href="https://github.com/GuiliangZ/robot-harness-guide">网页源码</a>
   <a href="#top">回到顶部</a>
+  <small class="attribution">GuiliangZ 的项目指南 · 机器人外观参考 <a href="https://www.sudo.ai/zh/blog/sudo-r1">sudo 公开演示</a>，具体配置以目标机为准。</small>
 </footer>
 <div class="sr-only" id="notice" aria-live="polite"></div>
 </body>
