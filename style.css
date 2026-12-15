@@ -20,17 +20,17 @@ svg{width:1.28em;height:1.28em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .skip:focus{position:fixed;top:.5rem;left:.5rem;z-index:60;background:white;padding:.5rem}
 .wrap{width:min(86.6%,74rem);margin-inline:auto}
 .header{position:sticky;top:0;background:#fffffff5;backdrop-filter:blur(16px);z-index:20;border-bottom:1px solid #e9eaeb}
-.bar,.brand,.bar-tools,.github,nav,.actions,.btn,.eyebrow,.section-heading,.flow button,.terminal-head,.copy,.footer{display:flex;align-items:center}
+.bar,.brand,.bar-tools,.gitlab,nav,.actions,.btn,.eyebrow,.section-heading,.flow button,.terminal-head,.copy,.footer{display:flex;align-items:center}
 .bar{height:var(--head);justify-content:space-between;gap:1.25rem}
 .brand{font:700 1.27rem/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap;gap:.64rem}
 .brand img{width:5.25rem}
 nav{gap:clamp(1.55rem,3.2vw,3.35rem)}
-nav a,.github{font-size:.925rem;font-weight:550;color:#34455e;position:relative;white-space:nowrap}
+nav a,.gitlab{font-size:.925rem;font-weight:550;color:#34455e;position:relative;white-space:nowrap}
 nav a:hover,nav a[aria-current],.footer a:hover{color:var(--accent-text)}
 nav a[aria-current]::after{content:"";position:absolute;bottom:-.62rem;background:var(--accent);height:2px;left:0;right:0}
-.github{gap:.55rem;line-height:1.5;font-family:Arial,sans-serif;font-weight:600;color:var(--ink);border:1px solid #d9dcde;padding:.52rem .94rem;border-radius:.55rem}
-.github svg{width:1.22rem;height:1.22rem}
-.github:hover,.btn:not(.primary):hover{border-color:#a6abae;background:#f7f8f9}
+.gitlab{gap:.55rem;line-height:1.5;font-family:Arial,sans-serif;font-weight:600;color:var(--ink);border:1px solid #d9dcde;padding:.52rem .94rem;border-radius:.55rem}
+.gitlab svg{width:1.22rem;height:1.22rem}
+.gitlab:hover,.btn:not(.primary):hover{border-color:#a6abae;background:#f7f8f9}
 #menu{display:none}
 .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-block:clamp(2.5rem,4.15vw,4.1rem) clamp(2.3rem,3.25vw,3.6rem)}
 .intro{z-index:1;position:relative;min-width:0}
@@ -141,7 +141,7 @@ details[open] summary:after{background:linear-gradient(var(--accent) 0 0) center
   #menu{display:grid;place-items:center;margin-right:-.5rem;width:2.8rem;height:2.8rem}
   #menu svg{width:1.4rem;height:1.4rem}
   .bar-tools{gap:1.12rem}
-  .github{border:0;padding:.48rem}
+  .gitlab{border:0;padding:.48rem}
   .hero{grid-template-columns:55fr 45fr;padding-block:3.55rem}
   .hero-art{width:110%;margin-left:-4%}
   h1{font-size:7vw}
@@ -165,8 +165,8 @@ details[open] summary:after{background:linear-gradient(var(--accent) 0 0) center
   :root{--head:3.9rem}
   .wrap{width:88.4%}
   .bar-tools{gap:.5rem}
-  .github span{display:none}
-  .github svg{width:1.37rem;height:1.37rem}
+  .gitlab span{display:none}
+  .gitlab svg{width:1.37rem;height:1.37rem}
   .hero{display:flex;flex-direction:column;padding-block:3.1rem 1.65rem;gap:1.85rem;align-items:stretch}
   .hero-art{width:min(100%,27rem);margin-inline:auto}
   .eyebrow{font-size:.78rem}
@@ -397,8 +397,8 @@ dt:after{content:"";position:absolute;top:-1px;right:-1.7rem;width:1.7rem;height
   .header .brand img{width:4.35rem}
   .bar{gap:.9rem}
   nav{gap:1.04rem}
-  .github{padding:.47rem .65rem}
-  nav a,.github{font-size:.9rem}
+  .gitlab{padding:.47rem .65rem}
+  nav a,.gitlab{font-size:.9rem}
 }
 @media(max-width:57rem){
   .hero-art{width:110%;margin-left:-5%}
