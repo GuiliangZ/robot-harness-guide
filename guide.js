@@ -46,10 +46,10 @@ currentSection();
 const output = one('#flow-output');
 const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
-  ['这台机器人做过什么？', '知识库把每台机器的能力、操作限制和历史记录整理成手册。先区分真机做过的动作、仅有代码的节点，以及从别的机器借来的经验。'],
-  ['现有动作能拼成流程吗？', '用 talk2dag 把识别、抓取、放下等动作按顺序连起来。先校验流程，再用本地假机器人试跑，找出缺少的节点。'],
-  ['动作到底做成了吗？', 'robot-dev 检查授权、占用和状态后，才允许提交真机任务。每一步都核对读数和现场画面。程序返回成功，仍需确认物体的位置和姿态。'],
-  ['下次怎样重复这个任务？', '先把流程和运行条件存成草稿，记录每次实物结果。满足转正条件并由你确认后，可以按固定流程复用。新发现的限制也要写回手册。']
+  ['harness_kb · 找到可信依据', '根据任务选择机器手册与技能卡，区分可用节点、未核实的代码行为和本机实测记录。得到可复用的动作、前置条件和待验证清单。'],
+  ['talk2dag · 定义先后关系', '用节点连接识别、匹配、导航和抓取。提交前检查参数与上下游输入是否匹配，再通过试编译、预检或本地假机器人检查流程。'],
+  ['robot-dev · 读取并执行', 'AI 通过工具箱检查授权、占用和保护状态，向任务服务提交合规的流程。底层机器人执行动作，工具按单号跟踪事件，并取回新的状态和图像。'],
+  ['技能包 · 固化已验证的流程', '把流程、运行时变量、设备前提、验收方法和运行记录一起保存。用户根据实物标记结果。得到确认并满足转正条件后，可按固定步骤重复运行。']
 ];
 function bindGroup(selector, change) {
   const choices = all(selector);
@@ -68,7 +68,17 @@ function bindGroup(selector, change) {
       activate(next);
     });
   });
+  return activate;
 }
+const selectProfile = bindGroup('[data-profile]', index => {
+  all('.profile-data article').forEach((el, i) => { el.hidden = i !== index; });
+});
+all('[data-jump]').forEach(link => link.addEventListener('click', () => {
+  selectProfile(Number(link.dataset.jump));
+}));
+bindGroup('[data-skill]', index => {
+  all('.cards article').forEach((el, i) => { el.hidden = i !== index; });
+});
 bindGroup('[data-flow]', index => {
   output.querySelector('h3').textContent = flowText[index][0];
   output.querySelector('p').textContent = flowText[index][1];

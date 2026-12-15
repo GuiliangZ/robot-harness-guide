@@ -1,8 +1,8 @@
-# Robot Harness 使用指南
+# Robot Harness 技术指南
 
 [打开在线指南](https://guiliangz.github.io/robot-harness-guide/) · [下载离线版 ZIP](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
 
-这份中文交互指南介绍如何用 Codex 或 Claude Code 查阅机器人手册、编排任务、分段验证，并把经过确认的流程保存为技能包。叠纸杯案例展示了如何区分现有动作、缺少的流程节点、新动作开发和模型训练。
+这份中文交互指南介绍如何用 Codex 或 Claude Code 查阅机器人手册、编排任务、分段验证，并把经过确认的流程保存为技能包。通过可点选的机器人结构图、六类档案、三张技能卡和任务改造示意，了解硬件约束、接口复用、异常排查与真机验收。
 
 ## 阅读方式
 
@@ -15,7 +15,7 @@
 - `index.html` 保存指南正文和可复制的对话示例。
 - `style.css` 处理桌面、手机和打印版式。
 - `guide.js` 处理导航、流程切换、上手步骤和复制操作。
-- `assets/` 保存标记、机械臂概念图和叠杯对位线稿。首图由 AI 生成，图中设备不对应特定真机。
+- `assets/` 保存标记、双臂移动机器人概念图。首图由 AI 生成，图中设备不对应特定真机。
 - `downloads/robot-harness-guide.zip` 是独立离线包，仅收录文档与站点文件。
 
 静态托管直接从仓库根目录发布。更新离线包时，在仓库根目录执行以下命令。

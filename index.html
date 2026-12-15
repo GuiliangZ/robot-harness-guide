@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Robot Harness · 机器人技能开发与使用指南</title>
-  <meta name="description" content="从一句任务描述到可复用的机器人技能。用叠纸杯案例了解 Robot Harness 怎样查手册、编排动作、验证结果，以及何时需要新技能或重新训练。">
+  <title>Robot Harness · 机器人技能开发框架与技术指南</title>
+  <meta name="description" content="了解 Robot Harness 如何描述机器人硬件、技能接口和现场条件，借助任务编排、离线校验和真机验收复用已有技能。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/">
-  <meta property="og:title" content="Robot Harness · 机器人技能开发与使用指南">
-  <meta property="og:description" content="用一对纸杯，看懂机器人任务如何拆解、验证和复用。">
+  <meta property="og:title" content="Robot Harness · 机器人技能开发框架与技术指南">
+  <meta property="og:description" content="了解机器人档案、技能卡、任务编排和真机验收如何帮助开发者复用已有能力。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guiliangz.github.io/robot-harness-guide/">
-  <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/robot-cups.png">
+  <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/mobile-manipulator.png">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="guide.js" defer></script>
-  <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter{display:none}</style></noscript>
+  <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.card-controls,.profile-select{display:none}.profiles{display:block}.profile-data article[hidden],.cards article[hidden]{display:block}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -25,7 +25,6 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2.2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 32 32"><path d="M9 25H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H15l-6 4v-4Z"/><path d="M10 12h12M10 17h8"/></symbol>
@@ -39,7 +38,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">Robot Harness</a>
     <nav id="nav" aria-label="页面导航">
-      <a href="#workflow">工作原理</a><a href="#start">快速上手</a><a href="#example">叠杯案例</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
+      <a href="#workflow">系统架构</a><a href="#profile">机器人档案</a><a href="#example">技能开发</a><a href="#start">快速上手</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
     </nav>
     <div class="bar-tools">
       <a class="github" aria-label="在 GitHub 查看指南网页源码" href="https://github.com/GuiliangZ/robot-harness-guide"><svg aria-hidden="true"><use href="#i-git"/></svg><span>GitHub</span></a>
@@ -50,41 +49,156 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="title">
     <div class="intro">
-      <div class="eyebrow"><span></span> ROBOTICS FIELD GUIDE</div>
+      <div class="eyebrow"><span></span> ROBOTICS DEVELOPER TOOLKIT</div>
       <h1 id="title">Robot Harness</h1>
-      <p class="lead">把一句话变成可复用的机器人技能</p>
-      <p class="summary">这是一套给 Codex 和 Claude Code 用的机器人开发工具。你用自然语言描述任务，AI 查手册、编排动作，用读数和现场照片核对结果，再把流程保存为技能包。</p>
+      <p class="lead">让 AI 读懂机器人，复用已有技能</p>
+      <p class="summary">这套开发工具把每台机器的硬件约束、技能接口和验收条件写进手册。Codex 和 Claude Code 据此组合已有动作，找出需要补写和验证的部分。</p>
       <div class="actions">
-        <a class="btn primary" href="#start"><svg aria-hidden="true"><use href="#i-terminal"/></svg>快速上手</a>
-        <a class="btn" href="#example"><svg aria-hidden="true"><use href="#i-box"/></svg>看叠杯案例</a>
+        <a class="btn primary" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>探索机器人档案</a>
+        <a class="btn" href="#start"><svg aria-hidden="true"><use href="#i-terminal"/></svg>快速上手</a>
       </div>
     </div>
     <figure class="hero-art">
-      <img src="assets/robot-cups.png" width="1402" height="1122" alt="概念示意图，机械臂夹着橙色纸杯，对准下方白色纸杯的杯口" fetchpriority="high">
+      <img src="assets/mobile-manipulator.png" width="1402" height="1122" alt="双臂移动机器人的概念图，点选相机、机械臂、夹爪或底盘查看档案" fetchpriority="high">
+      <a href="#profile" data-jump="1" class="part vision" aria-label="查看相机与感知输入">相机</a>
+      <a href="#profile" data-jump="0" class="part arm" aria-label="查看机械臂与坐标系">机械臂</a>
+      <a href="#profile" data-jump="2" class="part grip" aria-label="查看夹爪与力反馈">夹爪</a>
+      <a href="#profile" data-jump="3" class="part base" aria-label="查看底盘与作业环境">底盘</a>
     </figure>
   </section>
 
   <section id="workflow" class="workflow band">
     <div class="wrap">
-      <div class="section-heading"><h2>工作原理</h2><span class="hint">选择环节，查看它解决的问题</span></div>
+      <div class="section-heading"><h2>系统架构</h2><span class="hint">点选模块，查看数据怎样传递</span></div>
       <div class="flow" role="group" aria-label="任务执行流程">
-        <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>描述任务</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>查阅手册</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>编排动作</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>执行验证</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>保存技能</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>任务定义</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>知识检索</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>流程编排</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>受控执行</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>技能复用</span></button>
       </div>
       <div id="flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
-        <h3>先说清楚，怎样才算成功？</h3>
-        <p>在 Codex 或 Claude Code 里指定机器人、任务和验收人。比如叠杯，要看到橙杯进入白杯、松手后两只杯子都站稳，才算完成。</p>
+        <h3>Codex / Claude Code · 定义任务</h3>
+        <p>把自然语言整理成任务描述，明确目标机器、操作对象、验收人和成功条件。只有到现场才知道的目标框、目的地等信息，保留为运行时填写的变量。</p>
+      </div>
+      <div class="architecture">
+        <div><code>harness_kb</code><p>校验 YAML 格式的事实记录，生成 Markdown 手册、机型差异页和技能卡。</p></div>
+        <div><code>talk2dag</code><p>把动作表示成有向无环图（DAG）。节点描述动作，连线约定执行顺序。</p></div>
+        <div><code>robot-dev</code><p>通过 MCP 或命令行提供读状态、试流程、提交、跟踪、停止和保存等操作。</p></div>
       </div>
       <noscript>知识库记录每台机器的能力和限制。talk2dag 接收动作流程，robot-dev 负责受控操作。用读数和照片核实结果，再把验证过的流程存成技能包。启用 JavaScript 可切换步骤和复制示例。</noscript>
     </div>
   </section>
 
+  <section id="profile" class="wrap chapter">
+    <div class="eyebrow"><span></span> ROBOT KNOWLEDGE BASE</div>
+    <h2>机器人档案里有什么？</h2>
+    <p class="dek">开发者把硬件、技能和验证记录写进结构化事实库。工具按通用规则、机型、单机和技能整理成手册。AI 先读近期变动与必读页，需要某个动作时，再查对应的技能卡。</p>
+    <div id="profiles" class="profiles">
+      <div class="profile-select" role="group" aria-label="选择档案类别">
+        <button data-profile="0" aria-pressed="true" aria-controls="profile-0">机械结构与坐标系</button>
+        <button data-profile="1" aria-pressed="false" aria-controls="profile-1">相机与感知输入</button>
+        <button data-profile="2" aria-pressed="false" aria-controls="profile-2">夹爪与力反馈</button>
+        <button data-profile="3" aria-pressed="false" aria-controls="profile-3">底盘与作业环境</button>
+        <button data-profile="4" aria-pressed="false" aria-controls="profile-4">技能接口与版本</button>
+        <button data-profile="5" aria-pressed="false" aria-controls="profile-5">运行状态与异常</button>
+      </div>
+      <div class="profile-data" aria-live="polite">
+        <article id="profile-0">
+          <div class="data-kicker">MOTION <span>机械臂 · 腰部 · 升降导轨</span></div>
+          <h3>手臂够不到时，该先调什么？</h3>
+          <dl><dt>手册记录</dt><dd>关节和导轨的方向、可用范围、标定姿态，以及工具中心点（TCP）和夹爪触觉中心的坐标关系。</dd>
+          <dt>现场核对</dt><dd>读回关节角、末端位姿、导轨和腰的位置。确认移动命令与读数使用的参考点和坐标轴。</dd>
+          <dt>开发用途</dt><dd>有些求解器只读取导轨高度。需要改变工作高度时，单独安排升降、核对实际位置，再让手臂接近目标。</dd></dl>
+        </article>
+        <article id="profile-1" hidden>
+          <div class="data-kicker">VISION <span>相机 · 时间戳 · 目标框</span></div>
+          <h3>识别框能直接交给抓取吗？</h3>
+          <dl><dt>手册记录</dt><dd>抓取策略接受哪路相机、识别节点怎样输出候选框、图像和框使用哪个坐标系。</dd>
+          <dt>现场核对</dt><dd>检查实际相机来源和拍摄时间。移动后重新取帧，保证目标框和参考图来自同一张图。</dd>
+          <dt>开发用途</dt><dd>先定位错相机、旧画面或错误选框。只修改选物规则时，可以保留原有识别与抓取接口。</dd></dl>
+        </article>
+        <article id="profile-2" hidden>
+          <div class="data-kicker">GRIP <span>夹爪开度 · 指垫力 · 手腕外力</span></div>
+          <h3>夹爪合上，能证明抓到了吗？</h3>
+          <dl><dt>手册记录</dt><dd>夹爪能读取哪些量、是否支持限力参数、传感器标定和已知偏差，以及哪些节点会张开夹爪。</dd>
+          <dt>现场核对</dt><dd>对比动作前后的开度、受力变化和图像。传感器可能有偏差，不能只凭单个数值判断手里为空。</dd>
+          <dt>开发用途</dt><dd>把“爪动了”“夹住了”“拿对了”分开验收。状态未知时按持物处理，避免复位时误放手。</dd></dl>
+        </article>
+        <article id="profile-3" hidden>
+          <div class="data-kicker">MOBILITY <span>导航点 · 里程计 · 桌面高度</span></div>
+          <h3>什么时候可以从导航切到识别？</h3>
+          <dl><dt>手册记录</dt><dd>注册点与别名、定位条件、行驶时的机身高度要求、作业台高度基准和测量参考系。</dd>
+          <dt>现场核对</dt><dd>从目标机读取注册点。到达后连续检查速度、里程计位置和朝向变化，确认底盘已经停稳。</dd>
+          <dt>开发用途</dt><dd>把停稳确认放在拍照之前。换工位时重新量桌面、核对坐标基准，保留后续识别与选物逻辑。</dd></dl>
+        </article>
+        <article id="profile-4" hidden>
+          <div class="data-kicker">CATALOG <span>节点目录 · 参数 · 功能开关</span></div>
+          <h3>不同机器上的同名动作能通用吗？</h3>
+          <dl><dt>手册记录</dt><dd>基础节点、机载技能目录快照、可用或试用等级、风险、依赖版本、已知缺陷和实测范围。</dd>
+          <dt>现场核对</dt><dd>对照目标机当前目录确认节点是否开放、参数是否存在。相同的夹爪动作可能支持不同的力和速度设置。</dd>
+          <dt>开发用途</dt><dd>迁移流程前先找出不兼容的节点。通用部分继续复用，只为存在差异的接口做适配和验证。</dd></dl>
+        </article>
+        <article id="profile-5" hidden>
+          <div class="data-kicker">RUNTIME <span>占用 · 保护状态 · 任务事件</span></div>
+          <h3>页面显示执行中，机器人还在动吗？</h3>
+          <dl><dt>手册记录</dt><dd>如何读取电量、急停、力保护、技能服务状态和控制权占用，以及任务暂停、断联的已知表现。</dd>
+          <dt>现场核对</dt><dd>结合最近事件、数据更新时间和实时画面检查进度。任务状态可能滞后，断联后也可能仍在执行。</dd>
+          <dt>开发用途</dt><dd>把服务忙、画面过期和物理动作未完成分开排查。无法确认停止时，立即请现场人员确认，不重复提交。</dd></dl>
+        </article>
+      </div>
+    </div>
+    <div class="source-row"><h3>每条事实都能追溯</h3><p>记录适用机器、日期、证据来源、核实程度和失效条件。源码推断、其他机器的经验与本机实测分别标注。新证据通过新记录更正旧结论，保留历史。实时状态仍要在开工后另查。</p></div>
+  </section>
+
+  <section id="example" class="band engineering">
+    <div class="wrap chapter">
+      <div class="eyebrow"><span></span> SKILL DEVELOPMENT</div>
+      <h2>开发新技能，哪些工作可以省下来？</h2>
+      <p class="dek">先把任务拆成能单独验证的动作，再找出真正缺少的那一步。比如把“抓取指定物品”改成“按清单优先级抓取”，如果候选框已经够用，就可以先改选物规则。</p>
+      <div class="pipeline" aria-label="动作复用示意">
+        <div><span>复用感知</span><h3>识别候选物</h3><code>detection</code><p>输出参考图和候选框</p></div>
+        <div class="changed"><span>本次改动</span><h3>按清单匹配</h3><code>python_executor</code><p>从候选中选出目标框</p></div>
+        <div><span>复用动作</span><h3>抓取目标</h3><code>pick</code><p>接收与参考图匹配的框</p></div>
+        <div><span>复用验收</span><h3>核对实物</h3><code>look_frame</code><p>看是否拿起了指定物品</p></div>
+      </div>
+      <p class="caption">前三步是任务节点的设计示例，能否使用取决于目标机。最后一步用 robot-dev 读取画面，再由人核对实物。</p>
+      <div class="dev-split">
+        <div>
+          <h3>换一种需求，改哪一层？</h3>
+          <ol class="case-steps">
+            <li><h4>换工位，保留抓取策略</h4><p>把目的地留作运行时填写的变量。先核对导航点、桌高和视角，停稳后重新识别，不沿用上一次的框。</p></li>
+            <li><h4>换目标，先检查候选列表</h4><p>识别结果中已有正确目标，就先改匹配规则。候选列表里根本没有它，优先检查相机、可见性和识别模块。</p></li>
+            <li><h4>动作不稳定，缩小复测范围</h4><p>比较计划与读回位置，再看物体是否移动。区分目标选错、手臂没到位和夹持失败，分别调整后再联调。</p></li>
+          </ol>
+        </div>
+        <div class="cards">
+          <div class="cards-heading"><h3>查看技能卡</h3><span>接口摘要</span></div>
+          <div class="card-controls" role="group" aria-label="技能卡示例">
+            <button data-skill="0" aria-pressed="true" aria-controls="skill-0">抓取</button>
+            <button data-skill="1" aria-pressed="false" aria-controls="skill-1">导航</button>
+            <button data-skill="2" aria-pressed="false" aria-controls="skill-2">升降</button>
+          </div>
+          <article id="skill-0">
+            <code>pick</code>
+            <dl><dt>输入</dt><dd>来自指定相机的参考图和所选目标框。</dd><dt>前提</dt><dd>相机符合策略要求，图和框在同一坐标系，目标仍在原位。</dd><dt>验收</dt><dd>检查目标是否离开支撑面，以及手里是否为指定物品。</dd><dt>失败排查</dt><dd>先核对图像时间和选框，再检查相邻物体干扰、姿态和抓法。</dd></dl>
+          </article>
+          <article id="skill-1" hidden>
+            <code>navigate</code>
+            <dl><dt>输入</dt><dd>目标机器人上已登记的导航点。</dd><dt>前提</dt><dd>定位可用、没有冲突任务，导轨高度在可行驶范围。</dd><dt>验收</dt><dd>核对目标位置和朝向，连续观察速度、里程计，确认已经停稳。</dd><dt>失败排查</dt><dd>分开检查点位是否存在、定位是否可信、目标区域是否可达。</dd></dl>
+          </article>
+          <article id="skill-2" hidden>
+            <code>reset_rail</code>
+            <dl><dt>输入</dt><dd>经确认的导轨目标位置。</dd><dt>前提</dt><dd>核对本机的升降方向、行程、手臂姿态和周边空间。</dd><dt>验收</dt><dd>读回实际位置，与目标比较。未确认到位前不接后续手臂动作。</dd><dt>失败排查</dt><dd>分清坐标参考点、目标超限和位置未到，保留目标与读数的差值。</dd></dl>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="start" class="wrap chapter">
     <div class="eyebrow"><span></span> QUICK START</div>
-    <h2>第一次怎么用？</h2>
+    <h2>从评估需求到保存技能</h2>
     <p class="dek">在已配置 robot-dev 和消息钩子的项目中打开 Codex 或 Claude Code。以下示例发在项目聊天里，把「台号」连同引号换成实际编号。这个网页只展示说明，不会连接机器人。</p>
     <div class="walkthrough">
       <div class="step-tabs" role="group" aria-label="切换使用步骤">
@@ -97,24 +211,24 @@
         <div class="terminal-head"><svg aria-hidden="true"><use href="#i-terminal"/></svg>项目对话示例<span id="step-counter">01 / 04</span></div>
         <article id="step-0">
           <h3>只查手册，无需开工</h3>
-          <div class="snippet"><p>请评估「台号」机器人能不能把橙色纸杯叠进白色纸杯。由我验收，松开后两杯站稳才算成功。只查手册，列出已验证的能力、缺的步骤和最小测试方案，不要连接真机。</p></div>
+          <div class="snippet"><p>给「台号」开发按清单抓取的技能，由我验收，拿起清单中指定的物品才算完成。只查手册，把可复用节点、缺失接口和需要实测的假设分开列出，先不连接真机。</p></div>
           <p class="tip">先看哪些动作有这台机器的实测记录，哪些只出现在技能目录里。缺少证据的步骤要单独验证。</p>
         </article>
         <article id="step-1" hidden>
           <h3>先单独发送开工口令</h3>
           <div class="snippet"><p>「台号」 开工</p></div>
           <p class="tip">默认授权 4 小时。等工具确认台号和有效期，再另发下一句。如果授权没生效，先核对消息钩子。</p>
-          <div class="snippet"><p>只检查机器人状态、任务占用和相机画面。确认是否能看清两个杯口，报告风险，不执行任何动作。</p></div>
+          <div class="snippet"><p>只检查机器人状态、任务占用和相机画面。核对本机节点目录与技能卡是否一致，检查所需参数和画面来源。只读，不执行动作。</p></div>
         </article>
         <article id="step-2" hidden>
           <h3>先试流程，再验证实物</h3>
-          <div class="snippet"><p>先检查叠杯流程，在本地假机器人上试跑。把每一步需要的读数、照片和现场条件列出来，等我确认后再开始真机测试。</p></div>
-          <p class="tip">试跑只能检查流程。首次真机测试需要人在现场准备并确认。若缺少对位动作，先补齐这一项再试整套任务。</p>
+          <div class="snippet"><p>保留已有识别和抓取节点，先测试清单匹配。覆盖找到一个目标、多个候选和无匹配三种情况。检查流程后用本地假机器人试跑，列出哪些结果还要通过真机验收。</p></div>
+          <p class="tip">无匹配时应终止本次抓取。首次真机测试需人在现场确认，先核对选框，再单独验证抓取，最后跑整套流程。</p>
         </article>
         <article id="step-3" hidden>
           <h3>核对最近一单，按实物标记</h3>
           <div class="snippet"><p>这单成了</p></div>
-          <p class="tip">失败时改发「这单没成：橙杯碰到杯沿后翻倒」，按实际情况填写原因。先将成功流程保存为草稿，核对技能包的适用条件。</p>
+          <p class="tip">失败时改发「这单没成：抓起了相邻的物品」，按实际情况填写原因。先将成功流程保存为草稿，核对技能包的适用条件。</p>
           <div class="snippet"><p>转正 &lt;包名&gt;</p></div>
           <p class="tip">最近连续 3 次真机成功、每次都由你确认，并通过技能包检查后，才由你发出转正指令。正式流程不能依赖模型临场决策。</p>
         </article>
@@ -124,56 +238,52 @@
       <svg aria-hidden="true"><use href="#i-stop"/></svg>
       <div><h3>需要停止时，单独发「停」</h3><p>也可以按本机停止页的红色按钮。工具会撤销授权，并尝试原地取消它发出的任务。关闭对话不会让机器人停下。若显示「没确认停下」或「断了联系」，请立即到现场确认。</p></div>
     </aside>
+    <details class="tool-index">
+      <summary>开发者参考 · 常用工具与返回结果</summary>
+      <dl>
+        <dt><code>look_grant</code></dt><dd>在本机核对开工范围与有效期。它只读授权，不会授予权限。</dd>
+        <dt><code>look_state</code> / <code>look_frame</code></dt><dd>在授权范围内读取状态和相机画面。核对来源、新鲜度和缺失项。</dd>
+        <dt><code>try_fake_run</code></dt><dd>让本地假机器人执行流程，发现编排问题。不能由此推断真实抓取的成功率。</dd>
+        <dt><code>act_submit</code> / <code>look_run</code></dt><dd>授权且检查通过后提交任务。长任务异步提交，按单号跟踪最近事件，用 <code>act_wait</code> 等待收尾。</dd>
+        <dt><code>judge_hand</code></dt><dd>区分用户已确认空手和未知。没有可靠证据时按持物处理。</dd>
+        <dt><code>pack_status</code></dt><dd>查看草稿技能包的验证记录和离转正还缺什么。成功流程与现场适用条件一起保留。</dd>
+      </dl>
+    </details>
   </section>
 
-  <section class="band" id="example">
-    <div class="wrap chapter">
-      <div class="eyebrow"><span></span> CASE STUDY</div>
-      <h2>让机器人把两个纸杯叠起来</h2>
-      <p class="dek">从杯口看不看得清，到松手后能不能站稳，每一步都有独立的验收条件。下面是任务设计示例，尚未验证整套动作。</p>
-      <div class="case-grid">
-        <figure class="diagram"><img src="assets/stack.svg" width="600" height="420" alt="夹指夹在橙杯靠近上沿的位置，给白杯口留出空间。俯视时，橙杯底与白杯口的中心对齐" loading="lazy"><figcaption>叠杯对位示意 · 非真机画面</figcaption></figure>
-        <ol class="case-steps">
-          <li><h3>看清两个杯口</h3><p>先只读相机画面。反复观察同一位置，检查能否分清两只杯子、稳定找到白杯的中心。</p></li>
-          <li><h3>抓起橙杯，检查抓法</h3><p>确认拿对了杯子、杯身保持竖直，还要看夹指会不会挡住下方的杯沿。</p></li>
-          <li><h3>对准中心，再降低高度</h3><p>“端平”和“竖直放下”只解决姿态与下落。还需要补充对准杯口的动作，精度不足就停下。</p></li>
-          <li><h3>松手后再验收</h3><p>从画面或现场确认橙杯确实套入白杯，两杯都没翻倒。证据不足时，结果记为未知。</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap chapter" id="limits">
+  <section class="band" id="limits"><div class="wrap chapter">
     <div class="eyebrow"><span></span> CAPABILITIES</div>
     <h2>能力边界在哪里？</h2>
     <p class="dek">判断一个任务能做到哪一步，先找出最难的那个动作。它可能只缺流程，也可能需要开发新技能，甚至重新训练模型。</p>
     <div class="levels">
       <div class="level-head"><span>任务类型</span><span>典型需求</span><span>还需要什么</span></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>组合现有动作</h3><p>识别纸杯、抓起、送到指定位置。</p><p>核对这台机器的技能和点位，先试流程，再实测整套任务。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>增加流程节点</h3><p>对准杯口，检查是否叠好。</p><p>写出缺少的步骤并离线测试，经确认后部署到目标机验证。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>开发新动作</h3><p>从侧面轻推纸杯，控制接触过程。</p><p>需要现场监督和逐步实测。只有现有动作做不到时，才考虑单独授权的逐步控制。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>组合现有动作</h3><p>识别指定物品、抓起、送到指定位置。</p><p>核对这台机器的技能和点位，先试流程，再实测整套任务。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>增加流程节点</h3><p>增加新的候选筛选规则或自动验收逻辑。</p><p>写出缺少的步骤并离线测试，经确认后部署到目标机验证。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>开发新动作</h3><p>从侧面轻推物体，控制接触过程。</p><p>需要现场监督和逐步实测。只有现有动作做不到时，才考虑单独授权的逐步控制。</p></div>
       <div class="level"><h3><span class="meter" aria-hidden="true"></span>重新训练模型</h3><p>换到有层板遮挡的货架后，原有抓法可能失效。</p><p>先排除视角、标定和空间问题。如果策略本身不会抓，就需要另行采集数据、训练和评测。</p></div>
     </div>
     <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么机器人报了成功，还要看照片？</h3>
-      <p>例如，夹爪被挡住了，程序仍可能返回成功。开度读数能说明夹爪动了多少，画面才能帮你确认抓到的是哪只杯子。两种证据回答的是不同问题。</p></div>
+      <p>例如，夹爪被挡住了，程序仍可能返回成功。开度读数能说明夹爪动了多少，画面才能帮你确认抓到的是哪个物品。两种证据回答的是不同问题。</p></div>
     </aside>
-  </section>
+  </div></section>
 
-  <section id="faq" class="band"><div class="wrap chapter faq">
+  <section id="faq"><div class="wrap chapter faq">
     <div><div class="eyebrow"><span></span> FAQ</div><h2>常见问题</h2></div>
     <div class="questions">
-      <details open><summary>下载这个网页就能控制机器人吗？</summary><p>下载包只包含这份指南。操作真机需要具备对应机器人手册、robot-dev 工具箱、消息钩子和 talk2dag 任务服务的工作环境。机器人操作只通过 robot-dev 进行。</p></details>
-      <details><summary>手册、robot-dev 和 talk2dag 各自做什么？</summary><p>手册记录每台机器的技能、限制和验证证据。robot-dev 是 AI 读状态、试流程、提交任务和停止任务的工具箱。talk2dag 是接收任务的服务，它把识别、抓取等动作组织成流程，交给机器人的已有技能执行。</p></details>
+      <details open><summary>Robot Harness 和抓取模型、运动控制器怎么配合？</summary><p>Harness 在任务规划和开发验证层工作。它决定何时识别、用哪个目标、调用什么动作、拿什么证据验收。怎样移动手臂、怎样实时调节关节与力度，仍由机器人已有的策略、运动规划器和控制器负责。</p></details>
+      <details><summary>下载这个网页就能控制机器人吗？</summary><p>下载包只包含这份指南。操作真机需要具备对应机器人手册、robot-dev 工具箱、消息钩子和 talk2dag 任务服务的工作环境。机器人操作只通过 robot-dev 进行。</p></details>
+      <details><summary>用假机器人试跑能验证什么？</summary><p>静态校验用于发现节点、参数和连线问题。假机器人让开发者在不驱动硬件的条件下检查任务流程和异常处理。摩擦、夹持是否稳定、目标能否够到，仍要靠真实环境中的读数和画面验证。</p></details>
       <details><summary>什么时候要确认「手里空」？</summary><p>工具没有可靠读数来证明夹爪是空的。只有你现场确认手里确实没有物品，才单独发送 <code>「台号」 手里空</code>。状态未知时按手里有东西处理，不能直接做可能张爪的复位或初始化。</p></details>
       <details><summary>开工以后，AI 可以自己一直调整动作吗？</summary><p>普通开工不包含逐步控制。现有节点确实做不到时，先说明原因，再由你明确授权「含逐步控制」。首次须验证方向，每步只动一个部件，每次授权最多 60 步。画面、关节、末端位姿或手腕外力读不到就停。有人处在手臂可及范围内时不能使用。主动接触物体还需要你在场，并单独发送 <code>「台号」 我在旁边看着</code>。</p></details>
       <details><summary>同一个流程能直接换一台机器人跑吗？</summary><p>需要重新核对技能版本、相机、标定和现场点位。另一台机器人上的成功记录可以帮助设计测试，目标机器人仍要逐项验证。</p></details>
+      <details><summary>一个可复用的技能包具体保存什么？</summary><p>流程模板保存节点和连线。运行时变量留给操作者填写目标或目的地。技能包还记录依赖版本、现场前提、每步的验收方法、失败后的处理方式和历次结果。再次使用时，先核对版本与现场，再决定能否复用。</p></details>
       <details><summary>技能包转正后，还需要大模型吗？</summary><p>正式技能包按已经验证的流程运行，默认不需要大模型参与。运行时才知道的目标框、配送点等信息，通常由人在页面上选择。场景或摆放条件变了，要先核对原来的前提。</p></details>
     </div>
   </div></section>
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Robot Harness</a>
-  <a class="offline" download href="https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip">下载离线版</a>
+  <a class="offline" download href="https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip">下载指南 ZIP</a>
   <a href="https://github.com/GuiliangZ/robot-harness-guide">网页源码</a>
   <a href="#top">回到顶部</a>
 </footer>
