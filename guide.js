@@ -24,7 +24,7 @@ document.addEventListener('keydown', (event) => {
 matchMedia('(max-width:57rem)').addEventListener('change', () => showMenu(false));
 
 const links = all('#nav a');
-const sections = links.map(a => one(a.hash));
+const sections = links.map(a => one(a.hash)).filter(Boolean);
 function currentSection() {
   const line = one('.header').offsetHeight + 52;
   let current = -1;
@@ -46,10 +46,10 @@ currentSection();
 const output = one('#flow-output');
 const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
-  ['harness_kb · 找到可信依据', '根据任务选择机器手册与技能卡，区分可用节点、未核实的代码行为和本机实测记录。得到可复用的动作、前置条件和待验证清单。'],
-  ['talk2dag · 定义先后关系', '用节点连接识别、匹配、导航和抓取。提交前检查参数与上下游输入是否匹配，再通过试编译、预检或本地假机器人检查流程。'],
-  ['任务执行与电机直驱', '开发阶段，普通开工包含逐步控制。大模型自主选择执行方式，既可以用 robot-dev 提交并跟踪任务，也可以通过 SDK 直接驱动所有底层电机，根据反馈调整动作。'],
-  ['技能包 · 固化已验证的流程', '把流程、运行时变量、设备前提、验收方法和运行记录一起保存。用户根据实物标记结果。得到确认并满足转正条件后，可按固定步骤重复运行。']
+  ['Auto-SysID · 15 分钟自动体检与档案解耦', '新机先运行自动体检脚本，量出关节滞后、镜头畸变 k1、手眼偏移与底盘刹车响应，直接写入单机档案与 harness_kb。策略代码严禁写死单机参数；传感器缺失时按能力清单自动降级。'],
+  ['拖动示教与三态仿真（Real / Sim / Replay）', '遇上绕障或贴边抠取等刁钻动作，现场人员直接切换原生 drag / manual 模式手拖一遍，不限时打点并附带文字 note。Agent 理解意图后写成泛化闭环代码，并在轻仿真与“翻车博物馆”历史录包中先跑通验证。'],
+  ['50 Hz 无感安全闭环代理 + 常驻视觉底座', '砍掉繁琐小步、动作额度、重复确认与开发期 talk2dag 预检卡点，只保留租约互斥与 0.2 s 断联刹停、惯性补偿物理防撞红线（30–35 N）、异步黑匣子录包 3 根保险丝。策略热重载小于 3 s，支持单/双臂、夹爪、导轨、腰与底盘 50 Hz 联合闭环。'],
+  ['技能打包 · 0-Agent 跨机复跑与 talk2dag 串联', '验证稳定的闭环技能发布进技能仓后，同型机器跑完 Auto-SysID 即可 0 改代码、0-Agent 直接运行。支持 CLI 一行命令直跑、注册为 talk2dag 标准节点拼入大业务流，或对话直接调用。']
 ];
 function bindGroup(selector, change) {
   const choices = all(selector);
@@ -83,9 +83,11 @@ bindGroup('[data-flow]', index => {
   output.querySelector('h3').textContent = flowText[index][0];
   output.querySelector('p').textContent = flowText[index][1];
 });
+const stepTotal = all('[data-step]').length;
+const formatStep = (idx) => String(idx + 1).padStart(2, '0') + ' / ' + String(stepTotal).padStart(2, '0');
 bindGroup('[data-step]', index => {
   all('.terminal article').forEach((el, i) => { el.hidden = i !== index; });
-  one('#step-counter').textContent = '0' + (index + 1) + ' / 04';
+  one('#step-counter').textContent = formatStep(index);
 });
 
 function selectSnippet(paragraph) {

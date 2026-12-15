@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Robot Harness · sudo 机器人技能开发指南</title>
-  <meta name="description" content="了解 Robot Harness 如何描述 sudo 机器人的硬件、技能接口和现场条件，借助任务编排、离线校验和真机验收复用已有技能。">
+  <title>Robot Harness · sudo 机器人闭环技能开发与规模化指南</title>
+  <meta name="description" content="了解新版 Robot Harness 如何通过轻门禁安全代理、50 Hz 底层实时闭环、人类拖动示教、三态轻仿真与 Auto-SysID，实现高动态 Demo 快速开发与 0-Agent 跨机规模化复用。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/">
-  <meta property="og:title" content="Robot Harness · sudo 机器人技能开发指南">
-  <meta property="og:description" content="从 sudo 双臂移动机器人的硬件档案到技能卡，了解如何复用动作、编排任务和验证实物。">
+  <meta property="og:title" content="Robot Harness · sudo 机器人闭环技能开发与规模化指南">
+  <meta property="og:description" content="放开开发摩擦、只留 3 根隐形保险丝，让 50 Hz 实时闭环 Demo 快速研发并 0-Agent 跨机复用。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guiliangz.github.io/robot-harness-guide/">
   <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/sudo-mobile.png">
@@ -45,7 +45,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
     <nav id="nav" aria-label="页面导航">
-      <a href="#workflow">系统架构</a><a href="#profile">机器人档案</a><a href="#example">技能开发</a><a href="#start">快速上手</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
+      <a href="#workflow">系统架构</a><a href="#closedloop">闭环演进</a><a href="#profile">机器人档案</a><a href="#example">开发示教</a><a href="#scale">跨机分发</a><a href="#start">快速上手</a><a href="#faq">常见问题</a>
     </nav>
     <div class="bar-tools">
       <a class="gitlab" aria-label="在 GitLab 打开 Robot Harness 项目仓库（需项目权限）" title="Robot Harness 项目仓库 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab<span> 项目</span></span></a>
@@ -56,13 +56,13 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="title">
     <div class="intro">
-      <div class="eyebrow"><span></span> DUAL-ARM MOBILE ROBOT</div>
+      <div class="eyebrow"><span></span> 50 HZ CLOSED-LOOP HARNESS</div>
       <h1 id="title">Robot Harness</h1>
-      <p class="lead">为 sudo 机器人开发可复用技能</p>
-      <p class="summary">从双臂、夹爪到底盘，Robot Harness 把每台机器的硬件约束、技能接口和验收条件写进手册。Codex 与 Claude Code 据此组合已有动作，找出需要开发和验证的部分。</p>
+      <p class="lead">从 50 Hz 底层闭环到多机规模化复用</p>
+      <p class="summary">把重门禁拆成轻底座，只留 3 根平时无感的底层保险丝。Codex 与 Claude Code 结合自动体检、手拖示教与三态轻仿真，直接写出 50 Hz 实时闭环策略，并可 0-Agent 跨同型机批量复跑。</p>
       <div class="actions">
-        <a class="btn primary" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>探索机器人档案</a>
-        <a class="btn" href="#start"><svg aria-hidden="true"><use href="#i-terminal"/></svg>快速上手</a>
+        <a class="btn primary" href="#workflow"><svg aria-hidden="true"><use href="#i-shield"/></svg>查看全新架构</a>
+        <a class="btn" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>机器人档案</a>
       </div>
     </div>
     <figure class="hero-art">
@@ -88,115 +88,428 @@
 
   <section id="workflow" class="workflow band">
     <div class="wrap">
-      <div class="section-heading"><h2>系统架构</h2><span class="hint">点选模块，查看数据怎样传递</span></div>
-      <div class="flow" role="group" aria-label="任务执行流程">
+      <div class="section-heading"><h2>系统架构：轻门禁 + 强底座 + 3 根隐形保险丝</h2><span class="hint">点选流程节点，查看各环职责</span></div>
+      <div class="flow" role="group" aria-label="新一代闭环研发流程">
         <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>任务定义</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>知识检索</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>流程编排</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>受控执行</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>技能复用</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>自动体检</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>示教与仿真</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>50 Hz 闭环</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>打包与复跑</span></button>
       </div>
       <div id="flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
-        <h3>Codex / Claude Code · 定义任务</h3>
-        <p>把自然语言整理成任务描述，明确目标机器、操作对象、验收人和成功条件。只有到现场才知道的目标框、目的地等信息，保留为运行时填写的变量。</p>
+        <h3>Codex / Claude Code · 一次开工授权，自由编排策略</h3>
+        <p>只需一次开工窗口授权，不再一步一请示。Agent 读取通用骨架与本机体检档案，自由编写 50 Hz 闭环 Python/C 代码并热更新验证，而真正运行在机器人上时并不调大模型。</p>
       </div>
+
+      <div class="diagram-card">
+        <div class="diagram-head">
+          <h3>图解 1 · 轻门禁全景架构与 3 根隐形保险丝</h3>
+          <span class="diagram-tag">ARCH · 50 HZ PROXY</span>
+        </div>
+        <p class="diagram-lead">把安全保护从策略代码里彻底剥离，交给唯一持锁的底层安全代理；Agent 只专注写任务闭环，开发期完全不被 <code>talk2dag</code> 和看板预检卡住。</p>
+        <div class="diagram-scroll">
+          <svg class="diagram-svg" viewBox="0 0 980 460" role="img" aria-label="Robot Harness 轻门禁全景架构图：展示上层 Agent 研发与人类拖动示教、中层常驻能力底座与 50 Hz 无感安全代理及 3 根保险丝、两侧 robot-doctor 与 talk2dag 定位，以及底层 rustbot 全机身硬件。">
+            <defs>
+              <marker id="arr-1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6c849d"/>
+              </marker>
+              <marker id="arr-1b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#198bd6"/>
+              </marker>
+              <marker id="arr-1w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c3440d"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row -->
+            <rect x="20" y="16" width="420" height="92" rx="10" class="d-card-blue"/>
+            <text x="38" y="40" class="d-tag">AGENT 研发层 · CODE-AS-POLICY</text>
+            <text x="38" y="64" class="d-title">Codex / Claude Code 自由编写 50 Hz 闭环策略</text>
+            <text x="38" y="88" class="d-sub">开发期绕开 talk2dag 预检 · 取消小步/额度/allowlist 限制</text>
+
+            <rect x="540" y="16" width="420" height="92" rx="10" class="d-card"/>
+            <text x="558" y="40" class="d-tag">人类现场示教（按需）</text>
+            <text x="558" y="64" class="d-title">手拖示教：drag（力跟随） / manual（零力矩）</text>
+            <text x="558" y="88" class="d-sub">不限时 · demo start / mark / end + note → 泛化写入闭环</text>
+
+            <!-- Top horizontal arrow: drag demo -> Agent -->
+            <line x1="540" y1="62" x2="444" y2="62" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
+            <text x="492" y="52" text-anchor="middle" class="d-label-blue">录包+note</text>
+
+            <!-- Vertical connectors Top -> Middle -->
+            <line x1="315" y1="108" x2="315" y2="148" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
+            <text x="305" y="133" text-anchor="end" class="d-label-blue">热更新策略</text>
+
+            <line x1="620" y1="108" x2="620" y2="148" class="d-arrow-warn" marker-end="url(#arr-1w)"/>
+            <text x="610" y="133" text-anchor="end" class="d-label">50 Hz 期望指令 (IPC)</text>
+
+            <line x1="720" y1="108" x2="720" y2="148" class="d-arrow" marker-end="url(#arr-1)"/>
+            <text x="730" y="133" class="d-label">切换 drag / manual</text>
+
+            <!-- Middle Row -->
+            <rect x="20" y="152" width="165" height="196" rx="10" class="d-card-dashed"/>
+            <text x="34" y="178" class="d-mono">robot-doctor</text>
+            <text x="34" y="204" class="d-title-sm">档案源与开机体检</text>
+            <text x="34" y="232" class="d-sub-sm">· 提供脱敏机器档案</text>
+            <text x="34" y="256" class="d-sub-sm">· 开工前查传感器/急停</text>
+            <text x="34" y="280" class="d-sub-sm">· 排障定位硬件暗病</text>
+            <text x="34" y="312" class="d-label-blue">运行时零轮询不卡顿</text>
+
+            <line x1="185" y1="250" x2="201" y2="250" class="d-arrow" marker-end="url(#arr-1)"/>
+
+            <rect x="205" y="152" width="250" height="196" rx="10" class="d-card"/>
+            <text x="221" y="177" class="d-title">常驻能力底座（免重复造轮子）</text>
+            <rect x="220" y="191" width="220" height="42" rx="7" class="d-card-soft"/>
+            <text x="232" y="210" class="d-title-sm">资源隔离通用视觉服务</text>
+            <text x="232" y="226" class="d-sub-sm">SAM 3 + 30 Hz 追踪 + 双目 3D</text>
+
+            <rect x="220" y="241" width="220" height="42" rx="7" class="d-card-soft"/>
+            <text x="232" y="260" class="d-title-sm">C/C++ 全身运动学与控制原语</text>
+            <text x="232" y="276" class="d-sub-sm">解析雅可比 · 轻触 · 刚度夹爪</text>
+
+            <rect x="220" y="291" width="220" height="42" rx="7" class="d-card-blue"/>
+            <text x="232" y="310" class="d-title-sm">策略热重载（&lt; 3 s）</text>
+            <text x="232" y="326" class="d-sub-sm">模型与硬件常驻 · 三态后端切换</text>
+
+            <line x1="455" y1="250" x2="471" y2="250" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
+
+            <rect x="475" y="152" width="305" height="196" rx="10" class="d-card-warn"/>
+            <text x="492" y="176" class="d-tag-warn">唯一持有硬件控制租约</text>
+            <text x="492" y="197" class="d-title">50 Hz 无感安全闭环代理（3 根保险丝）</text>
+
+            <rect x="490" y="209" width="275" height="38" rx="6" class="d-pill"/>
+            <text x="502" y="232" class="d-title-sm">① 租约互斥 + 断联/喊停 0.2 s 刹停不松爪</text>
+
+            <rect x="490" y="254" width="275" height="38" rx="6" class="d-pill"/>
+            <text x="502" y="277" class="d-title-sm">② 惯性补偿防撞红线（30–35 N 不误杀）</text>
+
+            <rect x="490" y="299" width="275" height="38" rx="6" class="d-pill"/>
+            <text x="502" y="322" class="d-title-sm">③ 异步黑匣子录包 + 自动验尸摘要</text>
+
+            <line x1="780" y1="250" x2="796" y2="250" class="d-arrow" marker-end="url(#arr-1)"/>
+
+            <rect x="800" y="152" width="160" height="196" rx="10" class="d-card-dashed"/>
+            <text x="814" y="178" class="d-mono">talk2dag</text>
+            <text x="814" y="204" class="d-title-sm">业务拼装与复用</text>
+            <text x="814" y="232" class="d-sub-sm">· 开发期完全绕开</text>
+            <text x="814" y="256" class="d-sub-sm">· 成品注册为技能节点</text>
+            <text x="814" y="280" class="d-sub-sm">· 串联导航/多机任务</text>
+            <text x="814" y="312" class="d-label-blue">网页点按钮一键复跑</text>
+
+            <!-- Middle -> Bottom Arrows -->
+            <line x1="330" y1="382" x2="330" y2="352" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
+            <text x="342" y="370" class="d-label-blue">图像帧 / 关节 / 六维力 / 指垫力</text>
+
+            <line x1="627" y1="348" x2="627" y2="378" class="d-arrow-warn" marker-end="url(#arr-1w)"/>
+            <text x="639" y="368" class="d-label">50 Hz 臂/爪/导轨/腰/底盘指令</text>
+
+            <!-- Bottom Row -->
+            <rect x="205" y="384" width="575" height="62" rx="10" class="d-card-dark"/>
+            <text x="492" y="410" text-anchor="middle" class="d-title-white">rustbot 底层全机身硬件（50 Hz 实时闭环控制）</text>
+            <text x="492" y="432" text-anchor="middle" class="d-sub-light">左/右 7 轴臂  ·  双侧夹爪 &amp; 指垫力  ·  升降导轨  ·  腰部  ·  全向移动底盘</text>
+          </svg>
+        </div>
+        <p class="diagram-cap">安全硬红线由独立代理进程强执，策略脚本本身无法关闭或绕过；正常高速动作因带加速度与速度补偿而不会被误拦截。</p>
+      </div>
+
       <div class="architecture">
-        <div><code>harness_kb</code><p>校验 YAML 格式的事实记录，生成 Markdown 手册、机型差异页和技能卡。</p></div>
-        <div><code>talk2dag</code><p>把动作表示成有向无环图（DAG）。节点描述动作，连线约定执行顺序。</p></div>
-        <div><code>robot-dev</code><p>通过 MCP 或命令行提供读状态、试流程、提交、跟踪、停止和保存等操作。</p></div>
+        <div><code>harness_kb + Auto-SysID</code><p>机器档案与实测事实库。新机跑 15 分钟自动体检，滞后、畸变与手眼参数直接落库。</p></div>
+        <div><code>50 Hz 安全闭环代理</code><p>唯一持有硬件租约。保留断联刹停、物理硬限与黑匣子，放开小步与额度束缚。</p></div>
+        <div><code>robot-doctor</code><p>继续提供脱敏机器档案，负责开工前硬件体检与排障，不拖慢 50 Hz 运行期循环。</p></div>
+        <div><code>talk2dag</code><p>开发期绕开，成品打成技能包后注册为标准节点，接入网页点按钮与长流程业务串联。</p></div>
       </div>
-      <noscript>知识库记录每台机器的能力和限制。常规任务通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK 直接驱动所有底层电机。用读数和照片核实结果，再把验证过的流程存成技能包。启用 JavaScript 可切换步骤和复制示例。</noscript>
+      <noscript>新版架构把重门禁精简为 3 根无感底层保险丝，允许 Agent 编写 50 Hz 实时闭环代码，结合人类拖动示教与轻仿真验证，并支持 0-Agent 跨机复跑。</noscript>
+    </div>
+  </section>
+
+  <section id="closedloop" class="wrap chapter">
+    <div class="eyebrow"><span></span> CLOSED-LOOP EVOLUTION</div>
+    <h2>为什么要“放开限制 + 50 Hz 闭环”？</h2>
+    <p class="dek">实机验证表明，所谓的 <strong>Agent as Policy</strong> 并不是让大模型每步在线看图吐动作，而是让大模型充当全栈机器人工程师，把算法写进 <strong>50 Hz 确定性闭环代码</strong>（真机运行时不调大模型）。把这种闭环能力装进轻门禁 Harness，才能同时拿满动作上限与跨机规模化能力。</p>
+
+    <div class="diagram-card">
+      <div class="diagram-head">
+        <h3>图解 2 · 三种路线的控制层与取舍对比</h3>
+        <span class="diagram-tag">CONTROL LAYER · TRADE-OFF</span>
+      </div>
+      <p class="diagram-lead">旧版重门禁停在编排层与静态回放层，纯裸连 SDK 极客方案虽能冲高动态上限却无法复制规模化；新版 Harness 把两者优缺点做了干净切割。</p>
+      <div class="diagram-scroll">
+        <svg class="diagram-svg" viewBox="0 0 980 348" role="img" aria-label="三种控制路线对比图：对比旧版重门禁 Harness、纯裸连 SDK 极客方案与新版 Robot Harness 在控制层、闭环频率、安全机制与跨机能力上的差异。">
+          <!-- Column 1 -->
+          <rect x="20" y="16" width="298" height="316" rx="12" class="d-card-soft"/>
+          <text x="38" y="45" class="d-title">① 旧版重门禁 Harness</text>
+          <rect x="38" y="60" width="262" height="44" rx="7" class="d-card"/>
+          <text x="50" y="80" class="d-mono">talk2dag DAG + 单步 + 静态轨迹</text>
+          <text x="50" y="96" class="d-sub-sm">秒级调度 / 离线轨迹开环回放</text>
+          <line x1="38" y1="118" x2="300" y2="118" stroke="#dce4ed" stroke-width="1"/>
+          <text x="38" y="146" class="d-good">✓ 13 条硬检查 + 52 项越权拦截</text>
+          <text x="38" y="178" class="d-good">✓ 知识库防漂移，多机资产可沉淀</text>
+          <text x="38" y="210" class="d-bad">✕ 无法边看画面边实时改轨迹</text>
+          <text x="38" y="242" class="d-bad">✕ 小步/额度/预检摩擦大，迭代慢</text>
+          <rect x="38" y="274" width="262" height="40" rx="7" class="d-card"/>
+          <text x="169" y="299" text-anchor="middle" class="d-sub">结论：稳健有余，动态上限受限</text>
+
+          <!-- Column 2 -->
+          <rect x="341" y="16" width="298" height="316" rx="12" class="d-card-warn"/>
+          <text x="359" y="45" class="d-title">② 纯裸连 SDK 极客方案</text>
+          <rect x="359" y="60" width="262" height="44" rx="7" class="d-pill"/>
+          <text x="371" y="80" class="d-mono">业务脚本直抢 rustbot 租约</text>
+          <text x="371" y="96" class="d-sub-sm">50 Hz 底层关节/底盘实时闭环</text>
+          <line x1="359" y1="118" x2="621" y2="118" stroke="#ebcab7" stroke-width="1"/>
+          <text x="359" y="146" class="d-good">✓ 精细力控与全身追抓能力极强</text>
+          <text x="359" y="178" class="d-good">✓ 轻仿真 + 高频补丁出 Demo 飞快</text>
+          <text x="359" y="210" class="d-bad">✕ 安全靠脚本自律 + 人工盯急停</text>
+          <text x="359" y="242" class="d-bad">✕ 单机参数硬编码，满地补丁难 Scale</text>
+          <rect x="359" y="274" width="262" height="40" rx="7" class="d-pill"/>
+          <text x="490" y="299" text-anchor="middle" class="d-sub">结论：单机炫技快，难以团队规模化</text>
+
+          <!-- Column 3 -->
+          <rect x="662" y="16" width="298" height="316" rx="12" class="d-card-blue"/>
+          <text x="680" y="45" class="d-title">③ 新版 Robot Harness（融合）</text>
+          <rect x="680" y="60" width="262" height="44" rx="7" class="d-card"/>
+          <text x="692" y="80" class="d-mono">无感安全代理 + 隔离能力底座</text>
+          <text x="692" y="96" class="d-sub-sm">50 Hz 实时闭环 + 0.2 s 硬件兜底</text>
+          <line x1="680" y1="118" x2="942" y2="118" stroke="#bde0fa" stroke-width="1"/>
+          <text x="680" y="146" class="d-good">✓ 放开小步/额度/预检，自由写策略</text>
+          <text x="680" y="178" class="d-good">✓ 保留租约、防撞、黑匣子 3 根保险丝</text>
+          <text x="680" y="210" class="d-good">✓ Auto-SysID 解耦参数，0-Agent 跨机</text>
+          <text x="680" y="242" class="d-good">✓ 成品封装回 talk2dag 重复运行</text>
+          <rect x="680" y="274" width="262" height="40" rx="7" class="d-card-dark"/>
+          <text x="811" y="299" text-anchor="middle" class="d-title-white">兼得 50 Hz 高上限与跨机可复制</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="case-grid">
+      <article class="case-card">
+        <span class="pill-tag">CASE A · 桌面精细操作与力控</span>
+        <h3>抓药分拣：SAM 3 零样本分型 + 指垫力刚度自检</h3>
+        <p>全程绕开高层编排，以 50 Hz 直接向 <code>rustbot</code> 下发右臂 7 关节目标与夹爪位置，结合异步 HTTP 感知服务实现“边走边看边纠偏”。</p>
+        <ul>
+          <li><strong>零样本视觉与纠偏</strong>：SAM 3 通用提示词分割桌面物品与容器；<code>halfmax_mask</code> 抑制高光药片边缘膨胀，按 Lab 色度与尺寸自动聚类分型，保证同种药进同一容器。</li>
+          <li><strong>运动与感知流水线重叠</strong>：开场轻触桌面测准真实桌高；下探途中异步请求近距视觉，结果到达时直接动态替换剩余末端轨迹，物体被轻碰移位也能跟上。</li>
+          <li><strong>刚度自检与复查</strong>：闭合瞬间根据指垫 <code>loadcell</code> 受力与行程斜率区分硬药片与软胶囊，抬起做防滑双信号校验，放完后抬头二次视觉确认是否落入容器。</li>
+        </ul>
+      </article>
+      <article class="case-card">
+        <span class="pill-tag">CASE B · 全身移动抓取</span>
+        <h3>移动追抓：底盘 + 导轨 + 腰 + 右臂 50 Hz 联合协同</h3>
+        <p>双进程解耦：视觉进程以 30 Hz 提取手腕双目与胸部鱼眼目标，通过 UDP 喂给 50 Hz 全身总控，同时驱动机械臂与全向底盘。</p>
+        <ul>
+          <li><strong>6 维世界系卡尔曼融合</strong>：在里程计坐标系下联合估计目标位置、速度与相机偏置；近距手腕相机用拍照时刻实测关节 FK 消除臂滞后与漂移，支持人推走目标后重锁追抓。</li>
+          <li><strong>全身协调与视野保护</strong>：底盘按刹车曲线与 <code>0.08 s</code> 延迟补偿平滑逼近，导轨随目标高度联动把目标留在腕部相机视野内，右臂沿接近轴做在线 IK 精对准。</li>
+          <li><strong>碰桌自适应抬升</strong>：遭遇桌面或边缘意外碰撞（腕力突变）立即退避，动态抬升虚拟桌面约束并重新规划，夹紧后优先用导轨整臂稳步提起并倒车撤离。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout-grid">
+      <article class="callout cut">
+        <span class="pill-tag">RELEASE · 大刀放开的旧限制</span>
+        <h3>消除开发摩擦：不再一步一审</h3>
+        <ul>
+          <li><strong>放开控制层</strong>：解除 <code>sdk_stream</code> 单机型、静态离线轨迹限制，开放单/双臂、夹爪、导轨、腰与底盘的 50 Hz 实时闭环控制。</li>
+          <li><strong>甩掉开发期外部阻塞</strong>：编写和调试策略时不再硬性串接 <code>talk2dag</code> 预检与看板 13 项轮询，仅校验硬件租约与急停即可开工。</li>
+          <li><strong>取消仪式性确认</strong>：取消每次单关节小步方向验证、<code>2 cm / 2°</code> 步幅限制、200 步额度、30 分钟空手重复声明及自定义代码白名单禁用。</li>
+        </ul>
+      </article>
+      <article class="callout keep">
+        <span class="pill-tag">3 FUSES · 只留 3 根隐形保险丝</span>
+        <h3>平时完全无感，出事才弹出的安全气囊</h3>
+        <ul>
+          <li><strong>① 租约互斥 + 0.2 s 断联刹停</strong>：唯一代理持有 <code>rustbot</code> 独占租约防 CAN 总线打架；喊停或心跳丢失在 0.2 s 内平滑停住，且<strong>不自动松爪</strong>。</li>
+          <li><strong>② 带惯性补偿的物理硬红线</strong>：真机全速摆臂存在约 <code>0.16 rad</code> 滞后与 <code>8–10 N</code> 惯性力，代理只守硬件限位、底盘硬限速与 <code>30–35 N</code> 惯性补偿碰撞线，不误杀正常高速动作。</li>
+          <li><strong>③ 异步黑匣子录包</strong>：后台零阻塞记录 50 Hz 状态、指令与关键帧，跑完自动产出失败归因摘要，零负担提升 Agent 修 Bug 效率。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>现实顾虑</th><th>真实代价与潜在劣势</th><th>工程化解与双档位策略</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>安全性与误杀</strong></td>
+            <td>若安全代理阈值调得过死，高速甩臂或主动接触时会被反复误拦，导致机器人顿挫甚至无法发力。</td>
+            <td>只在代理层强执物理底线并加入速度/加速度惯性补偿；区分<span class="badge off">研发冲 Demo 档</span>（有人盯场，放宽裕度）与<span class="badge on">规模交付档</span>（收紧包络）。</td>
+          </tr>
+          <tr>
+            <td><strong>短期开发投入</strong></td>
+            <td>搭代理、统一后端与自动体检底座有前期工程成本，第一个 Demo 不如直接写一次性裸脚本快。</td>
+            <td>从第 2 个任务起直接复用现成底座与骨架模板，不再重复造 IK、手眼标定与力保护轮子，总体提速数倍。</td>
+          </tr>
+          <tr>
+            <td><strong>仿真失真与新接口</strong></td>
+            <td>柔性物（如布料）难以完全仿真，易出现“仿真刷分通过、真机仍卡住”；超纲新硬件接口需更新底座。</td>
+            <td>简单调参允许热重载直接上真机，复杂逻辑先过轻仿真扫雷；将标准传感与运动学能力模块化扩展。</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section id="profile" class="wrap chapter">
-    <div class="eyebrow"><span></span> ROBOT KNOWLEDGE BASE</div>
-    <h2>sudo 机器人档案里有什么？</h2>
-    <p class="dek">开发者把 sudo 机器人的硬件、技能和验证记录写进结构化事实库。工具按通用规则、机型、单机和技能整理成手册。AI 先读近期变动与必读页，需要某个动作时，再查对应的技能卡。</p>
+    <div class="eyebrow"><span></span> ROBOT KNOWLEDGE BASE &amp; AUTO-SYSID</div>
+    <h2>机器人档案：15 分钟自动体检与能力解耦</h2>
+    <p class="dek">同型号机器难跨机复用，根源在于把单机误差写死在了代码里。新架构要求<strong>策略严禁硬编码单机参数</strong>：每台新机先跑一遍 15 分钟 <code>Auto-SysID</code> 自动体检，将实测滞后、畸变、手眼偏置与传感器可用清单写入档案，结合 <code>harness_kb</code> 供所有技能读取。</p>
     <div id="profiles" class="profiles">
       <div class="profile-select" role="group" aria-label="选择档案类别">
-        <button data-profile="0" aria-pressed="true" aria-controls="profile-0">机械结构与坐标系</button>
-        <button data-profile="1" aria-pressed="false" aria-controls="profile-1">相机与感知输入</button>
-        <button data-profile="2" aria-pressed="false" aria-controls="profile-2">夹爪与力反馈</button>
-        <button data-profile="3" aria-pressed="false" aria-controls="profile-3">底盘与作业环境</button>
-        <button data-profile="4" aria-pressed="false" aria-controls="profile-4">技能接口与版本</button>
-        <button data-profile="5" aria-pressed="false" aria-controls="profile-5">运行状态与异常</button>
+        <button data-profile="0" aria-pressed="true" aria-controls="profile-0">机械结构与滞后模型</button>
+        <button data-profile="1" aria-pressed="false" aria-controls="profile-1">相机畸变与手眼标定</button>
+        <button data-profile="2" aria-pressed="false" aria-controls="profile-2">夹爪力控与降级能力</button>
+        <button data-profile="3" aria-pressed="false" aria-controls="profile-3">底盘特性与作业台面</button>
+        <button data-profile="4" aria-pressed="false" aria-controls="profile-4">技能接口与底座版本</button>
+        <button data-profile="5" aria-pressed="false" aria-controls="profile-5">运行状态与黑匣子</button>
       </div>
       <div class="profile-data" aria-live="polite">
         <article id="profile-0">
           <div class="data-kicker">MOTION <span>机械臂 · 腰部 · 升降导轨</span></div>
-          <h3>手臂够不到时，该先调什么？</h3>
-          <dl><dt>手册记录</dt><dd>关节和导轨的方向、可用范围、标定姿态，以及工具中心点（TCP）和夹爪触觉中心的坐标关系。</dd>
-          <dt>现场核对</dt><dd>读回关节角、末端位姿、导轨和腰的位置。确认移动命令与读数使用的参考点和坐标轴。</dd>
-          <dt>开发用途</dt><dd>有些求解器只读取导轨高度。需要改变工作高度时，单独安排升降、核对实际位置，再让手臂接近目标。</dd></dl>
+          <h3>手臂够不到或滞后超限时，靠档案怎么对齐？</h3>
+          <dl><dt>自动体检实测</dt><dd>通过正弦/阶跃扫描测出每台机实际的关节跟踪滞后（实测约 0.1 s 一阶响应）、可用行程、导轨正负方向与 URDF 构型分支。</dd>
+          <dt>现场核对</dt><dd>同时记录末端工具中心点（TCP）与手腕相机支架的空间包络，避障规划和轻仿真器自动加载同一组物理参数。</dd>
+          <dt>开发用途</dt><dd>C/C++ 全身运动学求解器直接读取单机限位与安全盒边界；需要拓宽高度范围时，由导轨与腰部协同保持手臂处于高裕度区间。</dd></dl>
         </article>
         <article id="profile-1" hidden>
-          <div class="data-kicker">VISION <span>相机 · 时间戳 · 目标框</span></div>
-          <h3>识别框能直接交给抓取吗？</h3>
-          <dl><dt>手册记录</dt><dd>抓取策略接受哪路相机、识别节点怎样输出候选框、图像和框使用哪个坐标系。</dd>
-          <dt>现场核对</dt><dd>检查实际相机来源和拍摄时间。移动后重新取帧，保证目标框和参考图来自同一张图。</dd>
-          <dt>开发用途</dt><dd>先定位错相机、旧画面或错误选框。只修改选物规则时，可以保留原有识别与抓取接口。</dd></dl>
+          <div class="data-kicker">VISION <span>镜头畸变 k1 · 手眼外参 · 时间戳</span></div>
+          <h3>出厂参数在视野边缘失真了怎么办？</h3>
+          <dl><dt>自动体检实测</dt><dd><code>Auto-SysID</code> 自动拟合各相机实测径向畸变（如单参数 <code>k1</code> 修正出厂过矫正偏差）及手眼常值偏置，避免边缘物体高度算错几厘米。</dd>
+          <dt>现场核对</dt><dd>所有视觉观测必须与图像捕获时间戳同步的关节 FK 和底盘里程计绑定，从根源消除高速运动下的通信延迟误差。</dd>
+          <dt>开发用途</dt><dd>常驻隔离视觉服务自动读取本机标定，统一输出 3D 坐标、轮廓尺寸与不确定度（如视野边缘自动放宽近距搜索半径）。</dd></dl>
         </article>
         <article id="profile-2" hidden>
-          <div class="data-kicker">GRIP <span>夹爪开度 · 指垫力 · 手腕外力</span></div>
-          <h3>夹爪合上，能证明抓到了吗？</h3>
-          <dl><dt>手册记录</dt><dd>夹爪能读取哪些量、是否支持限力参数、传感器标定和已知偏差，以及哪些节点会张开夹爪。</dd>
-          <dt>现场核对</dt><dd>对比动作前后的开度、受力变化和图像。传感器可能有偏差，不能只凭单个数值判断手里为空。</dd>
-          <dt>开发用途</dt><dd>把“爪动了”“夹住了”“拿对了”分开验收。状态未知时按持物处理，避免复位时误放手。</dd></dl>
+          <div class="data-kicker">GRIP <span>指垫 loadcell · 腕部六维力 · 降级策略</span></div>
+          <h3>换台机器指尖传感器异常或缺失，还能跑吗？</h3>
+          <dl><dt>自动体检实测</dt><dd>记录夹爪零点开度 <code>gap0</code>、最大限力、<code>loadcell</code> 灵敏度、腕力基线偏置，以及静态开关机下各传感器的真实在线清单。</dd>
+          <dt>现场核对</dt><dd>用“触发接触 + 夹爪未完全闭合 + 载荷保持”多信号联合判断抓稳；遇桌反顶先微抬卸力，避免误把桌面对指垫的压力当成目标。</dd>
+          <dt>开发用途</dt><dd>支持<strong>传感器缺失自动降级</strong>：当某台机指尖力传感器临时失效时，策略按能力清单自动切换为夹爪位置+电机电流辅助判别，不整机趴窝。</dd></dl>
         </article>
         <article id="profile-3" hidden>
-          <div class="data-kicker">MOBILITY <span>导航点 · 里程计 · 桌面高度</span></div>
-          <h3>什么时候可以从导航切到识别？</h3>
-          <dl><dt>手册记录</dt><dd>注册点与别名、定位条件、行驶时的机身高度要求、作业台高度基准和测量参考系。</dd>
-          <dt>现场核对</dt><dd>从目标机读取注册点。到达后连续检查速度、里程计位置和朝向变化，确认底盘已经停稳。</dd>
-          <dt>开发用途</dt><dd>把停稳确认放在拍照之前。换工位时重新量桌面、核对坐标基准，保留后续识别与选物逻辑。</dd></dl>
+          <div class="data-kicker">MOBILITY <span>舵轮延迟 · 刹车曲线 · 虚拟桌高</span></div>
+          <h3>怎么实现底盘和手臂丝滑联动而不撞桌？</h3>
+          <dl><dt>自动体检实测</dt><dd>自动标定底盘线速度/角速度响应延迟（如 <code>0.08 s</code> 控制飞行延迟）、舵轮转角收敛特性与最大减速度，用于前馈与刹车曲线规划。</dd>
+          <dt>现场核对</dt><dd>结合轻触桌面标定与视觉底边实时监测，建立动态虚拟桌面高度约束；运行中若桌子被人推高或碰触桌沿，约束实时上调。</dd>
+          <dt>开发用途</dt><dd>保证移动逼近时底盘与桌子保持安全距离，只有当末端升至安全高度之上才允许收紧接近距离。</dd></dl>
         </article>
         <article id="profile-4" hidden>
-          <div class="data-kicker">CATALOG <span>节点目录 · 参数 · 功能开关</span></div>
-          <h3>不同机器上的同名动作能通用吗？</h3>
-          <dl><dt>手册记录</dt><dd>基础节点、机载技能目录快照、可用或试用等级、风险、依赖版本、已知缺陷和实测范围。</dd>
-          <dt>现场核对</dt><dd>对照目标机当前目录确认节点是否开放、参数是否存在。相同的夹爪动作可能支持不同的力和速度设置。</dd>
-          <dt>开发用途</dt><dd>迁移流程前先找出不兼容的节点。通用部分继续复用，只为存在差异的接口做适配和验证。</dd></dl>
+          <div class="data-kicker">CATALOG <span>SDK 能力 · 拖动模式 · 版本契约</span></div>
+          <h3>底层开放了哪些直接控制与示教模式？</h3>
+          <dl><dt>能力清单</dt><dd>记录目标机 <code>rustbot</code> 协议版本、<code>admittance / position / drag / manual</code> 模式支持情况、以及常驻视觉服务的健康状态。</dd>
+          <dt>现场核对</dt><dd>进入 <code>drag</code>（带重力补偿纯力跟随）需六维力数据新鲜；若无六维力传感器，自动切至 <code>manual</code>（零力矩手动拖动）完成示范采集。</dd>
+          <dt>开发用途</dt><dd>每个成品技能包均声明最低底座版本与必需传感器清单，跨机分发前秒级完成兼容性自检。</dd></dl>
         </article>
         <article id="profile-5" hidden>
-          <div class="data-kicker">RUNTIME <span>占用 · 保护状态 · 任务事件</span></div>
-          <h3>页面显示执行中，机器人还在动吗？</h3>
-          <dl><dt>手册记录</dt><dd>如何读取电量、急停、力保护、技能服务状态和控制权占用，以及任务暂停、断联的已知表现。</dd>
-          <dt>现场核对</dt><dd>结合最近事件、数据更新时间和实时画面检查进度。任务状态可能滞后，断联后也可能仍在执行。</dd>
-          <dt>开发用途</dt><dd>把服务忙、画面过期和物理动作未完成分开排查。无法确认停止时，立即请现场人员确认，不重复提交。</dd></dl>
+          <div class="data-kicker">RUNTIME <span>硬件租约 · 黑匣子 · 验尸摘要</span></div>
+          <h3>跑飞或失败了，怎么不用翻几万行日志就定位？</h3>
+          <dl><dt>运行记录</dt><dd>安全闭环代理后台异步落盘 50 Hz 关节指令/实测、外力曲线、相机关键帧与阶段事件，不阻塞实时控制周期。</dd>
+          <dt>自动验尸</dt><dd>运行结束自动输出精简结构化摘要（例如第几秒触发哪条保护、横向偏几毫米、跟踪滞后多少弧度），直接喂给 Agent 精准修复。</dd>
+          <dt>回归沉淀</dt><dd>典型现场翻车片段经脱敏打包后，一键收入团队“翻车博物馆”回归测试集，防止同类问题在其他机器复发。</dd></dl>
         </article>
       </div>
     </div>
-    <div class="source-row"><h3>每条事实都能追溯</h3><p>记录适用机器、日期、证据来源、核实程度和失效条件。源码推断、其他机器的经验与本机实测分别标注。新证据通过新记录更正旧结论，保留历史。实时状态仍要在开工后另查。</p></div>
+    <div class="source-row"><h3>每条实测都可追溯</h3><p><code>harness_kb</code> 继续作为事实唯一来源，严格区分源码推断、邻机经验与本机实测，支持 <code>SOURCE_DRIFT</code> 漂移提醒与自动对账；单机物理参数全部外置进档案，彻底实现“策略与机器解耦”。</p></div>
   </section>
 
   <section id="example" class="band engineering">
     <div class="wrap chapter">
-      <div class="eyebrow"><span></span> SKILL DEVELOPMENT</div>
-      <h2>开发新技能，哪些工作可以省下来？</h2>
-      <p class="dek">先把任务拆成能单独验证的动作，再找出真正缺少的那一步。比如把“抓取指定物品”改成“按清单优先级抓取”，如果候选框已经够用，就可以先改选物规则。</p>
-      <div class="pipeline" aria-label="动作复用示意">
-        <div><span>复用感知</span><h3>识别候选物</h3><code>detection</code><p>输出参考图和候选框</p></div>
-        <div class="changed"><span>本次改动</span><h3>按清单匹配</h3><code>python_executor</code><p>从候选中选出目标框</p></div>
-        <div><span>复用动作</span><h3>抓取目标</h3><code>pick</code><p>接收与参考图匹配的框</p></div>
-        <div><span>复用验收</span><h3>核对实物</h3><code>look_frame</code><p>看是否拿起了指定物品</p></div>
+      <div class="eyebrow"><span></span> DEMO DEVELOPMENT LOOP</div>
+      <h2>开发提速引擎：手拖示教 + 三态仿真 + 秒级热重载</h2>
+      <p class="dek">要让出 Demo 速度稳超野路子，核心是把“人类点拨一下最难的动作 + 本地轻仿真自动卷参数 + 常驻底座热重载 + 自动黑匣子验尸”连成一条流水线，用机器并行算力代替人盯真机盲猜。</p>
+
+      <div class="diagram-card">
+        <div class="diagram-head">
+          <h3>图解 3 · 闭环技能高效研发流水线</h3>
+          <span class="diagram-tag">DEMO LOOP · &lt; 3S HOT-RELOAD</span>
+        </div>
+        <p class="diagram-lead">现场人员用原生拖动模式走一遍并留文字 <code>note</code>；Agent 理解意图后写成泛化闭环，先在轻仿真并行扫参并过“翻车博物馆”，再借助常驻底座秒级热更新上真机。</p>
+        <div class="diagram-scroll">
+          <svg class="diagram-svg" viewBox="0 0 980 288" role="img" aria-label="闭环技能研发流水线图：人类拖动示教输入轨迹与 note，经过 Real/Sim/Replay 三态统一后端与轻仿真扫参、常驻底座热重载跑真机、再到黑匣子自动验尸并回流迭代。">
+            <defs>
+              <marker id="arr-3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#198bd6"/>
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="20" y="22" width="220" height="176" rx="10" class="d-card"/>
+            <text x="36" y="48" class="d-tag">01 · 人类手拖示教（可选）</text>
+            <line x1="36" y1="60" x2="224" y2="60" stroke="#dce4ed" stroke-width="1"/>
+            <text x="36" y="86" class="d-title-sm">drag / manual 原生拖动</text>
+            <text x="36" y="112" class="d-sub">· 不限时长，自主启停</text>
+            <text x="36" y="136" class="d-sub">· start / mark / end + note</text>
+            <text x="36" y="160" class="d-sub">· 录轨迹 + 力 + 同期双目图</text>
+            <text x="36" y="184" class="d-label-blue">Agent 理解意图泛化为闭环</text>
+
+            <line x1="240" y1="110" x2="256" y2="110" class="d-arrow-blue" marker-end="url(#arr-3)"/>
+
+            <!-- Step 2 -->
+            <rect x="260" y="22" width="220" height="176" rx="10" class="d-card-soft"/>
+            <text x="276" y="48" class="d-tag">02 · 三态统一后端验证</text>
+            <line x1="276" y1="60" x2="464" y2="60" stroke="#dce4ed" stroke-width="1"/>
+            <text x="276" y="86" class="d-title-sm">Real / Sim / Replay 同码切换</text>
+            <text x="276" y="112" class="d-sub">· 轻仿真自动并行扫优参数</text>
+            <text x="276" y="136" class="d-sub">· 注入推桌/滑移/遮挡扰动</text>
+            <text x="276" y="160" class="d-sub">· 跑“翻车博物馆”历史回归</text>
+            <text x="276" y="184" class="d-label-blue">85%+ 迭代不占用真机</text>
+
+            <line x1="480" y1="110" x2="496" y2="110" class="d-arrow-blue" marker-end="url(#arr-3)"/>
+
+            <!-- Step 3 -->
+            <rect x="500" y="22" width="220" height="176" rx="10" class="d-card-blue"/>
+            <text x="516" y="48" class="d-tag">03 · 常驻底座秒级热重载</text>
+            <line x1="516" y1="60" x2="704" y2="60" stroke="#bde0fa" stroke-width="1"/>
+            <text x="516" y="86" class="d-title-sm">策略热更新 &lt; 3 s 上机</text>
+            <text x="516" y="112" class="d-sub">· 硬件租约与相机流常驻</text>
+            <text x="516" y="136" class="d-sub">· SAM 3 / 追踪显存不重加载</text>
+            <text x="516" y="160" class="d-sub">· 告别反复回零等待（40s→3s）</text>
+            <text x="516" y="184" class="d-label-blue">真机跑 50 Hz 闭环验证</text>
+
+            <line x1="720" y1="110" x2="736" y2="110" class="d-arrow-blue" marker-end="url(#arr-3)"/>
+
+            <!-- Step 4 -->
+            <rect x="740" y="22" width="220" height="176" rx="10" class="d-card-warn"/>
+            <text x="756" y="48" class="d-tag-warn">04 · 黑匣子自动验尸</text>
+            <line x1="756" y1="60" x2="944" y2="60" stroke="#ebcab7" stroke-width="1"/>
+            <text x="756" y="86" class="d-title-sm">精简归因摘要直喂 Agent</text>
+            <text x="756" y="112" class="d-sub">· 定位哪一秒、何种原因失败</text>
+            <text x="756" y="136" class="d-sub">· 输出跟踪误差/峰值力/图帧</text>
+            <text x="756" y="160" class="d-sub">· 告别手动写脚本翻万行日志</text>
+            <text x="756" y="184" class="d-tag-warn">异常样本自动入博物馆</text>
+
+            <!-- Feedback return path -->
+            <path d="M 850 198 L 850 246 L 130 246 L 130 202" class="d-arrow-blue" marker-end="url(#arr-3)"/>
+            <rect x="275" y="230" width="430" height="30" rx="15" class="d-card-blue"/>
+            <text x="490" y="250" text-anchor="middle" class="d-title-sm">失败摘要回流精准修 Bug · 稳定后一键发布成标准 Skill Bundle</text>
+          </svg>
+        </div>
+        <p class="diagram-cap">重点说明：人类拖动示教<strong>不采用遥操</strong>，且<strong>不设 10 秒时长限制</strong>，由现场人员自主决定起止时机并写上关键语义 <code>note</code>，让 Agent 从起点把几何与避障思路做对，而不是靠算法盲试。</p>
       </div>
-      <p class="caption">前三步是任务节点的设计示例，能否使用取决于目标机。最后一步用 robot-dev 读取画面，再由人核对实物。</p>
+
+      <div class="pipeline" aria-label="骨架模板与能力组件复用">
+        <div><span>步骤 1 · 选骨架</span><h3>套用任务脚手架</h3><code>tabletop / mobile / bimanual</code><p>预置桌面分拣、移动抓取、双臂柔性、精密装配四套模板，零白纸冷启动</p></div>
+        <div class="changed"><span>步骤 2 · 注入示教</span><h3>融合意图与状态机</h3><code>drag + note → policy</code><p>参考人类手拖路线与障碍避让规则，写成支持物体移位重瞄的 50 Hz 闭环</p></div>
+        <div><span>步骤 3 · 调标准件</span><h3>复用视觉与运动学</h3><code>vision_bus + qp_ik</code><p>直接调用隔离版 SAM 3 / 30 Hz 追踪与 C/C++ 全身 IK，无需重造轮子</p></div>
+        <div><span>步骤 4 · 仿真过关</span><h3>扫参回归与热重载</h3><code>sim + replay + hot_reload</code><p>轻仿真自动并行寻优，再通过常驻底座秒级上机验证并留黑匣子</p></div>
+      </div>
+
       <div class="dev-split">
         <div>
-          <h3>换一种需求，改哪一层？</h3>
+          <h3>提效又提能的 4 个高杠杆做法</h3>
           <ol class="case-steps">
-            <li><h4>换工位，保留抓取策略</h4><p>把目的地留作运行时填写的变量。先核对导航点、桌高和视角，停稳后重新识别，不沿用上一次的框。</p></li>
-            <li><h4>换目标，先检查候选列表</h4><p>识别结果中已有正确目标，就先改匹配规则。候选列表里根本没有它，优先检查相机、可见性和识别模块。</p></li>
-            <li><h4>动作不稳定，缩小复测范围</h4><p>比较计划与读回位置，再看物体是否移动。区分目标选错、手臂没到位和夹持失败，分别调整后再联调。</p></li>
+            <li><h4>多 Agent 并发分工</h4><p>统一 <code>RobotBackend</code> 与视觉服务契约后，感知 Agent（优化追踪与分割）、控制 Agent（迭代状态机）、红队评测 Agent（在仿真里注入推桌/遮挡用例）可同时推进。</p></li>
+            <li><h4>从单臂差分 IK 升级到 C/C++ 全身 QP</h4><p>用解析雅可比替代纯 numpy 有限差分单臂 IK，结合自碰撞与避障约束做全身 QP 求解，解锁双臂协同与窄空间作业。</p></li>
+            <li><h4>资源隔离的 3D/6D 通用视觉总线</h4><p>对视觉服务做严格 CPU/GPU 隔离防卡死主控，低频开放词检测 + 高频 30 Hz 跟踪 + 6D 姿态，不再局限于纯色目标。</p></li>
+            <li><h4>多角色按需分工（不搞无脑重跑）</h4><p>常规流水线任务用现有 <code>talk2dag</code>；动态新动作由 Agent 写 50 Hz 代码；极难建模的局部柔性操作可挂接 VLA/RL 原子技能插件。</p></li>
           </ol>
         </div>
         <div class="cards">
-          <div class="cards-heading"><h3>查看技能卡</h3><span>接口摘要</span></div>
+          <div class="cards-heading"><h3>查看接口与技能卡</h3><span>契约摘要</span></div>
           <div class="card-controls" role="group" aria-label="技能卡示例">
             <button data-skill="0" aria-pressed="true" aria-controls="skill-0">抓取</button>
             <button data-skill="1" aria-pressed="false" aria-controls="skill-1">导航</button>
             <button data-skill="2" aria-pressed="false" aria-controls="skill-2">升降</button>
+            <button data-skill="3" aria-pressed="false" aria-controls="skill-3">闭环包</button>
           </div>
           <article id="skill-0">
             <code>pick</code>
@@ -210,93 +523,230 @@
             <code>reset_rail</code>
             <dl><dt>输入</dt><dd>经确认的导轨目标位置。</dd><dt>前提</dt><dd>核对本机的升降方向、行程、手臂姿态和周边空间。</dd><dt>验收</dt><dd>读回实际位置，与目标比较。未确认到位前不接后续手臂动作。</dd><dt>失败排查</dt><dd>分清坐标参考点、目标超限和位置未到，保留目标与读数的差值。</dd></dl>
           </article>
+          <article id="skill-3" hidden>
+            <code>closed_loop_skill</code>
+            <dl><dt>输入</dt><dd>任务语义参数（如目标描述词、放置区约束）与目标机 Profile。</dd><dt>依赖契约</dt><dd>声明所需底座版本（如 50 Hz 代理与视觉服务）及必需/可降级传感器清单。</dd><dt>运行方式</dt><dd>脱离大模型独立运行，支持 CLI 直跑或注册为 <code>talk2dag</code> 标准节点。</dd><dt>回归要求</dt><dd>附带轻仿真扰动用例与历史翻车录包测试，跨机经 <code>Auto-SysID</code> 后 0 改代码复用。</dd></dl>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
+  <section id="scale" class="wrap chapter">
+    <div class="eyebrow"><span></span> DISTRIBUTION &amp; CROSS-MACHINE SCALE</div>
+    <h2>跨机 Scale、团队分发与日常 0-Agent 复跑</h2>
+    <p class="dek">做好的 Demo 不该只活在某台开发机的一堆补丁文件里。拆成“电脑端工具 + 机端常驻底座 + 成品技能仓”三块独立分发后，同型号机器只需体检一次就能 0-Agent 直接复用，测试、交付与运维都能直接上手。</p>
+
+    <div class="diagram-card">
+      <div class="diagram-head">
+        <h3>图解 4 · 三块分发、0-Agent 跨机复制与 3 种日常复跑入口</h3>
+        <span class="diagram-tag">SCALE · ZERO-AGENT REPLAY</span>
+      </div>
+      <p class="diagram-lead">开发期重度依赖 Agent，跨同型机批量复制时完全不用 Agent；只有新现场遇到未知环境坑连续失败时，才按需唤醒 Agent 看黑匣子摘要“救火”。</p>
+      <div class="diagram-scroll">
+        <svg class="diagram-svg" viewBox="0 0 980 356" role="img" aria-label="三块分发与跨机复制链路图：左侧为电脑端套件、机端底座与成品技能仓三块分发；中间为同型机 Auto-SysID 体检后 0-Agent 复制及传感器降级、按需救火机制；右侧为 CLI、talk2dag 节点与对话调用 3 种复跑入口。">
+          <defs>
+            <marker id="arr-4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6c849d"/>
+            </marker>
+            <marker id="arr-4b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#198bd6"/>
+            </marker>
+          </defs>
+
+          <!-- Column Headers -->
+          <text x="20" y="26" class="d-tag">一、三块独立分发（不打架）</text>
+          <text x="335" y="26" class="d-tag">二、同型机 0-Agent 跨机复制</text>
+          <text x="685" y="26" class="d-tag">三、3 种日常 0-Agent 复跑入口</text>
+
+          <!-- Left Column -->
+          <rect x="20" y="42" width="275" height="90" rx="9" class="d-card"/>
+          <text x="36" y="67" class="d-title-sm">① 工程师电脑端（开发套件）</text>
+          <text x="36" y="90" class="d-sub">Git 仓 / uv 包 + Agent 插件</text>
+          <text x="36" y="114" class="d-sub-sm">3 分钟装好 · 仓库零内网敏感信息</text>
+
+          <rect x="20" y="146" width="275" height="90" rx="9" class="d-card-soft"/>
+          <text x="36" y="171" class="d-title-sm">② 机器人端（常驻底座）</text>
+          <text x="36" y="194" class="d-sub">隔离目录安装（不碰原生环境）</text>
+          <text x="36" y="218" class="d-sub-sm">随系统 OTA 升级或一键脚本推送</text>
+
+          <rect x="20" y="250" width="275" height="90" rx="9" class="d-card"/>
+          <text x="36" y="275" class="d-title-sm">③ 成品技能仓（Skill Registry）</text>
+          <text x="36" y="298" class="d-sub">按版本独立发版 · 支持秒级回滚</text>
+          <text x="36" y="322" class="d-sub-sm">声明底座版本与必需传感器清单</text>
+
+          <!-- Arrows Left -> Middle -->
+          <line x1="295" y1="87" x2="331" y2="87" class="d-arrow" marker-end="url(#arr-4)"/>
+          <line x1="295" y1="191" x2="331" y2="191" class="d-arrow-blue" marker-end="url(#arr-4b)"/>
+          <line x1="295" y1="295" x2="331" y2="295" class="d-arrow" marker-end="url(#arr-4)"/>
+
+          <!-- Middle Column -->
+          <rect x="335" y="42" width="310" height="148" rx="10" class="d-card-blue"/>
+          <text x="352" y="69" class="d-title">同型号新机直接复用（0-Agent）</text>
+          <text x="352" y="96" class="d-sub">1. 跑 15 分钟 Auto-SysID 自动体检</text>
+          <text x="352" y="120" class="d-sub">2. 生成新机 Profile（滞后/畸变/手眼）</text>
+          <text x="352" y="144" class="d-good">3. 同一技能包 0 改代码、0 Agent 开跑</text>
+          <text x="352" y="170" class="d-sub-sm">※ 异构机型仅需一次性补充薄驱动适配</text>
+
+          <rect x="335" y="204" width="310" height="136" rx="10" class="d-card-warn"/>
+          <text x="352" y="230" class="d-tag-warn">异常处理与现场降级机制</text>
+          <text x="352" y="256" class="d-sub">· 非核心传感器失效 → 自动切换备用判别</text>
+          <text x="352" y="280" class="d-sub">· 新环境连续翻车 → 按需叫 Agent 救火</text>
+          <text x="352" y="304" class="d-sub">· 经验回写 KB 与“翻车博物馆”惠及全员</text>
+          <text x="352" y="326" class="d-sub-sm">（本体系不做车队级并发真机验收）</text>
+
+          <!-- Arrows Middle -> Right -->
+          <line x1="645" y1="87" x2="681" y2="87" class="d-arrow-blue" marker-end="url(#arr-4b)"/>
+          <line x1="645" y1="191" x2="681" y2="191" class="d-arrow" marker-end="url(#arr-4)"/>
+          <line x1="645" y1="295" x2="681" y2="295" class="d-arrow" marker-end="url(#arr-4)"/>
+
+          <!-- Right Column -->
+          <rect x="685" y="42" width="275" height="90" rx="9" class="d-card-dark"/>
+          <text x="701" y="67" class="d-title-white">① CLI 一行命令直接复跑</text>
+          <text x="701" y="90" class="d-sub-light">run &lt;技能&gt; --machine &lt;台号&gt;</text>
+          <text x="701" y="114" class="d-sub-light">自动读档案拉起代理 · 现场演示最快</text>
+
+          <rect x="685" y="146" width="275" height="90" rx="9" class="d-card"/>
+          <text x="701" y="171" class="d-title-sm">② talk2dag 网页点按钮 / 拼流</text>
+          <text x="701" y="194" class="d-sub">技能打包后注册为标准 DAG 节点</text>
+          <text x="701" y="218" class="d-sub-sm">串联导航与业务 · 非研发人员直接用</text>
+
+          <rect x="685" y="250" width="275" height="90" rx="9" class="d-card"/>
+          <text x="701" y="275" class="d-title-sm">③ 对话一句话调用成品包</text>
+          <text x="701" y="298" class="d-sub">Agent 识别任务后直接复用现成技能</text>
+          <text x="701" y="322" class="d-sub-sm">无需重新编写策略或重新上机试错</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="note-banner">
+      <div><strong>演进路线与真机占用说明：</strong>整个底座改造从 <strong>Phase 0 到 Phase 3（约 85%–90% 工作量）均在开发者本机离线完成，不需要真机一直开机</strong>；只有到了最后的 Phase 4 实机联调与跨机复跑验收，才需要短时开机并由现场人员看护验证。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>改造阶段</th><th>核心交付内容</th><th>是否需真机开机</th><th>验收里程碑</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 0 · 对齐基线</strong></td>
+            <td>收拢现有开发分支改动，确立安全代理、能力底座、技能包与示教录包目录规范。</td>
+            <td><span class="badge off">全程离线</span></td>
+            <td>仓库分支干净，既有单元测试基线清晰。</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 1 · 瘦身与代理</strong></td>
+            <td>取消开发期繁琐小步/额度/预检拦截；将流式控制升级为通用 50 Hz 无感安全代理与异步黑匣子。</td>
+            <td><span class="badge off">全程离线</span></td>
+            <td>假机跑通 50 Hz 实时纠偏、0.2 s 断联/硬撞刹停、热重载 &lt; 3 s。</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2 · Scale 底座</strong></td>
+            <td>统一 <code>Real/Sim/Replay</code> 后端、打包 <code>Auto-SysID</code> 与隔离视觉服务、扩展 C/C++ 全身 IK 与拖动示教器。</td>
+            <td><span class="badge off">全程离线</span></td>
+            <td>同套策略代码零修改切换仿真与录包回放；示教录包结构完整。</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3 · 打包与迁移</strong></td>
+            <td>打通技能仓发版、CLI 一行复跑与 <code>talk2dag</code> 节点注册，迁入抓药与移动抓取参考案例。</td>
+            <td><span class="badge off">全程离线</span></td>
+            <td>两类典型案例在仿真扰动与回归录包中全部跑通并可一键复跑。</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 4 · 真机与跨机</strong></td>
+            <td>在源机短时联调 50 Hz 安全代理与拖动录样；在另一台同型机跑体检并验证 0-Agent 直接复跑。</td>
+            <td><span class="badge on">短时开机验收</span></td>
+            <td>动作表现不低于原始极客脚本，且换机无需改代码直接成功。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="start" class="wrap chapter">
     <div class="eyebrow"><span></span> QUICK START</div>
-    <h2>从评估需求到保存技能</h2>
-    <p class="dek">在已配置 robot-dev 和消息钩子的项目中打开 Codex 或 Claude Code。以下示例发在项目聊天里，把「台号」连同引号换成实际编号。这个网页只展示说明，不会连接机器人。</p>
+    <h2>从新机体检到跨机复跑</h2>
+    <p class="dek">日常使用按角色分成三条极简路径：研发期有 Agent 协助提效，交付与复跑期完全 0-Agent 傻瓜运行。以下示例里的「台号」和「技能名」请替换为实际名称；本网页只作说明，不会连接真机。</p>
     <div class="walkthrough">
       <div class="step-tabs" role="group" aria-label="切换使用步骤">
-        <button data-step="0" aria-pressed="true" aria-controls="step-0"><span>01</span>先评估可行性</button>
-        <button data-step="1" aria-pressed="false" aria-controls="step-1"><span>02</span>授权并检查现场</button>
-        <button data-step="2" aria-pressed="false" aria-controls="step-2"><span>03</span>分段验证任务</button>
-        <button data-step="3" aria-pressed="false" aria-controls="step-3"><span>04</span>确认结果并复用</button>
+        <button data-step="0" aria-pressed="true" aria-controls="step-0"><span>01</span>新机体检与套模板</button>
+        <button data-step="1" aria-pressed="false" aria-controls="step-1"><span>02</span>现场手拖留示教</button>
+        <button data-step="2" aria-pressed="false" aria-controls="step-2"><span>03</span>闭环迭代与热重载</button>
+        <button data-step="3" aria-pressed="false" aria-controls="step-3"><span>04</span>发布与 0-Agent 复跑</button>
       </div>
       <div class="terminal">
-        <div class="terminal-head"><svg aria-hidden="true"><use href="#i-terminal"/></svg>项目对话示例<span id="step-counter">01 / 04</span></div>
+        <div class="terminal-head"><svg aria-hidden="true"><use href="#i-terminal"/></svg>命令行与对话示例<span id="step-counter">01 / 04</span></div>
         <article id="step-0">
-          <h3>只查手册，无需开工</h3>
-          <div class="snippet"><p>给「台号」开发按清单抓取的技能，由我验收，拿起清单中指定的物品才算完成。只查手册，把可复用节点、缺失接口和需要实测的假设分开列出，先不连接真机。</p></div>
-          <p class="tip">先看哪些动作有这台机器的实测记录，哪些只出现在技能目录里。缺少证据的步骤要单独验证。</p>
+          <h3>每台新机体检一次，套用任务骨架</h3>
+          <div class="snippet"><p>robot-harness sysid --machine 「台号」 &amp;&amp; robot-harness new-skill 「技能名」 --template tabletop-pick</p></div>
+          <p class="tip">15 分钟自动体检会量出本机关节滞后、手眼偏置、镜头畸变与在线传感器列表并写入档案；脚手架直接生成三态骨架，告别白纸起步。</p>
         </article>
         <article id="step-1" hidden>
-          <h3>先单独发送开工口令</h3>
-          <div class="snippet"><p>「台号」 开工</p></div>
-          <p class="tip">普通开工默认含逐步控制。用 <code>look_grant</code> 核对台号、有效期和实际权限。已签发的授权保持原样，旧版工具需先更新。</p>
-          <div class="snippet"><p>只检查机器人状态、任务占用和相机画面。核对本机节点目录与技能卡是否一致，检查所需参数和画面来源。只读，不执行动作。</p></div>
+          <h3>遇上绕障或刁钻接触，直接手拖留样</h3>
+          <div class="snippet"><p>robot-harness demo start --machine 「台号」 --mode drag --note "先绕开右侧水杯，再贴桌沿轻搓起目标"</p></div>
+          <p class="tip">切到原生 <code>drag</code>（无六维力则用 <code>manual</code>）后不限时自由拖动，途中可用 <code>demo mark --note "..."</code> 打关键点。</p>
+          <div class="snippet"><p>robot-harness demo end --note "夹紧后直直抬高 8cm 再横移"</p></div>
+          <p class="tip">结束自动打包关节轨迹、接触力、同期双目图像与全部文字 <code>note</code>，供 Agent 理解几何与避障意图。</p>
         </article>
         <article id="step-2" hidden>
-          <h3>先试流程，再验证实物</h3>
-          <div class="snippet"><p>保留已有识别和抓取节点，先测试清单匹配。覆盖找到一个目标、多个候选和无匹配三种情况。检查流程后用本地假机器人试跑，列出哪些结果还要通过真机验收。</p></div>
-          <p class="tip">无匹配时应终止本次抓取。首次真机测试需人在现场确认，先核对选框，再单独验证抓取，最后跑整套流程。</p>
+          <h3>先发开工窗口，让 Agent 闭环迭代</h3>
+          <div class="snippet"><p>「台号」 开工</p></div>
+          <p class="tip">窗口内 Agent 可自由写 50 Hz 闭环代码、调参并在轻仿真并行寻优及“翻车博物馆”跑回归；随后通过常驻底座 3 秒内热重载上真机验证，并读取黑匣子自动验尸摘要精准修 Bug。</p>
         </article>
         <article id="step-3" hidden>
-          <h3>核对最近一单，按实物标记</h3>
-          <div class="snippet"><p>这单成了</p></div>
-          <p class="tip">失败时改发「这单没成：抓起了相邻的物品」，按实际情况填写原因。先将成功流程保存为草稿，核对技能包的适用条件。</p>
-          <div class="snippet"><p>转正 &lt;包名&gt;</p></div>
-          <p class="tip">最近连续 3 次真机成功、每次都由你确认，并通过技能包检查后，才由你发出转正指令。正式流程不能依赖模型临场决策。</p>
+          <h3>打包进技能仓，任何同型机 0-Agent 复跑</h3>
+          <div class="snippet"><p>robot-harness pack publish 「技能名」 --register-talk2dag</p></div>
+          <p class="tip">发布后同时注册为 <code>talk2dag</code> 标准节点，业务团队可在网页点按钮或拼进长流程反复运行。</p>
+          <div class="snippet"><p>robot-harness run 「技能名」 --machine 「另一台号」</p></div>
+          <p class="tip">新机器跑过 <code>sysid</code> 后即可 0 改代码、0 Agent 直接复跑同一套技能包。</p>
         </article>
       </div>
     </div>
     <aside class="stop-note">
       <svg aria-hidden="true"><use href="#i-stop"/></svg>
-      <div><h3>需要停止时，单独发「停」</h3><p>也可以按本机停止页的红色按钮。工具会撤销授权，并尝试原地取消它发出的任务。SDK 直驱通道要单独验证停机功能。关闭对话不会让机器人停下。若显示「没确认停下」或「断了联系」，请立即到现场确认。</p></div>
+      <div><h3>需要停止时，单独发「停」或按停机页红钮</h3><p>安全代理在收到停机指令、聊天「停」或心跳中断后，将在 <code>0.2 s</code> 内平滑减速刹停、释放控制状态并保持夹爪当前夹持（<strong>绝不自动松爪</strong>）。关闭聊天窗不会让机器人停下；若未确认停止，请立即现场确认。</p></div>
     </aside>
     <details class="tool-index">
-      <summary>开发者参考 · 常用工具与返回结果</summary>
+      <summary>开发者参考 · 工具套件与核心入口一览</summary>
       <dl>
-        <dt><code>look_grant</code></dt><dd>在本机核对开工范围与有效期。它只读授权，不会授予权限。</dd>
-        <dt><code>look_state</code> / <code>look_frame</code></dt><dd>在授权范围内读取状态和相机画面。核对来源、新鲜度和缺失项。</dd>
-        <dt><code>try_fake_run</code></dt><dd>让本地假机器人执行流程，发现编排问题。不能由此推断真实抓取的成功率。</dd>
-        <dt><code>act_submit</code> / <code>look_run</code></dt><dd>授权且检查通过后提交任务。长任务异步提交，按单号跟踪最近事件，用 <code>act_wait</code> 等待收尾。</dd>
-        <dt><code>judge_hand</code></dt><dd>区分用户已确认空手和未知。没有可靠证据时按持物处理。</dd>
-        <dt><code>pack_status</code></dt><dd>查看草稿技能包的验证记录和离转正还缺什么。成功流程与现场适用条件一起保留。</dd>
+        <dt><code>sysid</code></dt><dd>15 分钟自动体检，测出滞后、畸变、手眼、底盘参数并生成本机 Profile 与能力清单。</dd>
+        <dt><code>demo start / mark / end</code></dt><dd>切入 <code>drag / manual</code> 原生拖动模式（不限时），录制轨迹、力与双目图并绑定用户 <code>note</code>。</dd>
+        <dt><code>sim / replay</code></dt><dd>同一份策略代码切换轻仿真自动扫参或“翻车博物馆”历史真机录包回归。</dd>
+        <dt><code>50 Hz proxy (hot reload)</code></dt><dd>唯一持有硬件控制租约的安全代理，强执 3 根保险丝，支持常驻底座下秒级热重载策略。</dd>
+        <dt><code>pack publish / run</code></dt><dd>发布带版本与传感器契约的技能包；一行命令脱离大模型跨同型机复跑或注册至 <code>talk2dag</code>。</dd>
+        <dt><code>look_grant / robot-doctor</code></dt><dd>核对开工授权与脱敏机器档案，开工前与排障时检查硬件健康、急停与传感器在线状态。</dd>
       </dl>
     </details>
   </section>
 
   <section class="band" id="limits"><div class="wrap chapter">
-    <div class="eyebrow"><span></span> CAPABILITIES</div>
-    <h2>能力边界在哪里？</h2>
-    <p class="dek">判断一个任务能做到哪一步，先找出最难的那个动作。它可能只缺流程，也可能需要开发新技能，甚至重新训练模型。</p>
+    <div class="eyebrow"><span></span> HYBRID BRAIN &amp; BOUNDARIES</div>
+    <h2>能力边界与三层混合大脑</h2>
+    <p class="dek">不同任务不需要用同一种手段硬解。新版 Harness 把高层语义理解、50 Hz 确定性闭环与局部学习型策略（VLA/RL）拆成三层各司其职，且全部在安全代理护航下运行。</p>
     <div class="levels">
-      <div class="level-head"><span>任务类型</span><span>典型需求</span><span>还需要什么</span></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>组合现有动作</h3><p>识别指定物品、抓起、送到指定位置。</p><p>核对这台机器的技能和点位，先试流程，再实测整套任务。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>增加流程节点</h3><p>增加新的候选筛选规则或自动验收逻辑。</p><p>写出缺少的步骤并离线测试，经确认后部署到目标机验证。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>开发新动作</h3><p>从侧面轻推物体，控制接触过程。</p><p>大模型可以自主选择控制方式，根据位姿和外力反馈调整方向与力度，最后用实测结果验收。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>重新训练模型</h3><p>换到有层板遮挡的货架后，原有抓法可能失效。</p><p>先排除视角、标定和空间问题。如果策略本身不会抓，就需要另行采集数据、训练和评测。</p></div>
+      <div class="level-head"><span>任务层 / 手段</span><span>典型场景</span><span>怎么分工配合</span></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>业务流拼装（talk2dag）</h3><p>跨工位巡检、多机派单、固定节点串联。</p><p>直接复用已转正的闭环技能节点与导航节点，在网页上填参数串联执行。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>高层慢思考（VLM / LLM）</h3><p>复杂语义筛选（按说明书分类、异常处置）。</p><p>约 1 Hz 做任务拆解、目标指派与异常调度，不直接干预 50 Hz 底层电机环。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>快闭环（Code-as-Policy）</h3><p>精细抓药、追抓移动物体、防撞避障与力控。</p><p>由 Agent 借助拖动示教与轻仿真固化为 50 Hz 代码，确定性高、延时低、易回归。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>学习原子技能（VLA / RL）</h3><p>极难几何建模的柔性叠布、高维接触插拔。</p><p>封装为独立原子技能插件供中层状态机按需切换调用，硬件安全仍由代理统一兜底。</p></div>
     </div>
-    <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么机器人报了成功，还要看照片？</h3>
-      <p>例如，夹爪被挡住了，程序仍可能返回成功。开度读数能说明夹爪动了多少，画面才能帮你确认抓到的是哪个物品。两种证据回答的是不同问题。</p></div>
+    <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么仍要保留黑匣子与真实图像证据？</h3>
+      <p>程序回报“夹爪到达位置”不代表抓对了物品，也可能是空抓或捏在边缘。保留同期图像与指垫力曲线，既是自动验尸修 Bug 的直接依据，也是判断能否放心转正上线的重要证据。</p></div>
     </aside>
   </div></section>
 
   <section id="faq"><div class="wrap chapter faq">
     <div><div class="eyebrow"><span></span> FAQ</div><h2>常见问题</h2></div>
     <div class="questions">
-      <details open><summary>Robot Harness 和抓取模型、运动控制器怎么配合？</summary><p>Harness 在任务规划和开发验证层工作。它决定何时识别、用哪个目标、调用什么动作、拿什么证据验收。常规任务由机器人已有的策略、运动规划器和控制器执行。开发新动作时，也可以通过机器人软件开发工具包（SDK）直接控制电机。</p></details>
-      <details><summary>下载这个网页就能控制机器人吗？</summary><p>不能。下载包只包含指南。常规任务可以通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK <strong>直接驱动所有底层电机</strong>，包括左右臂、双侧夹爪、腰、导轨和底盘的电机。具体接口与硬件支持情况因机器而异。</p></details>
-      <details><summary>用假机器人试跑能验证什么？</summary><p>静态校验用于发现节点、参数和连线问题。假机器人让开发者在不驱动硬件的条件下检查任务流程和异常处理。摩擦、夹持是否稳定、目标能否够到，仍要靠真实环境中的读数和画面验证。</p></details>
-      <details><summary>什么时候要确认「手里空」？</summary><p>工具没有可靠读数来证明夹爪是空的。只有你现场确认手里确实没有物品，才单独发送 <code>「台号」 手里空</code>。状态未知时按手里有东西处理，不能直接做可能张爪的复位或初始化。</p></details>
-      <details><summary>开发阶段，开工后大模型可以怎样控制机器人？</summary><p><strong>普通开工包含逐步控制。</strong>开发阶段，大模型可以自主选择和组合控制方式，调用现有技能、编排任务流程或直接驱动所有底层电机，无需逐项申请权限。<code>robot-dev</code> 的逐步控制权限覆盖左右臂、左右夹爪、导轨、腰和底盘。每一步计入本次开工的动作额度，急停和硬件保护始终保留。权限生效后，仍要检查目标机上对应的接口和实时反馈。</p></details>
-      <details><summary>同一个流程能直接换一台机器人跑吗？</summary><p>需要重新核对技能版本、相机、标定和现场点位。另一台机器人上的成功记录可以帮助设计测试，目标机器人仍要逐项验证。</p></details>
-      <details><summary>一个可复用的技能包具体保存什么？</summary><p>流程模板保存节点和连线。运行时变量留给操作者填写目标或目的地。技能包还记录依赖版本、现场前提、每步的验收方法、失败后的处理方式和历次结果。再次使用时，先核对版本与现场，再决定能否复用。</p></details>
-      <details><summary>技能包转正后，还需要大模型吗？</summary><p>正式技能包按已经验证的流程运行，默认不需要大模型参与。运行时才知道的目标框、配送点等信息，通常由人在页面上选择。场景或摆放条件变了，要先核对原来的前提。</p></details>
+      <details open><summary>50 Hz 闭环技能真机运行时，还会调用大模型吗？</summary><p><strong>不会。</strong>所谓 Code-as-Policy 是让大模型在开发阶段扮演机器人工程师，结合示教与仿真写出确定性的 50 Hz 控制代码。一旦跑在真机上，运行的是本地高频闭环代码和视觉基础模型（如 SAM 3），零大模型推理延迟。</p></details>
+      <details><summary>加了底层安全代理，会不会把动作拖慢或者经常误杀？</summary><p>本地 IPC 校验耗时在毫秒级，不影响 50 Hz 节拍。为了避免误杀高速甩臂（实测跟踪滞后约 <code>0.16 rad</code>）或急停惯性力（<code>8–10 N</code>），代理层只守带加速度补偿的硬碰撞红线（<code>30–35 N</code>）、硬件限位与 <code>0.2 s</code> 断联刹停，并区分“研发冲 Demo 档”和“多机交付档”。</p></details>
+      <details><summary>源机上开发好的 Demo，能直接拿到另一台机器上跑吗？还需要 Agent 吗？</summary><p><strong>同型号机器（如批量同款双臂轮式机）可以直接跑同一份代码，正常情况下完全不需要 Agent。</strong>新机先跑一遍 15 分钟 <code>Auto-SysID</code> 生成本机 Profile，同一套技能包就能 0 改代码开跑。只有当新现场遇到极端反光或传感器异常导致连续翻车时，才按需唤醒 Agent 看验尸摘要“救火”。跨完全不同的异构机型时，则需先做一次薄驱动与 URDF 适配。</p></details>
+      <details><summary><code>robot-doctor</code> 和 <code>talk2dag</code> 在新版 Harness 里怎么配合？</summary><p>两者全部保留且各自回到最擅长的位置：<code>robot-doctor</code> 提供全车队脱敏档案，并在开工前和排障时做硬件体检，不再在 50 Hz 循环里拖后腿；<code>talk2dag</code> 在开发期绕开，等技能稳定打包后注册为标准节点，用来做网页点按钮复跑与跨工位大流程拼装。</p></details>
+      <details><summary>人类拖动示教不用遥操，怎么保证“物体挪个位置”也能抓到？</summary><p>示教在原生的 <code>drag</code>（带重力补偿力跟随）或 <code>manual</code>（零力矩）模式下进行，不限时长，人通过 <code>start / mark / end</code> 记下关键位置和文字 <code>note</code>。Agent 提取的是参考路线、避障思路和接触逻辑，再结合实时视觉追踪写出闭环策略，而不是死板复读关节角度。</p></details>
+      <details><summary>团队其他工程师怎么安装分发，成品技能又怎么重复跑？</summary><p>拆成三块分发：电脑端开发套件 3 分钟 <code>uv</code> + 插件装好（不含敏感信息）；机端常驻底座随系统 OTA 或一键脚本部署进隔离目录；成品技能包独立进技能仓发版。交付或测试人员无需启动大模型，通过 CLI 一行命令、<code>talk2dag</code> 网页点按钮或一句话调用即可 0-Agent 反复跑。</p></details>
+      <details><summary>放开旧限制后，哪些底线绝对不放开？</summary><p>三条铁律永远不关：独占硬件租约互斥（绝不双端抢总线）；断联或喊停 <code>0.2 s</code> 平滑刹停且不自动松爪；带惯性补偿的物理限位与防撞力硬上限。同时严禁在策略代码里硬编码内网地址或单机私有参数。</p></details>
+      <details><summary>改造这套 Harness 或日常改策略，需要一直占用真机开机吗？</summary><p><strong>不需要。</strong>大约 85%–90% 的开发、重构、参数寻优与“翻车博物馆”录包回归都能在开发者电脑上全离线完成；只需要在最后真机安全代理验收、以及新机跑体检和实机验证的短窗口里开机配合。</p></details>
     </div>
   </div></section>
 </main>
