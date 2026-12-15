@@ -112,6 +112,8 @@ h3{font-size:1.15rem;letter-spacing:-.016em;line-height:1.55;font-weight:650}
 .questions{border-top:1px solid #d9dcdf}
 details{border-bottom:1px solid #d9dcdf}
 summary{cursor:pointer;font-weight:600;font-size:1.12rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.35rem}
+summary>span{flex:1;min-width:0}
+summary code{white-space:nowrap}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"";width:1rem;height:1rem;flex:none;background:linear-gradient(var(--ink) 0 0) center / 100% 1.75px no-repeat, linear-gradient(var(--ink) 0 0) center / 1.75px 100% no-repeat}
 details[open] summary:after{background:linear-gradient(var(--accent) 0 0) center /100% 2px no-repeat}

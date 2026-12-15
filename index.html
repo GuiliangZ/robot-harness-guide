@@ -59,7 +59,7 @@
       <div class="eyebrow"><span></span> 50 HZ CLOSED-LOOP HARNESS</div>
       <h1 id="title">Robot Harness</h1>
       <p class="lead">从 50 Hz 底层闭环到多机规模化复用</p>
-      <p class="summary">把重门禁拆成轻底座，只留 3 根平时无感的底层保险丝。Codex 与 Claude Code 结合自动体检、手拖示教与三态轻仿真，直接写出 50 Hz 实时闭环策略，并可 0-Agent 跨同型机批量复跑。</p>
+      <p class="summary">把重门禁拆成轻底座，只留 3 根平时无感的底层保险丝。砍掉繁琐聊天 Hook 开工、13 项硬检查与 52 项越权拦截，只保留极简会话目标锁。Codex 与 Claude Code 结合自动体检、对话主导手拖示教与三态轻仿真，直接写出跑在机器人本机的 50 Hz 闭环策略，并可 0-Agent 跨同型机批量复跑。</p>
       <div class="actions">
         <a class="btn primary" href="#workflow"><svg aria-hidden="true"><use href="#i-shield"/></svg>查看全新架构</a>
         <a class="btn" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>机器人档案</a>
@@ -97,8 +97,8 @@
         <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>打包与复跑</span></button>
       </div>
       <div id="flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
-        <h3>Codex / Claude Code · 一次开工授权，自由编排策略</h3>
-        <p>只需一次开工窗口授权，不再一步一请示。Agent 读取通用骨架与本机体检档案，自由编写 50 Hz 闭环 Python/C 代码并热更新验证，而真正运行在机器人上时并不调大模型。</p>
+        <h3>Codex / Claude Code · 极简会话目标锁（use &lt;台号&gt;）</h3>
+        <p>彻底砍掉聊天 Hook 开工、13 条硬检查与 52 项越权测试，仅用极简会话目标锁防发错台号。Agent 自由编写跑在机器人本机的 50 Hz 闭环代码，而真正执行时完全不调大模型。</p>
       </div>
 
       <div class="diagram-card">
@@ -124,27 +124,27 @@
             <!-- Top Row -->
             <rect x="20" y="16" width="420" height="92" rx="10" class="d-card-blue"/>
             <text x="38" y="40" class="d-tag">AGENT 研发层 · CODE-AS-POLICY</text>
-            <text x="38" y="64" class="d-title">Codex / Claude Code 自由编写 50 Hz 闭环策略</text>
-            <text x="38" y="88" class="d-sub">开发期绕开 talk2dag 预检 · 取消小步/额度/allowlist 限制</text>
+            <text x="38" y="64" class="d-title">Codex / Claude Code 自由编写 50 Hz 闭环</text>
+            <text x="38" y="88" class="d-sub">目标锁防错机 · 砍掉 Hook 开工 / 13 项硬查 / 52 项越权</text>
 
             <rect x="540" y="16" width="420" height="92" rx="10" class="d-card"/>
-            <text x="558" y="40" class="d-tag">人类现场示教（按需）</text>
-            <text x="558" y="64" class="d-title">手拖示教：drag（力跟随） / manual（零力矩）</text>
-            <text x="558" y="88" class="d-sub">不限时 · demo start / mark / end + note → 泛化写入闭环</text>
+            <text x="558" y="40" class="d-tag">人类与 AGENT 对话主导手拖示教</text>
+            <text x="558" y="64" class="d-title">drag / manual 拖动：边聊边自动打标存 note</text>
+            <text x="558" y="88" class="d-sub">不限时解放双手 · Agent 顺手代控夹爪 / 导轨</text>
 
             <!-- Top horizontal arrow: drag demo -> Agent -->
             <line x1="540" y1="62" x2="444" y2="62" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
-            <text x="492" y="52" text-anchor="middle" class="d-label-blue">录包+note</text>
+            <text x="492" y="52" text-anchor="middle" class="d-label-blue">对话+录包</text>
 
             <!-- Vertical connectors Top -> Middle -->
             <line x1="315" y1="108" x2="315" y2="148" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
-            <text x="305" y="133" text-anchor="end" class="d-label-blue">热更新策略</text>
+            <text x="305" y="133" text-anchor="end" class="d-label-blue">热重启策略子进程</text>
 
             <line x1="620" y1="108" x2="620" y2="148" class="d-arrow-warn" marker-end="url(#arr-1w)"/>
-            <text x="610" y="133" text-anchor="end" class="d-label">50 Hz 期望指令 (IPC)</text>
+            <text x="610" y="133" text-anchor="end" class="d-label">本机 50 Hz 指令 (IPC)</text>
 
             <line x1="720" y1="108" x2="720" y2="148" class="d-arrow" marker-end="url(#arr-1)"/>
-            <text x="730" y="133" class="d-label">切换 drag / manual</text>
+            <text x="730" y="133" class="d-label">切 drag / manual</text>
 
             <!-- Middle Row -->
             <rect x="20" y="152" width="165" height="196" rx="10" class="d-card-dashed"/>
@@ -158,7 +158,7 @@
             <line x1="185" y1="250" x2="201" y2="250" class="d-arrow" marker-end="url(#arr-1)"/>
 
             <rect x="205" y="152" width="250" height="196" rx="10" class="d-card"/>
-            <text x="221" y="177" class="d-title">常驻能力底座（免重复造轮子）</text>
+            <text x="221" y="177" class="d-title">机端常驻能力底座（进程间复用）</text>
             <rect x="220" y="191" width="220" height="42" rx="7" class="d-card-soft"/>
             <text x="232" y="210" class="d-title-sm">资源隔离通用视觉服务</text>
             <text x="232" y="226" class="d-sub-sm">SAM 3 + 30 Hz 追踪 + 双目 3D</text>
@@ -168,17 +168,17 @@
             <text x="232" y="276" class="d-sub-sm">解析雅可比 · 轻触 · 刚度夹爪</text>
 
             <rect x="220" y="291" width="220" height="42" rx="7" class="d-card-blue"/>
-            <text x="232" y="310" class="d-title-sm">策略热重载（&lt; 3 s）</text>
-            <text x="232" y="326" class="d-sub-sm">模型与硬件常驻 · 三态后端切换</text>
+            <text x="232" y="310" class="d-title-sm">本机策略子进程热重载（&lt; 3 s）</text>
+            <text x="232" y="326" class="d-sub-sm">与安全代理双进程隔离 · 不丢租约</text>
 
             <line x1="455" y1="250" x2="471" y2="250" class="d-arrow-blue" marker-end="url(#arr-1b)"/>
 
             <rect x="475" y="152" width="305" height="196" rx="10" class="d-card-warn"/>
-            <text x="492" y="176" class="d-tag-warn">唯一持有硬件控制租约</text>
-            <text x="492" y="197" class="d-title">50 Hz 无感安全闭环代理（3 根保险丝）</text>
+            <text x="492" y="176" class="d-tag-warn">常驻电闸 · 策略崩溃不挂代理</text>
+            <text x="492" y="197" class="d-title">机器人本机安全代理（3 根保险丝）</text>
 
             <rect x="490" y="209" width="275" height="38" rx="6" class="d-pill"/>
-            <text x="502" y="232" class="d-title-sm">① 租约互斥 + 断联/喊停 0.2 s 刹停不松爪</text>
+            <text x="502" y="232" class="d-title-sm">① 租约互斥 + 断联/stop 0.2 s 刹停不松爪</text>
 
             <rect x="490" y="254" width="275" height="38" rx="6" class="d-pill"/>
             <text x="502" y="277" class="d-title-sm">② 惯性补偿防撞红线（30–35 N 不误杀）</text>
@@ -193,7 +193,7 @@
             <text x="814" y="204" class="d-title-sm">业务拼装与复用</text>
             <text x="814" y="232" class="d-sub-sm">· 开发期完全绕开</text>
             <text x="814" y="256" class="d-sub-sm">· 成品注册为技能节点</text>
-            <text x="814" y="280" class="d-sub-sm">· 串联导航/多机任务</text>
+            <text x="814" y="280" class="d-sub-sm">· 薄桥接自动交接租约</text>
             <text x="814" y="312" class="d-label-blue">网页点按钮一键复跑</text>
 
             <!-- Middle -> Bottom Arrows -->
@@ -214,9 +214,9 @@
 
       <div class="architecture">
         <div><code>harness_kb + Auto-SysID</code><p>机器档案与实测事实库。新机跑 15 分钟自动体检，滞后、畸变与手眼参数直接落库。</p></div>
-        <div><code>50 Hz 安全闭环代理</code><p>唯一持有硬件租约。保留断联刹停、物理硬限与黑匣子，放开小步与额度束缚。</p></div>
+        <div><code>50 Hz 双进程安全代理</code><p>机端代理常驻（电闸）唯一持租约；策略子进程 3 秒热重载，策略崩溃不挂代理。</p></div>
         <div><code>robot-doctor</code><p>继续提供脱敏机器档案，负责开工前硬件体检与排障，不拖慢 50 Hz 运行期循环。</p></div>
-        <div><code>talk2dag</code><p>开发期绕开，成品打成技能包后注册为标准节点，接入网页点按钮与长流程业务串联。</p></div>
+        <div><code>talk2dag</code><p>开发期绕开，成品由薄桥接器自动交接租约并注册为标准节点，接入网页复跑。</p></div>
       </div>
       <noscript>新版架构把重门禁精简为 3 根无感底层保险丝，允许 Agent 编写 50 Hz 实时闭环代码，结合人类拖动示教与轻仿真验证，并支持 0-Agent 跨机复跑。</noscript>
     </div>
@@ -270,10 +270,10 @@
           <text x="692" y="80" class="d-mono">无感安全代理 + 隔离能力底座</text>
           <text x="692" y="96" class="d-sub-sm">50 Hz 实时闭环 + 0.2 s 硬件兜底</text>
           <line x1="680" y1="118" x2="942" y2="118" stroke="#bde0fa" stroke-width="1"/>
-          <text x="680" y="146" class="d-good">✓ 放开小步/额度/预检，自由写策略</text>
-          <text x="680" y="178" class="d-good">✓ 保留租约、防撞、黑匣子 3 根保险丝</text>
+          <text x="680" y="146" class="d-good">✓ 砍掉 Hook/13 项硬查/52 项越权，用目标锁</text>
+          <text x="680" y="178" class="d-good">✓ 双进程隔离，守住 3 根底层保险丝</text>
           <text x="680" y="210" class="d-good">✓ Auto-SysID 解耦参数，0-Agent 跨机</text>
-          <text x="680" y="242" class="d-good">✓ 成品封装回 talk2dag 重复运行</text>
+          <text x="680" y="242" class="d-good">✓ 薄桥接器自动交接租约挂回 talk2dag</text>
           <rect x="680" y="274" width="262" height="40" rx="7" class="d-card-dark"/>
           <text x="811" y="299" text-anchor="middle" class="d-title-white">兼得 50 Hz 高上限与跨机可复制</text>
         </svg>
@@ -305,19 +305,19 @@
 
     <div class="callout-grid">
       <article class="callout cut">
-        <span class="pill-tag">RELEASE · 大刀放开的旧限制</span>
-        <h3>消除开发摩擦：不再一步一审</h3>
+        <span class="pill-tag">RELEASE · 彻底砍掉的旧束缚</span>
+        <h3>极简目标锁取代繁琐门禁</h3>
         <ul>
-          <li><strong>放开控制层</strong>：解除 <code>sdk_stream</code> 单机型、静态离线轨迹限制，开放单/双臂、夹爪、导轨、腰与底盘的 50 Hz 实时闭环控制。</li>
-          <li><strong>甩掉开发期外部阻塞</strong>：编写和调试策略时不再硬性串接 <code>talk2dag</code> 预检与看板 13 项轮询，仅校验硬件租约与急停即可开工。</li>
-          <li><strong>取消仪式性确认</strong>：取消每次单关节小步方向验证、<code>2 cm / 2°</code> 步幅限制、200 步额度、30 分钟空手重复声明及自定义代码白名单禁用。</li>
+          <li><strong>砍掉 Hook、13 项硬查与 52 项越权拦截</strong>：全面移除聊天 Hook 开工、13 条硬检查与 52 条越权测试，同时取消 <code>2 cm / 2°</code> 步幅、200 步额度、30 分钟空手声明及白名单禁用。</li>
+          <li><strong>改为极简会话目标锁</strong>：每次用 <code>robot-harness use 「台号」</code> 声明当前操作对象，只防 Agent 手滑发错机器；停机直接用 <code>stop</code>、<code>Ctrl-C</code> 或急停红钮。</li>
+          <li><strong>全机身 50 Hz 闭环直驱</strong>：解除单机型与静态轨迹限制，放开全车队同/异构机器单双臂、夹爪、导轨、腰与底盘 50 Hz 闭环控制。</li>
         </ul>
       </article>
       <article class="callout keep">
-        <span class="pill-tag">3 FUSES · 只留 3 根隐形保险丝</span>
-        <h3>平时完全无感，出事才弹出的安全气囊</h3>
+        <span class="pill-tag">3 FUSES · 双进程隔离 + 3 根保险丝</span>
+        <h3>像“电闸与电器”一样隔离，平时无感</h3>
         <ul>
-          <li><strong>① 租约互斥 + 0.2 s 断联刹停</strong>：唯一代理持有 <code>rustbot</code> 独占租约防 CAN 总线打架；喊停或心跳丢失在 0.2 s 内平滑停住，且<strong>不自动松爪</strong>。</li>
+          <li><strong>① 双进程隔离 + 0.2 s 断联刹停</strong>：安全代理（电闸）常驻机器人本机唯一持租约，策略代码作为独立子进程（电器）跑在本机，3 秒热重启或崩溃都不搞挂代理；<code>stop</code> / <code>Ctrl-C</code> / 断联在 0.2 s 内平滑停住且<strong>不自动松爪</strong>。</li>
           <li><strong>② 带惯性补偿的物理硬红线</strong>：真机全速摆臂存在约 <code>0.16 rad</code> 滞后与 <code>8–10 N</code> 惯性力，代理只守硬件限位、底盘硬限速与 <code>30–35 N</code> 惯性补偿碰撞线，不误杀正常高速动作。</li>
           <li><strong>③ 异步黑匣子录包</strong>：后台零阻塞记录 50 Hz 状态、指令与关键帧，跑完自动产出失败归因摘要，零负担提升 Agent 修 Bug 效率。</li>
         </ul>
@@ -433,12 +433,12 @@
 
             <!-- Step 1 -->
             <rect x="20" y="22" width="220" height="176" rx="10" class="d-card"/>
-            <text x="36" y="48" class="d-tag">01 · 人类手拖示教（可选）</text>
+            <text x="36" y="48" class="d-tag">01 · Agent 主导手拖示教</text>
             <line x1="36" y1="60" x2="224" y2="60" stroke="#dce4ed" stroke-width="1"/>
-            <text x="36" y="86" class="d-title-sm">drag / manual 原生拖动</text>
-            <text x="36" y="112" class="d-sub">· 不限时长，自主启停</text>
-            <text x="36" y="136" class="d-sub">· start / mark / end + note</text>
-            <text x="36" y="160" class="d-sub">· 录轨迹 + 力 + 同期双目图</text>
+            <text x="36" y="86" class="d-title-sm">边拖边聊 · 解放双手</text>
+            <text x="36" y="112" class="d-sub">· 对话切 drag / manual 不限时</text>
+            <text x="36" y="136" class="d-sub">· Agent 提问引导自动存 note</text>
+            <text x="36" y="160" class="d-sub">· 顺手代控夹爪 / 导轨 + 录图力</text>
             <text x="36" y="184" class="d-label-blue">Agent 理解意图泛化为闭环</text>
 
             <line x1="240" y1="110" x2="256" y2="110" class="d-arrow-blue" marker-end="url(#arr-3)"/>
@@ -457,13 +457,13 @@
 
             <!-- Step 3 -->
             <rect x="500" y="22" width="220" height="176" rx="10" class="d-card-blue"/>
-            <text x="516" y="48" class="d-tag">03 · 常驻底座秒级热重载</text>
+            <text x="516" y="48" class="d-tag">03 · 双进程隔离热重载</text>
             <line x1="516" y1="60" x2="704" y2="60" stroke="#bde0fa" stroke-width="1"/>
-            <text x="516" y="86" class="d-title-sm">策略热更新 &lt; 3 s 上机</text>
-            <text x="516" y="112" class="d-sub">· 硬件租约与相机流常驻</text>
-            <text x="516" y="136" class="d-sub">· SAM 3 / 追踪显存不重加载</text>
-            <text x="516" y="160" class="d-sub">· 告别反复回零等待（40s→3s）</text>
-            <text x="516" y="184" class="d-label-blue">真机跑 50 Hz 闭环验证</text>
+            <text x="516" y="86" class="d-title-sm">本机策略子进程 &lt; 3 s 重启</text>
+            <text x="516" y="112" class="d-sub">· 代理电闸进程与租约常驻</text>
+            <text x="516" y="136" class="d-sub">· 视觉显存隔离不重加载</text>
+            <text x="516" y="160" class="d-sub">· 策略写崩也不会挂掉代理</text>
+            <text x="516" y="184" class="d-label-blue">本机跑 50 Hz 闭环验证</text>
 
             <line x1="720" y1="110" x2="736" y2="110" class="d-arrow-blue" marker-end="url(#arr-3)"/>
 
@@ -483,12 +483,12 @@
             <text x="490" y="250" text-anchor="middle" class="d-title-sm">失败摘要回流精准修 Bug · 稳定后一键发布成标准 Skill Bundle</text>
           </svg>
         </div>
-        <p class="diagram-cap">重点说明：人类拖动示教<strong>不采用遥操</strong>，且<strong>不设 10 秒时长限制</strong>，由现场人员自主决定起止时机并写上关键语义 <code>note</code>，让 Agent 从起点把几何与避障思路做对，而不是靠算法盲试。</p>
+        <p class="diagram-cap">重点说明：人类拖动示教<strong>不采用遥操</strong>、<strong>不设 10 秒限制</strong>；两只手正在拖臂时无需腾手敲键盘，直接跟 Agent 对话，由 Agent 主动引导提问、自动打标存 <code>note</code> 并顺手代控夹爪与导轨。</p>
       </div>
 
       <div class="pipeline" aria-label="骨架模板与能力组件复用">
         <div><span>步骤 1 · 选骨架</span><h3>套用任务脚手架</h3><code>tabletop / mobile / bimanual</code><p>预置桌面分拣、移动抓取、双臂柔性、精密装配四套模板，零白纸冷启动</p></div>
-        <div class="changed"><span>步骤 2 · 注入示教</span><h3>融合意图与状态机</h3><code>drag + note → policy</code><p>参考人类手拖路线与障碍避让规则，写成支持物体移位重瞄的 50 Hz 闭环</p></div>
+        <div class="changed"><span>步骤 2 · 对话示教</span><h3>Agent 主导意图采集</h3><code>agent_drag + note</code><p>边手拖边对话完成打标与夹爪配合，Agent 将路线与约束泛化成 50 Hz 闭环</p></div>
         <div><span>步骤 3 · 调标准件</span><h3>复用视觉与运动学</h3><code>vision_bus + qp_ik</code><p>直接调用隔离版 SAM 3 / 30 Hz 追踪与 C/C++ 全身 IK，无需重造轮子</p></div>
         <div><span>步骤 4 · 仿真过关</span><h3>扫参回归与热重载</h3><code>sim + replay + hot_reload</code><p>轻仿真自动并行寻优，再通过常驻底座秒级上机验证并留黑匣子</p></div>
       </div>
@@ -631,33 +631,33 @@
         <tbody>
           <tr>
             <td><strong>Phase 0 · 对齐基线</strong></td>
-            <td>收拢现有开发分支改动，确立安全代理、能力底座、技能包与示教录包目录规范。</td>
+            <td>在主干（<code>main</code>）提交留底后原地瘦身重构（不建多余分支），确立多机通用目录骨架。</td>
             <td><span class="badge off">全程离线</span></td>
-            <td>仓库分支干净，既有单元测试基线清晰。</td>
+            <td>主干留档清晰，新旧模块边界明确。</td>
           </tr>
           <tr>
             <td><strong>Phase 1 · 瘦身与代理</strong></td>
-            <td>取消开发期繁琐小步/额度/预检拦截；将流式控制升级为通用 50 Hz 无感安全代理与异步黑匣子。</td>
+            <td>彻底删除聊天 Hook 开工、13 条硬检查与 52 项越权测试，换成极简目标锁与双进程 50 Hz 安全代理。</td>
             <td><span class="badge off">全程离线</span></td>
-            <td>假机跑通 50 Hz 实时纠偏、0.2 s 断联/硬撞刹停、热重载 &lt; 3 s。</td>
+            <td>假机跑通 50 Hz 实时纠偏、0.2 s 断联/硬撞刹停、本机策略热重载 &lt; 3 s。</td>
           </tr>
           <tr>
             <td><strong>Phase 2 · Scale 底座</strong></td>
-            <td>统一 <code>Real/Sim/Replay</code> 后端、打包 <code>Auto-SysID</code> 与隔离视觉服务、扩展 C/C++ 全身 IK 与拖动示教器。</td>
+            <td>统一 <code>Real/Sim/Replay</code> 后端、打包 <code>Auto-SysID</code> 与隔离视觉服务、扩展 C/C++ 全身 IK 与对话手拖器。</td>
             <td><span class="badge off">全程离线</span></td>
             <td>同套策略代码零修改切换仿真与录包回放；示教录包结构完整。</td>
           </tr>
           <tr>
-            <td><strong>Phase 3 · 打包与迁移</strong></td>
-            <td>打通技能仓发版、CLI 一行复跑与 <code>talk2dag</code> 节点注册，迁入抓药与移动抓取参考案例。</td>
+            <td><strong>Phase 3 · 打包与桥接</strong></td>
+            <td>打通技能仓发版、CLI 一行复跑与 <code>talk2dag</code> 租约薄桥接器，迁入抓药与移动抓取参考案例。</td>
             <td><span class="badge off">全程离线</span></td>
             <td>两类典型案例在仿真扰动与回归录包中全部跑通并可一键复跑。</td>
           </tr>
           <tr>
-            <td><strong>Phase 4 · 真机与跨机</strong></td>
-            <td>在源机短时联调 50 Hz 安全代理与拖动录样；在另一台同型机跑体检并验证 0-Agent 直接复跑。</td>
+            <td><strong>Phase 4 · 全机型验收</strong></td>
+            <td>不绑单机靶子，覆盖同型多台真机与仿真机通用验证：联调安全代理、对话拖动与 0-Agent 跨机复跑。</td>
             <td><span class="badge on">短时开机验收</span></td>
-            <td>动作表现不低于原始极客脚本，且换机无需改代码直接成功。</td>
+            <td>各台适用机均可通过体检后 0 改代码跑通，动作表现不低于极客脚本。</td>
           </tr>
         </tbody>
       </table>
@@ -678,26 +678,24 @@
       <div class="terminal">
         <div class="terminal-head"><svg aria-hidden="true"><use href="#i-terminal"/></svg>命令行与对话示例<span id="step-counter">01 / 04</span></div>
         <article id="step-0">
-          <h3>每台新机体检一次，套用任务骨架</h3>
-          <div class="snippet"><p>robot-harness sysid --machine 「台号」 &amp;&amp; robot-harness new-skill 「技能名」 --template tabletop-pick</p></div>
-          <p class="tip">15 分钟自动体检会量出本机关节滞后、手眼偏置、镜头畸变与在线传感器列表并写入档案；脚手架直接生成三态骨架，告别白纸起步。</p>
+          <h3>锁定目标机、15 分钟体检并套用骨架</h3>
+          <div class="snippet"><p>robot-harness use 「台号」 &amp;&amp; robot-harness sysid &amp;&amp; robot-harness new-skill 「技能名」 --template tabletop-pick</p></div>
+          <p class="tip"><code>use</code> 先设定当前会话目标锁（防 Agent 发错台号）；15 分钟自动体检测出滞后、畸变、手眼与传感器清单并写入档案；脚手架生成三态骨架。</p>
         </article>
         <article id="step-1" hidden>
-          <h3>遇上绕障或刁钻接触，直接手拖留样</h3>
-          <div class="snippet"><p>robot-harness demo start --machine 「台号」 --mode drag --note "先绕开右侧水杯，再贴桌沿轻搓起目标"</p></div>
-          <p class="tip">切到原生 <code>drag</code>（无六维力则用 <code>manual</code>）后不限时自由拖动，途中可用 <code>demo mark --note "..."</code> 打关键点。</p>
-          <div class="snippet"><p>robot-harness demo end --note "夹紧后直直抬高 8cm 再横移"</p></div>
-          <p class="tip">结束自动打包关节轨迹、接触力、同期双目图像与全部文字 <code>note</code>，供 Agent 理解几何与避障意图。</p>
+          <h3>直接跟 Agent 对话：让它主导手拖示教</h3>
+          <div class="snippet"><p>我要给你演示一个绕开右侧水杯、贴桌沿轻搓抓起的动作。请切到拖动模式引导我，我拖到关键位置会告诉你打标，夹爪和导轨需要配合时也由你帮我控制。</p></div>
+          <p class="tip">两只手正在拖臂时完全不用敲键盘：Agent 自动切入原生 <code>drag</code> / <code>manual</code> 模式（不限时），边对话边帮你打 <code>mark</code> 存 <code>note</code>、顺手开合夹爪或调导轨，结束后自动打包轨迹、力与同期双目图。</p>
         </article>
         <article id="step-2" hidden>
-          <h3>先发开工窗口，让 Agent 闭环迭代</h3>
-          <div class="snippet"><p>「台号」 开工</p></div>
-          <p class="tip">窗口内 Agent 可自由写 50 Hz 闭环代码、调参并在轻仿真并行寻优及“翻车博物馆”跑回归；随后通过常驻底座 3 秒内热重载上真机验证，并读取黑匣子自动验尸摘要精准修 Bug。</p>
+          <h3>让 Agent 写 50 Hz 闭环、扫参并热重载上机</h3>
+          <div class="snippet"><p>基于刚才的示教录包，在已锁定的目标机上写出 50 Hz 闭环策略：先在轻仿真并行扫参并跑通“翻车博物馆”回归，然后热重载到本机验证，贴出黑匣子摘要。</p></div>
+          <p class="tip">没有 Hook 开工与额度审批卡点：策略子进程跑在机器人本机且支持 <code>&lt; 3 s</code> 热重启，安全代理进程始终常驻兜底；跑完自动产出极简验尸摘要供精准修复。</p>
         </article>
         <article id="step-3" hidden>
           <h3>打包进技能仓，任何同型机 0-Agent 复跑</h3>
           <div class="snippet"><p>robot-harness pack publish 「技能名」 --register-talk2dag</p></div>
-          <p class="tip">发布后同时注册为 <code>talk2dag</code> 标准节点，业务团队可在网页点按钮或拼进长流程反复运行。</p>
+          <p class="tip">发布后通过薄桥接器自动交接硬件租约并注册为 <code>talk2dag</code> 标准节点，业务团队可在网页点按钮或拼进长流程反复运行。</p>
           <div class="snippet"><p>robot-harness run 「技能名」 --machine 「另一台号」</p></div>
           <p class="tip">新机器跑过 <code>sysid</code> 后即可 0 改代码、0 Agent 直接复跑同一套技能包。</p>
         </article>
@@ -705,17 +703,18 @@
     </div>
     <aside class="stop-note">
       <svg aria-hidden="true"><use href="#i-stop"/></svg>
-      <div><h3>需要停止时，单独发「停」或按停机页红钮</h3><p>安全代理在收到停机指令、聊天「停」或心跳中断后，将在 <code>0.2 s</code> 内平滑减速刹停、释放控制状态并保持夹爪当前夹持（<strong>绝不自动松爪</strong>）。关闭聊天窗不会让机器人停下；若未确认停止，请立即现场确认。</p></div>
+      <div><h3>需要停止时，执行 stop、按 Ctrl-C 或急停红钮</h3><p>不依赖聊天 Hook。安全代理作为独立常驻进程，在收到 <code>robot-harness stop</code>、<code>Ctrl-C</code>、策略进程崩溃或心跳中断后，将在 <code>0.2 s</code> 内平滑减速刹停并保持夹爪当前夹持（<strong>绝不自动松爪</strong>）。若未确认停止，请立即现场确认。</p></div>
     </aside>
     <details class="tool-index">
       <summary>开发者参考 · 工具套件与核心入口一览</summary>
       <dl>
+        <dt><code>use &lt;台号&gt; / stop</code></dt><dd>极简会话目标锁（防发错机器）与一键 0.2 s 平滑刹停，取代旧版聊天 Hook 与 13 项硬检查。</dd>
         <dt><code>sysid</code></dt><dd>15 分钟自动体检，测出滞后、畸变、手眼、底盘参数并生成本机 Profile 与能力清单。</dd>
-        <dt><code>demo start / mark / end</code></dt><dd>切入 <code>drag / manual</code> 原生拖动模式（不限时），录制轨迹、力与双目图并绑定用户 <code>note</code>。</dd>
+        <dt><code>Agent 主导拖动示教</code></dt><dd>对话切入 <code>drag / manual</code> 原生拖动模式（不限时），自动引导打标存 <code>note</code> 并配合控爪与导轨。</dd>
         <dt><code>sim / replay</code></dt><dd>同一份策略代码切换轻仿真自动扫参或“翻车博物馆”历史真机录包回归。</dd>
-        <dt><code>50 Hz proxy (hot reload)</code></dt><dd>唯一持有硬件控制租约的安全代理，强执 3 根保险丝，支持常驻底座下秒级热重载策略。</dd>
-        <dt><code>pack publish / run</code></dt><dd>发布带版本与传感器契约的技能包；一行命令脱离大模型跨同型机复跑或注册至 <code>talk2dag</code>。</dd>
-        <dt><code>look_grant / robot-doctor</code></dt><dd>核对开工授权与脱敏机器档案，开工前与排障时检查硬件健康、急停与传感器在线状态。</dd>
+        <dt><code>50 Hz 双进程代理</code></dt><dd>机端电闸进程唯一持租约并强执 3 根保险丝；策略子进程本机 3 秒热重载，崩溃不挂代理。</dd>
+        <dt><code>pack publish / run</code></dt><dd>发布带版本与传感器契约的技能包；一行命令脱离大模型跨同型机复跑，或经薄桥接器挂回 <code>talk2dag</code>。</dd>
+        <dt><code>robot-doctor</code></dt><dd>提供脱敏机器档案，开工前与排障时检查硬件健康、急停与传感器在线状态。</dd>
       </dl>
     </details>
   </section>
@@ -740,12 +739,12 @@
     <div><div class="eyebrow"><span></span> FAQ</div><h2>常见问题</h2></div>
     <div class="questions">
       <details open><summary>50 Hz 闭环技能真机运行时，还会调用大模型吗？</summary><p><strong>不会。</strong>所谓 Code-as-Policy 是让大模型在开发阶段扮演机器人工程师，结合示教与仿真写出确定性的 50 Hz 控制代码。一旦跑在真机上，运行的是本地高频闭环代码和视觉基础模型（如 SAM 3），零大模型推理延迟。</p></details>
-      <details><summary>加了底层安全代理，会不会把动作拖慢或者经常误杀？</summary><p>本地 IPC 校验耗时在毫秒级，不影响 50 Hz 节拍。为了避免误杀高速甩臂（实测跟踪滞后约 <code>0.16 rad</code>）或急停惯性力（<code>8–10 N</code>），代理层只守带加速度补偿的硬碰撞红线（<code>30–35 N</code>）、硬件限位与 <code>0.2 s</code> 断联刹停，并区分“研发冲 Demo 档”和“多机交付档”。</p></details>
-      <details><summary>源机上开发好的 Demo，能直接拿到另一台机器上跑吗？还需要 Agent 吗？</summary><p><strong>同型号机器（如批量同款双臂轮式机）可以直接跑同一份代码，正常情况下完全不需要 Agent。</strong>新机先跑一遍 15 分钟 <code>Auto-SysID</code> 生成本机 Profile，同一套技能包就能 0 改代码开跑。只有当新现场遇到极端反光或传感器异常导致连续翻车时，才按需唤醒 Agent 看验尸摘要“救火”。跨完全不同的异构机型时，则需先做一次薄驱动与 URDF 适配。</p></details>
-      <details><summary><code>robot-doctor</code> 和 <code>talk2dag</code> 在新版 Harness 里怎么配合？</summary><p>两者全部保留且各自回到最擅长的位置：<code>robot-doctor</code> 提供全车队脱敏档案，并在开工前和排障时做硬件体检，不再在 50 Hz 循环里拖后腿；<code>talk2dag</code> 在开发期绕开，等技能稳定打包后注册为标准节点，用来做网页点按钮复跑与跨工位大流程拼装。</p></details>
-      <details><summary>人类拖动示教不用遥操，怎么保证“物体挪个位置”也能抓到？</summary><p>示教在原生的 <code>drag</code>（带重力补偿力跟随）或 <code>manual</code>（零力矩）模式下进行，不限时长，人通过 <code>start / mark / end</code> 记下关键位置和文字 <code>note</code>。Agent 提取的是参考路线、避障思路和接触逻辑，再结合实时视觉追踪写出闭环策略，而不是死板复读关节角度。</p></details>
+      <details><summary>加了底层安全代理，会不会把动作拖慢或者经常误杀？</summary><p>机端采用<strong>双进程隔离</strong>，安全代理（电闸）与策略子进程通过本机 IPC 通信，校验耗时在毫秒级，不影响 50 Hz 节拍且策略热重启不丢租约。为避免误杀高速甩臂（实测跟踪滞后约 <code>0.16 rad</code>）或急停惯性力（<code>8–10 N</code>），代理层只守带加速度补偿的硬碰撞红线（<code>30–35 N</code>）、硬件限位与 <code>0.2 s</code> 断联刹停。</p></details>
+      <details><summary>源机上开发好的 Demo，能直接拿到另一台机器上跑吗？还需要 Agent 吗？</summary><p><strong>同型号机器（如批量同款双臂轮式机或仿真机）可以直接跑同一份代码，正常情况下完全不需要 Agent。</strong>新机先跑一遍 15 分钟 <code>Auto-SysID</code> 生成本机 Profile，同一套技能包就能 0 改代码开跑。只有当新现场遇到极端反光或传感器异常导致连续翻车时，才按需唤醒 Agent 看验尸摘要“救火”。跨完全不同的异构机型时，则需先做一次薄驱动与 URDF 适配。</p></details>
+      <details><summary><span><code>robot-doctor</code> 和 <code>talk2dag</code> 在新版 Harness 里怎么配合？</span></summary><p>两者全部保留且各自回到最擅长的位置：<code>robot-doctor</code> 提供全车队脱敏档案，并在开工前和排障时做硬件体检，不再在 50 Hz 循环里拖后腿；<code>talk2dag</code> 在开发期绕开，等技能稳定打包后通过<strong>薄桥接器自动交接独占硬件租约</strong>，注册成标准节点供网页点按钮复跑与跨工位大流程拼装。</p></details>
+      <details><summary>人类拖动示教时两只手都在忙，怎么打标、控夹爪并保证泛化？</summary><p>不用遥操、也不用人手敲命令，直接跟 Agent 对话即可。Agent 会自动切到原生 <code>drag</code>（重力补偿力跟随）或 <code>manual</code>（零力矩）模式，不限时引导你拖过关键路径、边聊边自动打标存 <code>note</code>，并顺手帮你开合夹爪或调导轨高度。随后 Agent 提取的是几何避障与接触意图，结合视觉追踪写成泛化 50 Hz 闭环，物体微移照样能抓。</p></details>
       <details><summary>团队其他工程师怎么安装分发，成品技能又怎么重复跑？</summary><p>拆成三块分发：电脑端开发套件 3 分钟 <code>uv</code> + 插件装好（不含敏感信息）；机端常驻底座随系统 OTA 或一键脚本部署进隔离目录；成品技能包独立进技能仓发版。交付或测试人员无需启动大模型，通过 CLI 一行命令、<code>talk2dag</code> 网页点按钮或一句话调用即可 0-Agent 反复跑。</p></details>
-      <details><summary>放开旧限制后，哪些底线绝对不放开？</summary><p>三条铁律永远不关：独占硬件租约互斥（绝不双端抢总线）；断联或喊停 <code>0.2 s</code> 平滑刹停且不自动松爪；带惯性补偿的物理限位与防撞力硬上限。同时严禁在策略代码里硬编码内网地址或单机私有参数。</p></details>
+      <details><summary>砍掉 Hook 开工、13 项硬检查和 52 项越权测试后，怎么防止发错台号和出事故？</summary><p>靠两层极简硬防护：① 会话级 <code>use &lt;台号&gt;</code> 目标锁，防止 Agent 手滑把指令发给别的机器；② 机端常驻安全代理死守的 <strong>3 根保险丝</strong>（独占硬件租约互斥、<code>stop</code>/<code>Ctrl-C</code>/断联/策略崩溃时 <code>0.2 s</code> 平滑刹停且不松爪、带惯性补偿的物理限位与碰撞红线）。</p></details>
       <details><summary>改造这套 Harness 或日常改策略，需要一直占用真机开机吗？</summary><p><strong>不需要。</strong>大约 85%–90% 的开发、重构、参数寻优与“翻车博物馆”录包回归都能在开发者电脑上全离线完成；只需要在最后真机安全代理验收、以及新机跑体检和实机验证的短窗口里开机配合。</p></details>
     </div>
   </div></section>
