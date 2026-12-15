@@ -165,7 +165,8 @@ details[open] summary:after{background:linear-gradient(var(--accent) 0 0) center
   :root{--head:3.9rem}
   .wrap{width:88.4%}
   .bar-tools{gap:.5rem}
-  .gitlab span{display:none}
+  .gitlab span span{display:none}
+  .gitlab{gap:.32rem;padding-inline:.3rem}
   .gitlab svg{width:1.37rem;height:1.37rem}
   .hero{display:flex;flex-direction:column;padding-block:3.1rem 1.65rem;gap:1.85rem;align-items:stretch}
   .hero-art{width:min(100%,27rem);margin-inline:auto}
@@ -426,6 +427,7 @@ dt:after{content:"";position:absolute;top:-1px;right:-1.7rem;width:1.7rem;height
   .header .brand img{width:3.65rem}
   .header .brand span{padding-left:.45rem}
   .bar-tools{gap:.2rem}
+  .gitlab span{display:none}
   .bar{gap:.3rem}
   .part{font-size:.78rem;padding:.35rem .47rem}
 }

@@ -48,7 +48,7 @@
       <a href="#workflow">系统架构</a><a href="#profile">机器人档案</a><a href="#example">技能开发</a><a href="#start">快速上手</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
     </nav>
     <div class="bar-tools">
-      <a class="gitlab" aria-label="在公司 GitLab 查看 Robot Harness 工具源码（需项目权限）" title="Robot Harness 工具源码 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab</span></a>
+      <a class="gitlab" aria-label="在 GitLab 打开 Robot Harness 项目仓库（需项目权限）" title="Robot Harness 项目仓库 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab<span> 项目</span></span></a>
       <button type="button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -105,7 +105,7 @@
         <div><code>talk2dag</code><p>把动作表示成有向无环图（DAG）。节点描述动作，连线约定执行顺序。</p></div>
         <div><code>robot-dev</code><p>通过 MCP 或命令行提供读状态、试流程、提交、跟踪、停止和保存等操作。</p></div>
       </div>
-      <noscript>知识库记录每台机器的能力和限制。talk2dag 接收动作流程，robot-dev 负责受控操作。用读数和照片核实结果，再把验证过的流程存成技能包。启用 JavaScript 可切换步骤和复制示例。</noscript>
+      <noscript>知识库记录每台机器的能力和限制。常规任务通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK 直接驱动所有底层电机。用读数和照片核实结果，再把验证过的流程存成技能包。启用 JavaScript 可切换步骤和复制示例。</noscript>
     </div>
   </section>
 
@@ -236,7 +236,7 @@
         <article id="step-1" hidden>
           <h3>先单独发送开工口令</h3>
           <div class="snippet"><p>「台号」 开工</p></div>
-          <p class="tip">默认授权 4 小时。等工具确认台号和有效期，再另发下一句。如果授权没生效，先核对消息钩子。</p>
+          <p class="tip">普通开工默认含逐步控制。用 <code>look_grant</code> 核对台号、有效期和实际权限。已签发的授权保持原样，旧版工具需先更新。</p>
           <div class="snippet"><p>只检查机器人状态、任务占用和相机画面。核对本机节点目录与技能卡是否一致，检查所需参数和画面来源。只读，不执行动作。</p></div>
         </article>
         <article id="step-2" hidden>
@@ -255,7 +255,7 @@
     </div>
     <aside class="stop-note">
       <svg aria-hidden="true"><use href="#i-stop"/></svg>
-      <div><h3>需要停止时，单独发「停」</h3><p>也可以按本机停止页的红色按钮。工具会撤销授权，并尝试原地取消它发出的任务。关闭对话不会让机器人停下。若显示「没确认停下」或「断了联系」，请立即到现场确认。</p></div>
+      <div><h3>需要停止时，单独发「停」</h3><p>也可以按本机停止页的红色按钮。工具会撤销授权，并尝试原地取消它发出的任务。SDK 直驱通道要单独验证停机功能。关闭对话不会让机器人停下。若显示「没确认停下」或「断了联系」，请立即到现场确认。</p></div>
     </aside>
     <details class="tool-index">
       <summary>开发者参考 · 常用工具与返回结果</summary>
@@ -278,7 +278,7 @@
       <div class="level-head"><span>任务类型</span><span>典型需求</span><span>还需要什么</span></div>
       <div class="level"><h3><span class="meter" aria-hidden="true"></span>组合现有动作</h3><p>识别指定物品、抓起、送到指定位置。</p><p>核对这台机器的技能和点位，先试流程，再实测整套任务。</p></div>
       <div class="level"><h3><span class="meter" aria-hidden="true"></span>增加流程节点</h3><p>增加新的候选筛选规则或自动验收逻辑。</p><p>写出缺少的步骤并离线测试，经确认后部署到目标机验证。</p></div>
-      <div class="level"><h3><span class="meter" aria-hidden="true"></span>开发新动作</h3><p>从侧面轻推物体，控制接触过程。</p><p>需要现场监督和逐步实测。只有现有动作做不到时，才考虑单独授权的逐步控制。</p></div>
+      <div class="level"><h3><span class="meter" aria-hidden="true"></span>开发新动作</h3><p>从侧面轻推物体，控制接触过程。</p><p>大模型可以自主选择控制方式，根据位姿和外力反馈调整方向与力度，最后用实测结果验收。</p></div>
       <div class="level"><h3><span class="meter" aria-hidden="true"></span>重新训练模型</h3><p>换到有层板遮挡的货架后，原有抓法可能失效。</p><p>先排除视角、标定和空间问题。如果策略本身不会抓，就需要另行采集数据、训练和评测。</p></div>
     </div>
     <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么机器人报了成功，还要看照片？</h3>
@@ -289,11 +289,11 @@
   <section id="faq"><div class="wrap chapter faq">
     <div><div class="eyebrow"><span></span> FAQ</div><h2>常见问题</h2></div>
     <div class="questions">
-      <details open><summary>Robot Harness 和抓取模型、运动控制器怎么配合？</summary><p>Harness 在任务规划和开发验证层工作。它决定何时识别、用哪个目标、调用什么动作、拿什么证据验收。怎样移动手臂、怎样实时调节关节与力度，仍由机器人已有的策略、运动规划器和控制器负责。</p></details>
-      <details><summary>下载这个网页就能控制机器人吗？</summary><p>下载包只包含这份指南。操作真机需要具备对应机器人手册、robot-dev 工具箱、消息钩子和 talk2dag 任务服务的工作环境。机器人操作只通过 robot-dev 进行。</p></details>
+      <details open><summary>Robot Harness 和抓取模型、运动控制器怎么配合？</summary><p>Harness 在任务规划和开发验证层工作。它决定何时识别、用哪个目标、调用什么动作、拿什么证据验收。常规任务由机器人已有的策略、运动规划器和控制器执行。开发新动作时，也可以通过机器人软件开发工具包（SDK）直接控制电机。</p></details>
+      <details><summary>下载这个网页就能控制机器人吗？</summary><p>不能。下载包只包含指南。常规任务可以通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK <strong>直接驱动所有底层电机</strong>，包括左右臂、双侧夹爪、腰、导轨和底盘的电机。具体接口与硬件支持情况因机器而异。</p></details>
       <details><summary>用假机器人试跑能验证什么？</summary><p>静态校验用于发现节点、参数和连线问题。假机器人让开发者在不驱动硬件的条件下检查任务流程和异常处理。摩擦、夹持是否稳定、目标能否够到，仍要靠真实环境中的读数和画面验证。</p></details>
       <details><summary>什么时候要确认「手里空」？</summary><p>工具没有可靠读数来证明夹爪是空的。只有你现场确认手里确实没有物品，才单独发送 <code>「台号」 手里空</code>。状态未知时按手里有东西处理，不能直接做可能张爪的复位或初始化。</p></details>
-      <details><summary>开工以后，AI 可以自己一直调整动作吗？</summary><p>普通开工不包含逐步控制。现有节点确实做不到时，先说明原因，再由你明确授权「含逐步控制」。首次须验证方向，每步只动一个部件，每次授权最多 60 步。画面、关节、末端位姿或手腕外力读不到就停。有人处在手臂可及范围内时不能使用。主动接触物体还需要你在场，并单独发送 <code>「台号」 我在旁边看着</code>。</p></details>
+      <details><summary>开发阶段，开工后大模型可以怎样控制机器人？</summary><p><strong>普通开工包含逐步控制。</strong>开发阶段，大模型可以自主选择和组合控制方式，调用现有技能、编排任务流程或直接驱动所有底层电机，无需逐项申请权限。每一步计入本次开工的动作额度，急停和硬件保护始终保留。</p></details>
       <details><summary>同一个流程能直接换一台机器人跑吗？</summary><p>需要重新核对技能版本、相机、标定和现场点位。另一台机器人上的成功记录可以帮助设计测试，目标机器人仍要逐项验证。</p></details>
       <details><summary>一个可复用的技能包具体保存什么？</summary><p>流程模板保存节点和连线。运行时变量留给操作者填写目标或目的地。技能包还记录依赖版本、现场前提、每步的验收方法、失败后的处理方式和历次结果。再次使用时，先核对版本与现场，再决定能否复用。</p></details>
       <details><summary>技能包转正后，还需要大模型吗？</summary><p>正式技能包按已经验证的流程运行，默认不需要大模型参与。运行时才知道的目标框、配送点等信息，通常由人在页面上选择。场景或摆放条件变了，要先核对原来的前提。</p></details>
@@ -302,9 +302,10 @@
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
-  <a class="offline" download href="https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip">下载指南 ZIP</a>
+  <a class="offline" download href="downloads/robot-harness-guide.zip">下载指南 ZIP</a>
   <a href="https://www.sudo.ai/zh">sudo robotics 官网</a>
-  <a href="https://git.sudoai.cc/guiliangz/robot-harness-guide" rel="noreferrer" title="介绍网页源码 · 需 GitLab 项目权限">网页源码</a>
+  <a href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer" title="Robot Harness 工具源码 · 需项目权限">GitLab 项目仓库</a>
+  <a href="https://git.sudoai.cc/guiliangz/robot-harness-guide" rel="noreferrer" title="介绍网页源码 · 需 GitLab 项目权限">指南源码</a>
   <a href="#top">回到顶部</a>
   <small class="attribution">GuiliangZ 的项目指南 · 机器人外观参考 <a href="https://www.sudo.ai/zh/blog/sudo-r1">sudo 公开演示</a>，具体配置以目标机为准。</small>
 </footer>

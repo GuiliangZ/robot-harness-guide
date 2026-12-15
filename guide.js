@@ -48,7 +48,7 @@ const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
   ['harness_kb · 找到可信依据', '根据任务选择机器手册与技能卡，区分可用节点、未核实的代码行为和本机实测记录。得到可复用的动作、前置条件和待验证清单。'],
   ['talk2dag · 定义先后关系', '用节点连接识别、匹配、导航和抓取。提交前检查参数与上下游输入是否匹配，再通过试编译、预检或本地假机器人检查流程。'],
-  ['robot-dev · 读取并执行', 'AI 通过工具箱检查授权、占用和保护状态，向任务服务提交合规的流程。底层机器人执行动作，工具按单号跟踪事件，并取回新的状态和图像。'],
+  ['任务执行与电机直驱', '开发阶段，普通开工包含逐步控制。大模型自主选择执行方式，既可以用 robot-dev 提交并跟踪任务，也可以通过 SDK 直接驱动所有底层电机，根据反馈调整动作。'],
   ['技能包 · 固化已验证的流程', '把流程、运行时变量、设备前提、验收方法和运行记录一起保存。用户根据实物标记结果。得到确认并满足转正条件后，可按固定步骤重复运行。']
 ];
 function bindGroup(selector, change) {
@@ -129,3 +129,6 @@ all('.snippet').forEach(snippet => {
   });
   snippet.appendChild(button);
 });
+
+// 离线包已经在本地，下载按钮只在网站上显示。
+if (location.protocol === 'file:') document.querySelector('.footer .offline')?.remove();

@@ -1,6 +1,6 @@
 # Robot Harness · sudo 机器人技能开发指南
 
-[打开在线指南](https://guiliangz.github.io/robot-harness-guide/) · [下载离线版 ZIP](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
+[GitLab 项目仓库](https://git.sudoai.cc/guiliangz/robot-harness) · [打开在线指南](https://guiliangz.github.io/robot-harness-guide/) · [下载离线版 ZIP](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
 
 这份中文交互指南面向 sudo 双臂移动机器人，介绍如何用 Codex 或 Claude Code 查阅机器人手册、编排任务、分段验证，并把经过确认的流程保存为技能包。通过可点选的机器人结构图、六类档案、三张技能卡和任务改造示意，了解硬件约束、接口复用、异常排查与真机验收。
 
@@ -8,7 +8,9 @@
 
 解压 ZIP 后打开 `index.html`。网页、样式、脚本与示意图都在本地，不需要安装依赖。网页不采集输入，不发出机器人指令。浏览器若限制写入剪贴板，可手动选中并复制示例。
 
-指南中的「台号」和「包名」需要换成实际值。真机操作依赖已配置的工具箱、消息钩子和任务服务。开工、手里空、在场确认和实物验收都由操作者根据实际情况发出。不要把演示图或程序返回的成功状态当作实测证据。
+指南中的「台号」和「包名」需要换成实际值。普通开工默认包含逐步控制，保留急停和硬件保护。模型可以自主组合各种控制方式，既可以通过 robot-dev 和 talk2dag 执行任务，也可以通过 SDK 直接驱动所有底层电机，包括左右臂、双侧夹爪、腰、导轨和底盘的电机。
+
+网页和离线包只说明开发方式。实际权限用 `look_grant` 核对，各电机的接口和保护功能需逐台验证。不要把演示图或程序返回的成功状态当作实测证据。
 
 ## 网页维护
 
