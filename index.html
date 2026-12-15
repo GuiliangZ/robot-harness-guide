@@ -17,11 +17,84 @@
   <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="guide.js" defer></script>
+  <script src="assets/motion.js" defer></script>
   <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.card-controls,.profile-select{display:none}.profiles{display:block}.profile-data article[hidden],.cards article[hidden]{display:block}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 两段离线演示共用的物件。罐身以中心为原点，宽 72、高 96。 -->
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#062146" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".33" stop-color="#fff" stop-opacity=".31"/><stop offset=".62" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#0d2347" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="aluminium">
+      <stop stop-color="#7990ac"/><stop offset=".27" stop-color="#f4fcff"/>
+      <stop offset=".52" stop-color="#cedeeb"/><stop offset=".74" stop-color="#f3f8ff"/>
+      <stop offset="1" stop-color="#7691ab"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2=".18" y2="1">
+      <stop stop-color="#fff"/><stop offset=".68" stop-color="#dee9f4"/><stop offset="1" stop-color="#a4b9d0"/>
+    </linearGradient>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#6392bd" stroke-width="1"/>
+    </pattern>
+    <pattern id="spots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.1" fill="#8cb2d4" stroke="none"/>
+    </pattern>
+    <linearGradient id="scan" x2="1" y2="0">
+      <stop stop-color="#2eaafc" stop-opacity="0"/><stop offset="1" stop-color="#2eaafc" stop-opacity=".42"/>
+    </linearGradient>
+    <g id="can-body">
+      <path d="M-30-45Q-30-40-36-35V36Q-30 41-30 45H30Q30 41 36 36V-35Q30-40 30-45Z" fill="currentColor"/>
+      <path d="M-36-8Q-15-12-2-24Q18-37 36-31V20Q10 10-4 23T-36 32Z" fill="#fff" opacity=".21"/>
+      <path d="M-36 26Q-16 24-2 12T36 3" stroke="#fff" stroke-width="1.6" opacity=".42"/>
+      <path d="M-30-45Q-30-40-36-35V36Q-30 41-30 45H30Q30 41 36 36V-35Q30-40 30-45Z" fill="url(#glass)"/>
+      <rect x="-32" y="-48" width="64" height="6" rx="2.8" fill="url(#aluminium)"/>
+      <rect x="-32" y="42" width="64" height="6" rx="2.8" fill="url(#aluminium)"/>
+      <path d="M-20-32V-10M-20-4V5" stroke="white" opacity=".36" stroke-width="2.4"/>
+    </g>
+    <g id="orange-can">
+      <use href="#can-body" color="#ff8d23"/>
+      <g transform="translate(1 0) rotate(-14)">
+        <circle r="18" fill="#fff8e6"/><circle r="14" fill="#ffae29"/>
+        <path d="M0-14V14M-14 0H14M-10-10L10 10M10-10L-10 10" stroke="#fff8e6" stroke-width="2"/>
+        <path d="M2-17Q4-29 17-26Q13-16 2-17" fill="#256758"/>
+      </g>
+    </g>
+    <g id="mint-can">
+      <use href="#can-body" color="#13baa9"/>
+      <path d="M-12 15Q-24-15 18-20Q24 12-12 15" fill="#edfff6"/>
+      <path d="M-16 19 9-10M-6 8 8 5M-1 0-2-7" stroke="#168975" stroke-width="2.7"/>
+    </g>
+    <g id="blue-pouch">
+      <path d="M-43-56H43L39-43Q49-10 40 41L44 55H-44L-39 42Q-49 0-39-43Z" fill="#1683e1"/>
+      <path d="M-42-26Q-22-39 7-24Q27-14 42-16V11Q10 8-1 21Q-14 32-41 26Z" fill="#b5e4ff"/>
+      <path d="M-43-56H43L39-43Q49-10 40 41L44 55H-44L-39 42Q-49 0-39-43Z" fill="url(#glass)"/>
+      <path d="M-40-50H40M-40-46H40M-40 46H40M-40 50H40" stroke="#b1defd" stroke-width="2"/>
+      <path d="M-35-39Q-30-24-36-4M34 39Q26 28 33 16" stroke="#fff" stroke-width="2" opacity=".37"/>
+      <g transform="rotate(-12)"><rect x="-19" y="-20" width="38" height="38" rx="8" fill="#ffb53c" stroke="#fff6dc" stroke-width="3"/>
+        <path d="M-8-9H-7M7-9H8M-8 7H-7M7 7H8M0-1H1" stroke="#cc7615" stroke-width="4"/>
+      </g>
+    </g>
+    <g id="mini-carton">
+      <path d="M-35-36-25-47H26L36-36V48H-35Z" fill="#009a89"/>
+      <path d="M-35-36-25-47H26L36-36Z" fill="#b4efdc"/>
+      <path d="M-25-47V-53H26V-47" fill="#49cab4"/>
+      <path d="M-35 21Q-22 27 1 15T35 6V48H-35Z" fill="#bae8da"/>
+      <path d="M-35-36H-21V48H-35Z" fill="#105a65" opacity=".35"/>
+      <path d="M-20-35V47M-25-51H26" stroke="#fff" opacity=".48" stroke-width="1.5"/>
+      <path d="M6-21C8-15 19-6 19 0A13 13 0 1 1-7 0C-7-7 3-15 6-21" fill="#f4fff8"/>
+      <path d="M-35 45H36" stroke="#008773" opacity=".38" stroke-width="3"/>
+    </g>
+  </defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4A1.4 1.4 0 0 1 8 2.8L21 11Q22 12 21 13L8 21.2A1.4 1.4 0 0 1 6 20Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4" stroke-linecap="butt"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .5 7M4 3v6h6"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14M18 5 9 12l9 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7M18 5v14"/></symbol>
   <symbol id="i-gitlab" viewBox="0 0 24 24">
     <g stroke="none">
       <path fill="#e24329" d="M12 22.5 2.2 15.4a4.1 4.1 0 0 1-1.46-4.6L3.42 2.5a.73.73 0 0 1 1.38-.02l2.3 6.13h9.8l2.3-6.13a.73.73 0 0 1 1.38.02l2.68 8.3a4.1 4.1 0 0 1-1.46 4.6Z"/>
@@ -64,6 +137,10 @@
         <a class="btn primary" href="#profile"><svg aria-hidden="true"><use href="#i-book"/></svg>探索机器人档案</a>
         <a class="btn" href="#start"><svg aria-hidden="true"><use href="#i-terminal"/></svg>快速上手</a>
       </div>
+      <div class="watch-links" role="group" aria-label="动画演示">
+        <a class="demo-link" hidden href="#match-demo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M8 6.5 13.5 10 8 13.5Z"/></svg>动画 · 怎么选目标</a>
+        <a class="demo-link" hidden href="#grip-demo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M8 6.5 13.5 10 8 13.5Z"/></svg>动画 · 怎么验收</a>
+      </div>
     </div>
     <figure class="hero-art">
       <div class="robot-figure">
@@ -102,7 +179,7 @@
       </div>
       <div class="architecture">
         <div><code>harness_kb</code><p>校验 YAML 格式的事实记录，生成 Markdown 手册、机型差异页和技能卡。</p></div>
-        <div><code>talk2dag</code><p>把动作表示成有向无环图（DAG）。节点描述动作，连线约定执行顺序。</p></div>
+        <div><code>talk2dag</code><p>把动作表示成有向无环图（DAG）。节点描述动作，连线约定执行顺序。<a class="demo-link" hidden href="#match-demo">看选物动画 ↓</a></p></div>
         <div><code>robot-dev</code><p>通过 MCP 或命令行提供读状态、试流程、提交、跟踪、停止和保存等操作。</p></div>
       </div>
       <noscript>知识库记录每台机器的能力和限制。常规任务通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK 直接驱动所有底层电机。用读数和照片核实结果，再把验证过的流程存成技能包。启用 JavaScript 可切换步骤和复制示例。</noscript>
@@ -142,7 +219,7 @@
           <h3>夹爪合上，能证明抓到了吗？</h3>
           <dl><dt>手册记录</dt><dd>夹爪能读取哪些量、是否支持限力参数、传感器标定和已知偏差，以及哪些节点会张开夹爪。</dd>
           <dt>现场核对</dt><dd>对比动作前后的开度、受力变化和图像。传感器可能有偏差，不能只凭单个数值判断手里为空。</dd>
-          <dt>开发用途</dt><dd>把“爪动了”“夹住了”“拿对了”分开验收。状态未知时按持物处理，避免复位时误放手。</dd></dl>
+          <dt>开发用途</dt><dd>把“爪动了”“夹住了”“拿对了”分开验收。状态未知时按持物处理，避免复位时误放手。<a class="demo-link" hidden href="#grip-demo">看抓取动画 ↓</a></dd></dl>
         </article>
         <article id="profile-3" hidden>
           <div class="data-kicker">MOBILITY <span>导航点 · 里程计 · 桌面高度</span></div>
@@ -182,6 +259,73 @@
         <div><span>复用验收</span><h3>核对实物</h3><code>look_frame</code><p>看是否拿起了指定物品</p></div>
       </div>
       <p class="caption">前三步是任务节点的设计示例，能否使用取决于目标机。最后一步用 robot-dev 读取画面，再由人核对实物。</p>
+      <figure id="match-demo" class="demo" hidden aria-labelledby="match-title">
+        <div class="scene">
+          <svg class="demo-art" viewBox="0 0 560 336" aria-hidden="true">
+            <rect y="-220" width="560" height="776" fill="url(#spots)" opacity=".48"/>
+            <path d="M21 53V23H51M509 23H539V53M539 282V312H509M51 312H21V282" stroke="#769abc" stroke-width="2"/>
+            <path d="M42 39h14m-7-7v14" stroke="#116eb0" stroke-width="2"/>
+            <text x="69" y="45" fill="#3d6589">相机画面</text>
+            <text class="mono" x="519" y="45" fill="#426989" text-anchor="end">FRAME  027</text>
+            <g transform="translate(111 144)">
+              <ellipse cx="3" cy="57" rx="48" ry="8" fill="#30527c" opacity=".12"/>
+              <use href="#blue-pouch" transform="rotate(-7)"/>
+              <g class="candidate" data-box="0">
+                <rect x="-64" y="-72" width="128" height="145" rx="6"/>
+                <path d="M-64-54V-72H-46M46-72H64V-54M64 55V73H46M-46 73H-64V55"/>
+                <rect class="tag" x="-65" y="-73" width="29" height="28" rx="4"/>
+                <text class="mono" x="-50" y="-52" text-anchor="middle" fill="white">A</text>
+              </g>
+            </g>
+            <g transform="translate(280 144)">
+              <ellipse cx="3" cy="57" rx="48" ry="8" fill="#30527c" opacity=".12"/>
+              <use href="#orange-can" transform="rotate(0)"/>
+              <g class="candidate" data-box="1">
+                <rect x="-64" y="-72" width="128" height="145" rx="6"/>
+                <path d="M-64-54V-72H-46M46-72H64V-54M64 55V73H46M-46 73H-64V55"/>
+                <rect class="tag" x="-65" y="-73" width="29" height="28" rx="4"/>
+                <text class="mono" x="-50" y="-52" text-anchor="middle" fill="white">B</text>
+              </g>
+            </g>
+            <g transform="translate(449 144)">
+              <ellipse cx="3" cy="57" rx="48" ry="8" fill="#30527c" opacity=".12"/>
+              <use href="#mini-carton" transform="rotate(6)"/>
+              <g class="candidate" data-box="2">
+                <rect x="-64" y="-72" width="128" height="145" rx="6"/>
+                <path d="M-64-54V-72H-46M46-72H64V-54M64 55V73H46M-46 73H-64V55"/>
+                <rect class="tag" x="-65" y="-73" width="29" height="28" rx="4"/>
+                <text class="mono" x="-50" y="-52" text-anchor="middle" fill="white">C</text>
+              </g>
+            </g>
+            <g class="scan-light" opacity="0">
+              <rect x="-86" y="59" width="86" height="171" fill="url(#scan)"/>
+              <path d="M0 59V230" stroke="#00a9ec" stroke-width="3"/>
+            </g>
+            <g fill="none" stroke="#9fb6cd" stroke-width="2">
+              <path d="M111 219v10q0 12 12 12h147q10 0 10 11v10M280 219v43M449 219v10q0 12-12 12H290q-10 0-10 11v10" stroke-dasharray="4 6"/>
+              <path class="result-wire" d="M111 219v10q0 12 12 12h147q10 0 10 11v10" stroke="#117dcd" stroke-width="3.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+            </g>
+            <rect class="payload" x="137" y="260" width="286" height="50" rx="12"/>
+            <text class="payload-label" x="280" y="292" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <figcaption>
+          <p class="demo-label">离线动画 <span>不连接机器人</span></p>
+          <h3 id="match-title">清单变了，目标框怎么选？</h3>
+          <div class="variants" role="group" aria-label="选择清单">
+            <button type="button" aria-pressed="true">蓝袋优先</button>
+            <button type="button" aria-pressed="false">橙罐优先</button>
+            <button type="button" aria-pressed="false">无匹配</button>
+          </div>
+          <ol class="priority" aria-label="查找顺序">
+            <li>紫盒</li><li>蓝袋</li><li>橙罐</li>
+          </ol>
+          <div class="demo-explain" aria-live="polite" aria-atomic="true">
+            <h4></h4>
+            <p></p>
+          </div>
+        </figcaption>
+      </figure>
       <div class="dev-split">
         <div>
           <h3>换一种需求，改哪一层？</h3>
@@ -284,6 +428,86 @@
     <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么机器人报了成功，还要看照片？</h3>
       <p>例如，夹爪被挡住了，程序仍可能返回成功。开度读数能说明夹爪动了多少，画面才能帮你确认抓到的是哪个物品。两种证据回答的是不同问题。</p></div>
     </aside>
+    <figure id="grip-demo" class="demo" hidden aria-labelledby="grip-title">
+      <div class="scene">
+        <svg class="demo-art" viewBox="0 0 560 336" aria-hidden="true">
+          <rect y="-220" width="560" height="502" fill="url(#mesh)" opacity=".32"/>
+          <path d="M18 30v220m524-220v220" stroke="#6b88a9"/>
+          <path d="M18 30h10M542 30h-10" stroke="#6b88a9"/><path d="M18 50h5M542 50h-5" stroke="#6b88a9"/><path d="M18 70h10M542 70h-10" stroke="#6b88a9"/><path d="M18 90h5M542 90h-5" stroke="#6b88a9"/><path d="M18 110h10M542 110h-10" stroke="#6b88a9"/><path d="M18 130h5M542 130h-5" stroke="#6b88a9"/><path d="M18 150h10M542 150h-10" stroke="#6b88a9"/><path d="M18 170h5M542 170h-5" stroke="#6b88a9"/><path d="M18 190h10M542 190h-10" stroke="#6b88a9"/><path d="M18 210h5M542 210h-5" stroke="#6b88a9"/><path d="M18 230h10M542 230h-10" stroke="#6b88a9"/><path d="M18 250h5M542 250h-5" stroke="#6b88a9"/>
+          <path fill="#415d7b" d="M0 283H560V306H0Z"/>
+          <path d="M0 283H560" stroke="#96b7d5" stroke-width="2"/>
+          <path d="M0 307H560V556H0Z" fill="#122743"/>
+          <path d="M0 310H560" stroke="#081b31" stroke-width="4"/>
+          <ellipse class="orange-shadow" cx="132" cy="285" rx="48" ry="6" fill="#0d2138" opacity=".54"/>
+          <ellipse class="mint-shadow" cx="428" cy="285" rx="48" ry="6" fill="#0d2138" opacity=".54"/>
+          <g class="grip-object">
+            <use href="#orange-can"/>
+            <path d="M-48 38v18h18M48 38v18h-18" stroke="#ffca77" stroke-width="2.5"/>
+          </g>
+          <use class="grip-object" href="#mint-can"/>
+          <g class="claw">
+            <rect x="-23" y="-360" width="46" height="384" fill="url(#aluminium)"/>
+            <path d="M-19-360V4H19V-360" fill="none" stroke="#455f7c" stroke-width="1"/>
+            <rect x="-30" y="-2" width="60" height="8" rx="3" fill="url(#aluminium)"/>
+            <rect x="-36" y="3" width="72" height="20" rx="4" fill="#192e49" stroke="#677e97" stroke-width="1.5"/>
+            <rect x="-35" y="9" width="70" height="4" rx="2" fill="#426284"/>
+            <rect x="-79" y="16" width="158" height="47" rx="10" fill="url(#ceramic)" stroke="#697d94"/>
+            <rect x="-68" y="45" width="136" height="12" rx="4" fill="#314257"/>
+            <rect x="-65" y="48" width="130" height="5" fill="#101f34"/>
+            <path d="M-62 28h19m-19 6h19m86-6h19m-19 6h19" stroke="#6c859e" stroke-width="2.5"/>
+            <rect x="-16" y="25" width="32" height="11" rx="5.5" fill="#19283d"/>
+            <rect x="-10" y="29" width="20" height="3" rx="1.5" fill="#38c5f6"/>
+            <g class="jaw-left">
+              <path d="M-18 47H1V74L-6 83V140H-21V81L-25 73V54Z" fill="url(#aluminium)" stroke="#243956" stroke-width="1.2"/>
+              <path d="M-22 56H-2V73L-7 77H-18L-22 72Z" fill="#dceaf4"/>
+              <circle cx="-12" cy="65" r="5" fill="#4b6179"/><circle cx="-12" cy="65" r="2.2" fill="#182941"/>
+              <rect x="-15" y="83" width="6" height="42" rx="3" fill="#8da4bb"/>
+              <rect x="-8" y="97" width="8" height="46" rx="2" fill="#07192c" stroke="#7192ad" stroke-width=".9"/>
+              <path d="M-4 102V138" stroke-dasharray="1 4" stroke="#689bb5" stroke-width="2"/>
+              <path class="contact" d="M0 103V137" stroke="#66f2d7" stroke-width="4"/>
+            </g>
+            <g class="jaw-right">
+              <path d="M-18 47H1V74L-6 83V140H-21V81L-25 73V54Z" fill="url(#aluminium)" stroke="#243956" stroke-width="1.2"/>
+              <path d="M-22 56H-2V73L-7 77H-18L-22 72Z" fill="#dceaf4"/>
+              <circle cx="-12" cy="65" r="5" fill="#4b6179"/><circle cx="-12" cy="65" r="2.2" fill="#182941"/>
+              <rect x="-15" y="83" width="6" height="42" rx="3" fill="#8da4bb"/>
+              <rect x="-8" y="97" width="8" height="46" rx="2" fill="#07192c" stroke="#7192ad" stroke-width=".9"/>
+              <path d="M-4 102V138" stroke-dasharray="1 4" stroke="#689bb5" stroke-width="2"/>
+              <path class="contact" d="M0 103V137" stroke="#66f2d7" stroke-width="4"/>
+            </g>
+          </g>
+          <g id="grip-reticle" stroke-width="2.4" fill="none">
+            <path d="M-48-36V-56H-30M30-56H48V-36M48 36v20H30M-30 56H-48V36"/>
+          </g>
+          <g font-size="17" text-anchor="middle">
+            <text x="132" y="330" fill="#ffca77">目标 · 橙罐</text>
+            <text x="428" y="330" fill="#b8d9ee">相邻 · 青罐</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        <p class="demo-label">离线动画 <span>不连接机器人</span></p>
+        <h3 id="grip-title">同样合爪，拿对了吗？</h3>
+        <div class="variants" role="group" aria-label="选择抓取结果">
+          <button type="button" aria-pressed="true">拿对</button>
+          <button type="button" aria-pressed="false">夹空</button>
+          <button type="button" aria-pressed="false">拿错</button>
+        </div>
+        <div class="traces" aria-hidden="true">
+          <div><span>夹爪开度</span><span>指垫受力</span><small>相对变化</small></div>
+          <svg viewBox="0 0 340 52" preserveAspectRatio="none">
+            <path d="M0 9H340M0 26H340M0 43H340" stroke="#dfe8f1" stroke-width="1"/>
+            <path class="gap-trace" stroke="#1675c3"/>
+            <path class="force-trace" stroke="#008471"/>
+            <path class="timeline" d="M0 2V50" stroke="#849db8" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="demo-explain" aria-live="polite" aria-atomic="true">
+          <h4></h4>
+          <p></p>
+        </div>
+      </figcaption>
+    </figure>
   </div></section>
 
   <section id="faq"><div class="wrap chapter faq">
@@ -293,13 +517,20 @@
       <details><summary>下载这个网页就能控制机器人吗？</summary><p>不能。下载包只包含指南。常规任务可以通过 robot-dev 提交给 talk2dag。开发阶段，大模型也可以通过 SDK <strong>直接驱动所有底层电机</strong>，包括左右臂、双侧夹爪、腰、导轨和底盘的电机。具体接口与硬件支持情况因机器而异。</p></details>
       <details><summary>用假机器人试跑能验证什么？</summary><p>静态校验用于发现节点、参数和连线问题。假机器人让开发者在不驱动硬件的条件下检查任务流程和异常处理。摩擦、夹持是否稳定、目标能否够到，仍要靠真实环境中的读数和画面验证。</p></details>
       <details><summary>什么时候要确认「手里空」？</summary><p>工具没有可靠读数来证明夹爪是空的。只有你现场确认手里确实没有物品，才单独发送 <code>「台号」 手里空</code>。状态未知时按手里有东西处理，不能直接做可能张爪的复位或初始化。</p></details>
-      <details><summary>开发阶段，开工后大模型可以怎样控制机器人？</summary><p><strong>普通开工包含逐步控制。</strong>开发阶段，大模型可以自主选择和组合控制方式，调用现有技能、编排任务流程或直接驱动所有底层电机，无需逐项申请权限。每一步计入本次开工的动作额度，急停和硬件保护始终保留。</p></details>
+      <details><summary>开发阶段，开工后大模型可以怎样控制机器人？</summary><p><strong>普通开工包含逐步控制。</strong>开发阶段，大模型可以自主选择和组合控制方式，调用现有技能、编排任务流程或直接驱动所有底层电机，无需逐项申请权限。<code>robot-dev</code> 的逐步控制权限覆盖左右臂、左右夹爪、导轨、腰和底盘。每一步计入本次开工的动作额度，急停和硬件保护始终保留。权限生效后，仍要检查目标机上对应的接口和实时反馈。</p></details>
       <details><summary>同一个流程能直接换一台机器人跑吗？</summary><p>需要重新核对技能版本、相机、标定和现场点位。另一台机器人上的成功记录可以帮助设计测试，目标机器人仍要逐项验证。</p></details>
       <details><summary>一个可复用的技能包具体保存什么？</summary><p>流程模板保存节点和连线。运行时变量留给操作者填写目标或目的地。技能包还记录依赖版本、现场前提、每步的验收方法、失败后的处理方式和历次结果。再次使用时，先核对版本与现场，再决定能否复用。</p></details>
       <details><summary>技能包转正后，还需要大模型吗？</summary><p>正式技能包按已经验证的流程运行，默认不需要大模型参与。运行时才知道的目标框、配送点等信息，通常由人在页面上选择。场景或摆放条件变了，要先核对原来的前提。</p></details>
     </div>
   </div></section>
 </main>
+<template id="playback">
+  <div class="transport">
+    <button type="button" class="play-toggle"><svg aria-hidden="true"><use href="#i-play"/></svg><span>播放</span></button>
+    <input type="range" min="0" max="1000" value="0" step="1">
+    <button type="button" class="rewind" title="回到起点"><svg aria-hidden="true"><use href="#i-start"/></svg></button>
+  </div>
+</template>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
   <a class="offline" download href="downloads/robot-harness-guide.zip">下载指南 ZIP</a>
