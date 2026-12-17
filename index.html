@@ -105,7 +105,7 @@
         <div><code>不用天天抢真机</code><p>同一套代码一键切换离线仿真、历史回放和真机，九成逻辑与异常先在自己电脑上测干净。</p></div>
         <div><code>不用怕改崩撞坏机器</code><p>机端底层有独立“电闸”进程守住防撞与急停；策略写崩或断网时 0.2 秒平稳刹停，且绝不松爪掉东西。</p></div>
         <div><code>不用换台机器就重写</code><p>每台机器跑一次 15 分钟自动体检，把自身误差存进档案；策略代码与单机硬件解耦，同型机不改代码复跑。</p></div>
-        <div><code>不用换人就重踩老坑</code><p>黑匣子自动写验尸报告，真机碰到的奇葩翻车收进“翻车博物馆”做本地回归，改代码不复发老毛病。</p></div>
+        <div><code>不用换人就重踩老坑</code><p>每轮跑完自动拍前后对比图防“假成功”，失败自动验尸并引导下一步怎么改，典型翻车收进“翻车博物馆”防复发。</p></div>
       </div>
       <noscript>Robot Harness 把开发流程拆成 5 步：说清任务并锁台号、离线跑通九成仿真、边手拖边聊天示教、真机独立电闸下 3 秒热重载调参，最后打包给同型机 0-Agent 复跑。</noscript>
     </div>
@@ -254,12 +254,12 @@
         </ul>
       </article>
       <article class="case-card">
-        <span class="pill-tag">04 · 黑匣子 + 翻车博物馆</span>
-        <h3>黑匣子自动验尸 + “翻车博物馆”</h3>
-        <p>每次跑任务，后台都在零卡顿地录下状态曲线和关键画面。一旦失败，自动整理出一份简洁“验尸报告”，直接指明哪一秒、因什么原因失败。</p>
+        <span class="pill-tag">04 · 防假成功 + 人机迭代引导 + 翻车博物馆</span>
+        <h3>黑匣子验尸 + 人机协作迭代闭环（iterate）</h3>
+        <p>每次跑完后台都会自动拍下任务前后对比图并录黑匣子。开启 <code>iterate</code> 迭代会话后，系统会强制先看图确认“真通过”还是“假成功”，再自动分诊下一步该谁动手。</p>
         <ul>
-          <li><strong>防盲目重试</strong>：同一动作连续失败 2 次会自动拦截，强制先看验尸报告找真因。</li>
-          <li><strong>翻车样本进博物馆</strong>：现场遇到的强反光、粘连、打滑片段收进“翻车博物馆”，以后改代码先在本地回放过关，老问题不再复发。</li>
+          <li><strong>三向分诊 + 引导人配合</strong>：未核对画面前拦住直接重跑或打包；参数问题由 AI 离线海选再热重载，遇到硬件异常、强反光或同一故障连错 2 次，自动输出大白话清单引导人复位、调光或手拖示范。</li>
+          <li><strong>翻车样本进博物馆 + 经验沉淀</strong>：修通的坑记进经验库（<code>fix-bank</code>），典型翻车片段收进“翻车博物馆”，以后改代码先在本地回放过关。</li>
         </ul>
       </article>
     </div>
@@ -312,7 +312,7 @@
           <button data-step="2" aria-pressed="false" aria-controls="step-2"><span>03</span>首次上真机与体检</button>
           <button data-step="3" aria-pressed="false" aria-controls="step-3"><span>04</span>边手拖边聊天示教</button>
           <button data-step="4" aria-pressed="false" aria-controls="step-4"><span>05</span>现场调参与热重载</button>
-          <button data-step="5" aria-pressed="false" aria-controls="step-5"><span>06</span>翻车验尸入博物馆</button>
+          <button data-step="5" aria-pressed="false" aria-controls="step-5"><span>06</span>复盘分诊与翻车库</button>
           <button data-step="6" aria-pressed="false" aria-controls="step-6"><span>07</span>打包交付与跨机复跑</button>
         </div>
         <div class="terminal">
@@ -337,13 +337,13 @@
             <p class="tip">不需要一上来给精确坐标，也可以直接把 2–3 张桌面俯拍/正视照片或 10 秒人手示范视频一起丢进对话框。85%–90% 的代码逻辑和状态机问题都能在自己电脑上离线清干净。</p>
           </article>
           <article id="step-2" hidden>
-            <h3>人站到机器旁边（手边可拍急停）：体检、装底座并柔和试跑</h3>
+            <h3>人站到机器旁边（手边可拍急停）：体检、开启迭代闭环并试跑</h3>
             <div class="snippet"><p>我现在人在「台号」现场，手边有急停开关。请按顺序帮我做：
 1. 用 doctor_check 检查机器人是不是 READY 且空闲；如果状态不对直接停下来告诉我原因。
-2. 如果这台机还没装过机端底座，帮我 deploy-runtime。
-3. 如果这台机还没做过或刚动过硬件，提示我跑一次 sysid 体检。
-4. 全部正常后，先用 dev 模式柔和跑一遍「技能名」，把过程和结果告诉我。</p></div>
-            <p class="tip">机端底座装在机器上的独立目录里，不改动原有系统环境；上真机前请确保现场有人看护且手边可以随时拍到急停按钮。</p>
+2. 如果这台机还没装过机端底座，帮我 deploy-runtime；如未做过体检提示我跑 sysid。
+3. 先调用 iterate start 开启「技能名」的人机协作迭代闭环。
+4. 全部正常后，先用 dev 模式柔和跑一遍「技能名」，跑完先看 outcome_visual.png 终态对比图并调用 iterate review 告诉我结果和下一步需要我做什么。</p></div>
+            <p class="tip">开启 <code>iterate</code> 后，每轮跑完会自动进入视觉核验门禁：必须先核对前后对比图确认真通过，才会放行打包或下一轮，彻底堵住“代码报成功但实际抓空”的假成功。</p>
           </article>
           <article id="step-3" hidden>
             <h3>复杂绕障或贴边动作不好写代码？边手拖边聊天教给它</h3>
@@ -367,13 +367,13 @@
             <p class="tip">热重载只刷新策略子进程（不到 3 秒），安全电闸和视觉服务全不重启；喊停或断网会在 0.2 秒内平稳停稳且绝不自动松爪掉东西。</p>
           </article>
           <article id="step-5" hidden>
-            <h3>翻车了别瞎重试：先看验尸报告找真因，再收入翻车博物馆</h3>
-            <div class="snippet"><p>刚才这次跑失败了，不要直接重试。请先调用 autopsy 看黑匣子验尸报告，用大白话告诉我：
-1. 在哪一步、哪一秒翻车的；
-2. 根因是什么（视觉、力阈值、滞后还是逻辑）；
-3. 怎么改最稳。
-修完之后，把这次真机翻车录包用 museum add 收进翻车博物馆，再跑一遍 museum regress 和 verify 确认老坑不会复发。</p></div>
-            <p class="tip">同一动作连续失败 2 次系统会自动拦住，必须先调 <code>autopsy</code> 看清根因才能解锁继续试，防止盲目重试撞坏机器。</p>
+            <h3>跑失败或“假成功”了？复盘分诊引导 + 收入翻车博物馆</h3>
+            <div class="snippet"><p>刚才这轮没达标（【补充你肉眼看到的现象，例如：药片掉在框外 / 强反光看不清 / 擦到杯子】），不要直接重试。
+请调用 iterate review（结合 autopsy 验尸报告和历史经验库），用大白话告诉我：
+1. 根因是什么（以及是不是“假成功”）；
+2. 是你先离线改代码/海选参数再热重载，还是需要我现场配合（复位、调光或开手拖示教）——请一步步告诉我该做什么；
+3. 修通之后把典型翻车录包用 museum add 收进翻车博物馆，并把修法记进 fix-bank。</p></div>
+            <p class="tip"><code>iterate review</code> 会自动做三向分诊：AI 能修的自己先离线验证再热重载；碰到硬件异常、强反光或同一根因连错 2 次，自动升级并输出给现场人员的逐步引导清单。</p>
           </article>
           <article id="step-6" hidden>
             <h3>验收打包交付，换同型机直接 0-Agent 复跑</h3>
@@ -409,7 +409,7 @@
             <li><strong>① 现场物理守急停</strong>：上真机时的开机清场、肉眼看碰撞风险、出事拍红色实体急停，必须人在现场。</li>
             <li><strong>② 复杂动作亲手拖一遍</strong>：AI 负责切模式、控夹爪并写代码，但示范路线得你双手握着臂带它走一遍。</li>
             <li><strong>③ 跑稳后就“去 AI 化”</strong>：日常生产别再开对话框，直接跑一行 CLI 或在 <code>talk2dag</code> 点按钮，只在换新现场翻车时再叫 AI 救火。</li>
-            <li><strong>三条实用提示</strong>：一个对话框管到底但手要在现场；连错 2 次先看 <code>autopsy</code> 别强冲；需要全套运维工具可在 <code>.codex/config.toml</code> 打开 <code>ROBOT_HARNESS_MCP_PROFILE = "full"</code>。</li>
+            <li><strong>三条实用提示</strong>：真机调优先开 <code>iterate</code>，每轮必看终态图防假成功；连错 2 次先复盘验尸别强冲；默认已开启完整 24 工具集（含 <code>iterate</code>），需要精简 10 工具时可设 <code>ROBOT_HARNESS_MCP_PROFILE=slim</code>。</li>
           </ul>
         </article>
       </div>
@@ -425,7 +425,8 @@
           <dt><code>new-skill / sim / regress / verify</code></dt><dd>从模板新建技能，在本地跑离线仿真、多场景多种子回归和一键交卷验收。</dd>
           <dt><code>teach</code></dt><dd>边手拖机械臂边对话打标（<code>mark</code>），由 AI 代控导轨和夹爪（<code>adjust</code>），示教完转成闭环代码。</dd>
           <dt><code>reload / run</code></dt><dd>不到 3 秒把改好的策略热重载到真机试跑，底层的安全代理和视觉服务不重启。</dd>
-          <dt><code>autopsy / museum</code></dt><dd>查看黑匣子自动生成的验尸报告；把现场翻车片段存进“翻车博物馆”做回归防复发。</dd>
+          <dt><code>iterate start / review / status / reset</code></dt><dd>人机协作迭代状态机：每轮跑完开启视觉核验硬门禁，自动分诊“AI 自修”或“需要现场人配合”并输出逐步引导。</dd>
+          <dt><code>autopsy / museum / fix-bank</code></dt><dd>查看黑匣子验尸报告与人机引导；把现场翻车存进“翻车博物馆”回归，并沉淀脱敏修复经验。</dd>
           <dt><code>pack / install / rollback / t2d-export</code></dt><dd>打包成品技能、安装与快速回滚版本，或导出挂回 <code>talk2dag</code> 网页流程。</dd>
           <dt><code>harness_kb note add / robot-doctor</code></dt><dd>把实测到的机器新坑写进共享知识库；<code>robot-doctor</code> 负责开工前检查硬件是否就绪。</dd>
         </dl>
@@ -475,6 +476,7 @@
     <div><div class="eyebrow"><span></span> FAQ</div><h2>常见问题</h2></div>
     <div class="questions">
       <details open><summary>可以全程只在 Codex 或 Claude Code 对话框里完成开发和部署吗？</summary><p><strong>95% 的工作都可以。</strong>在仓库目录打开 Codex 或 Claude Code，建技能、写代码、跑仿真、3 秒热重载、看验尸报告和打包交付，全都能在一个对话框里用大白话吩咐它做完。只有三件事替代不了：① 真机开机清场守急停要人在现场；② 手拖示教得你亲手拖臂走一遍；③ 跑稳打包后日常干活切回一行命令或网页点击，不用再开 AI。</p></details>
+      <details><summary>真机跑失败了（或者出现“假成功”），它会自动引导人一步步完善代码吗？</summary><p><strong>会的。</strong>用 <code>iterate start</code> 开启人机协作迭代后，每轮跑完会自动拍前后对比图并锁住门禁，要求先看图核对真假成功；一旦没达标，<code>iterate review</code> 会结合黑匣子验尸和历史经验库自动分流——能调参解决的由 AI 先离线海选再 3 秒热重载；碰到硬件异常、强反光或同一问题连续失败 2 次，会自动生成给现场人员的大白话操作步骤（复位物体、调灯或开启手拖示教），一步步带着人把代码收敛到稳定。</p></details>
       <details><summary>真机干活时还会调大模型吗？会不会卡顿很慢？</summary><p><strong>不会。</strong>AI 只在开发阶段帮你把算法写进本地控制程序；真机真正跑起来时，执行的是机器人本地的高频闭环代码和视觉服务，完全没有大模型联网等待的延迟。</p></details>
       <details><summary>在一台机器上做好的任务，换一台同型号机器能直接跑吗？</summary><p><strong>一般可以直接跑，而且不用再开 AI。</strong>新机器先做一次 15 分钟自动体检，把自己的响应速度和镜头偏差存进档案，同一份成品包就能零改动直接复跑。只有换了完全不同光照或布置的新现场导致连续失败时，才需要拉上 AI 看验尸报告“救火”。</p></details>
       <details><summary>加了底层安全“电闸”，会不会动不动误拦、把动作拖慢？</summary><p><strong>不会拖慢，正常快动作也不误杀。</strong>安全代理只守真正的物理底线（硬限位、急停刹停、带运动惯性补偿的碰撞阈值），检查都在毫秒级完成，既不影响机械臂高速运动，也能在真撞上或断联时 0.2 秒平稳停住且不松爪。</p></details>
