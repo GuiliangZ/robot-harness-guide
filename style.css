@@ -258,7 +258,7 @@ code{font-size:.96em;overflow-wrap:anywhere}
 .profile-select button[aria-pressed=true]:before{background:var(--accent);box-shadow:0 0 0 4px #c8e6ff}
 .profile-select button:hover,.card-controls button:hover{color:var(--accent-text)}
 .profile-data,.cards{background:#fff;border:1px solid #dadfe2;border-radius:1rem;box-shadow:0 8px 20px #282a3005;overflow:hidden}
-.profile-data article{padding:2rem 2.4rem 1.25rem;min-height:24.9rem}
+.profile-data article{padding:2rem 2.4rem 1.25rem;min-height:14.5rem}
 .data-kicker{display:flex;align-items:center;color:var(--accent-text);font-size:.93rem;letter-spacing:.055em;gap:1rem}
 .data-kicker span{font-family:inherit;color:var(--muted);font-size:.91rem;font-weight:500;letter-spacing:0;border-left:1px solid #d4d6d9;padding-left:1rem}
 .profile-data h3{font-size:clamp(1.32rem,2vw,1.7rem);margin-top:.92rem;letter-spacing:-.035em}
@@ -311,7 +311,7 @@ dt:after{content:"";position:absolute;top:-1px;right:-1.7rem;width:1.7rem;height
   nav{gap:0}
   .architecture>div{padding-inline:1.1rem}
   .profiles{display:flex;flex-direction:column;gap:1.35rem;align-items:stretch}
-  .profile-select{display:grid;grid-template-columns:repeat(3,1fr)}
+  .profile-select{display:grid;grid-template-columns:repeat(2,1fr)}
   .profile-select button{font-size:.99rem;padding:1rem .75rem}
   .profile-data article{min-height:auto}
   .pipeline{grid-template-columns:repeat(2,1fr)}

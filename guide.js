@@ -46,10 +46,10 @@ currentSection();
 const output = one('#flow-output');
 const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
-  ['Auto-SysID · 15 分钟自动体检与档案解耦', '新机先运行自动体检脚本，量出关节滞后、镜头畸变 k1、手眼偏移与底盘刹车响应，直接写入单机档案与 harness_kb。策略代码严禁写死单机参数；传感器缺失时按能力清单自动降级。'],
-  ['Agent 主导拖动示教 + 三态轻仿真', '遇上绕障或贴边抠取等刁钻动作，直接跟 Agent 对话即可：Agent 切入原生 drag / manual 模式主导全场、边聊边自动打标存 note，并顺手代控夹爪与导轨；随后泛化成闭环并在轻仿真与“翻车博物馆”先跑通。'],
-  ['双进程隔离 · 50 Hz 无感安全闭环代理', '机器人本机采用双进程隔离：安全代理像墙上电闸常驻，唯一持有硬件租约并守住 3 根保险丝；策略子进程跑在机器人本机，3 秒热重载不丢租约、策略崩溃也不挂代理。'],
-  ['技能打包 · 0-Agent 跨机复跑与 talk2dag 桥接', '验证稳定的闭环技能发布进技能仓后，同型机器跑完 Auto-SysID 即可 0 改代码、0-Agent 直接运行。通过薄桥接器与 RoboSkillServer 自动交接租约，挂回 talk2dag 网页拼流或一行 CLI 复跑。']
+  ['02 · 先在自己电脑离线仿真，跑通九成再上机', 'AI 写完策略代码后，直接在本地轻仿真和历史“翻车博物馆”里反复压测，比如物体被推偏、桌面变高、传感器临时掉线，不用天天守着真机排队。'],
+  ['03 · 难用嘴讲清的动作，边手拖边聊天教给 AI', '遇上绕开障碍物、贴桌轻抠等刁钻动作，直接双手握着机械臂示范。不用松手敲键盘，边拖边喊它记关键点、帮忙降导轨或合爪，最后直接转成闭环代码。'],
+  ['04 · 真机安全“电闸”保底，改参数不到 3 秒热重载', '上真机后，底层安全代理像墙上的电闸一样常驻守着防撞和急停；你觉得哪里偏了，让 AI 改完 3 秒内热更新生效。真写崩或断联，0.2 秒平稳停稳且绝不松爪。'],
+  ['05 · 打包交付成品，换台同型机器不用 AI 直接复跑', '新机器花 15 分钟跑完自动体检后，同一份技能包不用改代码、也不用再开 AI 对话框，命令行一行直接跑，或者挂进 talk2dag 网页点按钮反复运行。']
 ];
 function bindGroup(selector, change) {
   const choices = all(selector);
@@ -76,9 +76,6 @@ const selectProfile = bindGroup('[data-profile]', index => {
 all('[data-jump]').forEach(link => link.addEventListener('click', () => {
   selectProfile(Number(link.dataset.jump));
 }));
-bindGroup('[data-skill]', index => {
-  all('.cards article').forEach((el, i) => { el.hidden = i !== index; });
-});
 bindGroup('[data-flow]', index => {
   output.querySelector('h3').textContent = flowText[index][0];
   output.querySelector('p').textContent = flowText[index][1];
