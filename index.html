@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Robot Harness · 机器人技能研发与落地说明书</title>
-  <meta name="description" content="用大白话讲清 Robot Harness 是什么、原理是什么、以及如何直接在 Codex 或 Claude Code 对话框里完成机器人任务的开发、调试与多机落地。">
+  <meta name="description" content="用大白话讲清 Robot Harness v2 现行版与 v3 多维分层演进蓝图：工作原理、v2 vs v3 对比、新 Demo 开发体验，以及如何直接在 Codex 或 Claude Code 对话框里完成机器人任务研发与多机落地。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/">
   <meta property="og:title" content="Robot Harness · 机器人技能研发与落地说明书">
@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="guide.js" defer></script>
-  <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select{display:none}.profiles{display:block}.profile-data article[hidden]{display:block}</style></noscript>
+  <noscript><style>.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select,.version-tabs{display:none}.profiles{display:block}.profile-data article[hidden],.version-panel[hidden]{display:block}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -44,8 +44,13 @@
 <header class="header">
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
+    <div class="version-tabs" role="tablist" aria-label="切换版本说明">
+      <button type="button" role="tab" id="tab-v2" aria-selected="true" aria-controls="panel-v2" data-version-tab="v2">v2 现行版</button>
+      <button type="button" role="tab" id="tab-v3" aria-selected="false" aria-controls="panel-v3" data-version-tab="v3">v3 演进蓝图<span class="tab-dot" aria-hidden="true"></span></button>
+    </div>
     <nav id="nav" aria-label="页面导航">
-      <a href="#what">它是干嘛的</a><a href="#how">工作原理</a><a href="#start">怎么用</a><a href="#limits">能力边界</a><a href="#faq">常见问题</a>
+      <a href="#what" data-nav-for="v2">它是干嘛的</a><a href="#how" data-nav-for="v2">工作原理</a><a href="#start" data-nav-for="v2">怎么用</a><a href="#limits" data-nav-for="v2">能力边界</a><a href="#faq" data-nav-for="v2">常见问题</a>
+      <a href="#v3-what" data-nav-for="v3" hidden>增强了什么</a><a href="#v3-how" data-nav-for="v3" hidden>三维原理</a><a href="#v3-diff" data-nav-for="v3" hidden>v2 vs v3</a><a href="#v3-demo" data-nav-for="v3" hidden>新 Demo 体验</a><a href="#v3-limits" data-nav-for="v3" hidden>边界与问答</a>
     </nav>
     <div class="bar-tools">
       <a class="gitlab" aria-label="在 GitLab 打开 Robot Harness 项目仓库（需项目权限）" title="Robot Harness 项目仓库 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab<span> 项目</span></span></a>
@@ -54,6 +59,7 @@
   </div>
 </header>
 <main id="main">
+  <div id="panel-v2" class="version-panel" role="tabpanel" aria-labelledby="tab-v2">
   <section class="hero wrap" aria-labelledby="title">
     <div class="intro">
       <div class="eyebrow"><span></span> ROBOT HARNESS · 机器人技能工作台说明书</div>
@@ -484,6 +490,394 @@
       <details><summary>它和团队现有的 robot-doctor、talk2dag 是什么关系？</summary><p>各自干最擅长的事、不冲突：<code>robot-doctor</code> 负责提供脱敏机器档案和开工前的健康检查，干活时不占控制环；<code>talk2dag</code> 在研发阶段绕开，等技能调稳打包后再一键导成标准节点挂回网页，方便业务流程拼装和点按钮复跑。</p></details>
     </div>
   </div></section>
+  </div>
+
+  <div id="panel-v3" class="version-panel" role="tabpanel" aria-labelledby="tab-v3" hidden>
+    <section class="hero wrap v3-hero" aria-labelledby="v3-title">
+      <div class="intro">
+        <div class="eyebrow"><span></span> ROBOT HARNESS V3 · 多维分层与自主进化蓝图</div>
+        <h2 id="v3-title" class="v3-h1">Robot Harness v3</h2>
+        <p class="lead">从“只会写规则代码”升级为“代码骨架 + 现场炼小模型 + 安全自主进化”</p>
+        <p class="summary">一句话讲透区别：v2 像一位只会写规则代码的熟练工程师，擅长把机器人安全地 50 Hz 跑起来；v3 保留 v2 全部的 50 Hz 安全电闸与代码能力，升级成“代码骨架 + 机端 GPU 原地炼小模型 + 数学优化器自主寻优”的混合战队——把以前代码写不死、人肉调崩溃、换台缺传感器的机器就翻车的硬骨头，变成边跑边学、越跑越稳的闭环。</p>
+        <div class="actions">
+          <a class="btn primary" href="#v3-diff"><svg aria-hidden="true"><use href="#i-stack"/></svg>直接看 v2 vs v3 对比</a>
+          <a class="btn" href="#v3-how"><svg aria-hidden="true"><use href="#i-flow"/></svg>看三维分层原理图</a>
+          <button type="button" class="btn btn-ghost" data-switch-tab="v2">切回 v2 现行版</button>
+        </div>
+      </div>
+      <aside class="v3-hero-card" aria-label="Robot Harness v3 核心升级一览">
+        <div class="v3-card-head">
+          <span class="diagram-tag">V3 架构速览</span>
+          <span class="v3-compat">100% 向后兼容 v2.1</span>
+        </div>
+        <ul class="v3-pillar-list">
+          <li>
+            <strong>独立包零破坏演进</strong>
+            <span>新增 <code>harness_v3</code> 独立包与超集 MCP 工具，老技能、老测试全量保留；技能按需挂一份 <code>v3_layer.yaml</code> 即开启 v3。</span>
+          </li>
+          <li>
+            <strong>机端 GPU 原地训推</strong>
+            <span>复用机端类似 <code>sam3</code> 的 GPU 环境原地快训、原地推理；通过“算力互斥锁”确保动时不训、停时再训，绝不卡死控制环。</span>
+          </li>
+          <li>
+            <strong>3 类按需小模型补丁</strong>
+            <span>视觉定位头 <code>vision_head</code> + 实时防滑判别器 <code>success_critic</code> + 末端柔顺微调 <code>residual_policy</code>，专治纯代码啃不动的环节。</span>
+          </li>
+          <li>
+            <strong>安全包络内自主进化</strong>
+            <span>数学优化器在 <code>±4 cm / ±0.2 rad / ±10 N</code> 硬限幅内自主冲刺（最多 20 轮），连退 2 次自动回滚，连触急停 2 次立刻叫人。</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="v3-what" class="workflow band">
+      <div class="wrap">
+        <div class="section-heading"><h2>v3 增强了什么？从“死调规则”升级成 5 步自进化闭环</h2><span class="hint">点选任意一步看大白话说明</span></div>
+        <div class="flow" role="group" aria-label="Robot Harness v3 自进化五步闭环">
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="true" data-v3-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>代码搭骨架</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>黑匣子变训练集</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>机端秒炼小模型</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>安全框内自主冲</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>越跑越准还能复用</span></button>
+        </div>
+        <div id="v3-flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
+          <h3>01 · 半小时先用代码搭干净主骨架，顺手拉热启动配方</h3>
+          <p>Agent 只用清晰几何逻辑写大范围移动、避障与安全原语，同时从“探索账本”拉取相似任务的历史推荐配方，不用再把所有反光毛刺和接触玄学硬塞进一万行 <code>if/else</code>。</p>
+        </div>
+
+        <div class="architecture">
+          <div><code>代码骨架 + 3 类小模型</code><p>代码保住全局泛化与可调试性，视觉头、实时成败判别器、末端残差各自吃掉最难写的长尾环节。</p></div>
+          <div><code>机端 GPU 原地训推</code><p>复用机端 GPU 与预提特征缓存，停稳间隙几十秒就能微调一轮；无 GPU 的 Mac/CI 自动走纯 NumPy 跑通全测。</p></div>
+          <div><code>安全框内防退化进化</code><p>数学优化器负责低样本连续搜索；新模型先过翻车库再上场，连退 2 次亚百毫秒回滚，遇陌生画面平滑退回纯代码。</p></div>
+          <div><code>真机数据越跑越值钱</code><p>每次真机运行都会校准仿真器、反哺经验账本；真机跑得越多，定位越准、判别越稳、仿真越逼真。</p></div>
+        </div>
+        <noscript>Robot Harness v3 在 v2 基础上形成 5 步自进化闭环：代码搭骨架、黑匣子数据自动转训练集、机端 GPU 互斥快训 3 类小模型、数学优化器在研发宽松安全包络内自主进化与防退化回滚、以及 Neural-SysID 校准仿真和探索账本跨任务复用。</noscript>
+      </div>
+    </section>
+
+    <section id="v3-how" class="wrap chapter">
+      <div class="eyebrow"><span></span> V3 ARCHITECTURE · 多维分层原理</div>
+      <h2>三维分层工作原理：Agent 总师 + 小模型补丁 + 数学自寻优</h2>
+      <p class="dek">v3 不只是“高频/低频”一维分层，而是把 <strong>Agent 元决策</strong>、<strong>数据与小模型工厂</strong>、<strong>单技能三维运行态（感知判别 → 代码与残差融合 → 安全与仿真校准）</strong> 拆成互相咬合、可插拔又绝不互相拖垮的三维底座。</p>
+
+      <div class="diagram-card">
+        <div class="diagram-head">
+          <h3>图解 · Robot Harness v3 多维分层全景图</h3>
+          <span class="diagram-tag">HYBRID V3 · 50 Hz 安全兜底 + 自主进化</span>
+        </div>
+        <p class="diagram-lead">上面是 Agent 大脑与数学优化引擎协同决策；中间左边把黑匣子源源不断炼成抗缺失小模型；中间右边让代码与小模型在安全框内配合跑在 50 Hz 闭环上，最底下一如既往由 v2 常驻电闸守死物理安全。</p>
+        <div class="diagram-scroll">
+          <svg class="diagram-svg" viewBox="0 0 980 480" role="img" aria-label="Robot Harness v3 多维分层原理图：上方为 Agent 总师、数学优化引擎和探索账本；中间左边为数据飞轮、算力互斥锁与模型版本仓；中间右边为单技能 L3 感知判别、L2 代码与残差融合、L1 安全电闸与仿真校准；下方为 50 Hz 全机身执行与增强版多模态验尸拼图。">
+            <defs>
+              <marker id="v3-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6c849d"/>
+              </marker>
+              <marker id="v3-arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#198bd6"/>
+              </marker>
+              <marker id="v3-arr-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c3440d"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Meta-Decision Layer -->
+            <rect x="20" y="14" width="320" height="86" rx="10" class="d-card-blue"/>
+            <text x="38" y="37" class="d-tag">AGENT 大脑 · L4 元决策层</text>
+            <text x="38" y="60" class="d-title">LLM 总师 + 范式路由器</text>
+            <text x="38" y="82" class="d-sub">看图验尸 · 决定改代码还是炼哪种小模型</text>
+
+            <rect x="360" y="14" width="310" height="86" rx="10" class="d-card"/>
+            <text x="378" y="37" class="d-tag">数学自寻优引擎</text>
+            <text x="378" y="60" class="d-title">BO / CMA-ES / Bandit</text>
+            <text x="378" y="82" class="d-sub">低样本搜参数与残差 · 最多 20 轮安全冲刺</text>
+
+            <rect x="690" y="14" width="270" height="86" rx="10" class="d-card-dashed"/>
+            <text x="708" y="37" class="d-tag">跨任务记忆与热启动</text>
+            <text x="708" y="60" class="d-title">探索账本 + fix-bank</text>
+            <text x="708" y="82" class="d-sub">记录有效配方 · 下个新 Demo 起步更快</text>
+
+            <line x1="340" y1="57" x2="356" y2="57" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
+            <line x1="690" y1="57" x2="674" y2="57" class="d-arrow" marker-end="url(#v3-arr)"/>
+
+            <line x1="215" y1="100" x2="215" y2="138" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
+            <text x="205" y="124" text-anchor="end" class="d-label-blue">发起采数 / 训练</text>
+
+            <line x1="515" y1="100" x2="515" y2="138" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
+            <text x="526" y="124" class="d-label-blue">下发候选参数与热重载</text>
+
+            <!-- Middle Left: Data Flywheel & Model Forge -->
+            <rect x="20" y="142" width="415" height="232" rx="10" class="d-card"/>
+            <text x="38" y="167" class="d-tag">DATA &amp; MODEL FORGE · 机端数据与炼丹工厂</text>
+            <text x="38" y="190" class="d-title">黑匣子原地炼小模型（复用机端 GPU）</text>
+
+            <rect x="38" y="204" width="379" height="46" rx="7" class="d-card-soft"/>
+            <text x="50" y="224" class="d-title-sm">① 数据飞轮 + 自动伪标注 + Modality Dropout</text>
+            <text x="50" y="241" class="d-sub-sm">黑匣子/示教/翻车库转相对坐标样本 · 故意遮传感器训练抗缺失</text>
+
+            <rect x="38" y="259" width="379" height="46" rx="7" class="d-card-blue"/>
+            <text x="50" y="279" class="d-title-sm">② 算力互斥锁（动时只推 · 停时快训）+ 双后端自适应</text>
+            <text x="50" y="296" class="d-sub-sm">机端 CUDA/ONNX 吃缓存特征秒级微调 · 无 GPU 本机走纯 NumPy</text>
+
+            <rect x="38" y="314" width="379" height="46" rx="7" class="d-card-soft"/>
+            <text x="50" y="334" class="d-title-sm">③ Champion / Challenger 版本仓 + 亚百毫秒回滚</text>
+            <text x="50" y="351" class="d-sub-sm">先过翻车库才许上场 · 连退 2 次自动秒回滚老冠军</text>
+
+            <line x1="435" y1="258" x2="459" y2="258" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
+
+            <!-- Middle Right: Single Skill 3D Runtime -->
+            <rect x="463" y="142" width="497" height="232" rx="10" class="d-card-soft"/>
+            <text x="481" y="167" class="d-tag">RUNTIME HIERARCHY · 单技能三维运行态（可挂 v3_layer.yaml）</text>
+
+            <rect x="481" y="180" width="461" height="54" rx="7" class="d-card"/>
+            <text x="494" y="201" class="d-title-sm">L3 语义感知与实时判别（10–30 Hz · 隔离推理）</text>
+            <text x="494" y="220" class="d-sub-sm">vision_head（反光/折角定位） + success_critic（防滑/防假成功实时打分）</text>
+
+            <rect x="481" y="242" width="461" height="60" rx="7" class="d-card-blue"/>
+            <text x="494" y="263" class="d-title-sm">L2 代码骨架 + 残差微调融合（50 Hz）</text>
+            <text x="494" y="281" class="d-sub-sm">v2 确定性代码主控 + residual_policy 末段微调（±4 cm / ±0.2 rad / ±10 N）</text>
+            <text x="494" y="296" class="d-label-blue">OOD 陌生度门控 α(t)：画面陌生时自动平滑退回纯代码 · 支持 Shadow Mode</text>
+
+            <rect x="481" y="310" width="461" height="52" rx="7" class="d-card-warn"/>
+            <text x="494" y="331" class="d-title-sm">L1 v2 常驻安全电闸 + Neural-SysID 校准仿真器</text>
+            <text x="494" y="349" class="d-sub-sm">唯一持控 · 0.2 s 刹停不松爪 · 真机黑匣子反哺仿真（越跑越像真机）</text>
+
+            <!-- Bottom Loop -->
+            <line x1="711" y1="374" x2="711" y2="398" class="d-arrow-warn" marker-end="url(#v3-arr-w)"/>
+            <line x1="227" y1="400" x2="227" y2="376" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
+            <text x="469" y="392" text-anchor="middle" class="d-label-blue">50 Hz 执行结果、画面与 OOD/α/残差/Critic 曲线自动回流验尸与数据飞轮</text>
+
+            <rect x="20" y="402" width="940" height="62" rx="10" class="d-card-dark"/>
+            <text x="490" y="427" text-anchor="middle" class="d-title-white">全机身 50 Hz 闭环执行 · 增强版多模态验尸拼图（v3_autopsy_visual.png）</text>
+            <text x="490" y="448" text-anchor="middle" class="d-sub-light">三联关键帧对比 + 腕力滞后 + OOD 陌生度 + 门控权重 α(t) + 残差幅值 + Success Critic 四曲线联动归因</text>
+          </svg>
+        </div>
+        <p class="diagram-cap">记住一个关键：v3 并没有丢掉 v2 的“墙上电闸”和代码骨架，而是给这位熟练工配了“随时在车上炼出来的 3 个小模型助手”和“一台帮他自动调参的数学引擎”。</p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <span class="pill-tag">01 · 代码管大局，3 类小模型吃掉硬骨头</span>
+          <h3>保留代码骨架，只把“写不死”的部分外包给小模型</h3>
+          <p>端到端大模型换个桌子高度就容易崩；纯代码最怕反光、褶皱和接触手感。v3 让两者各司其职：</p>
+          <ul>
+            <li><strong>视觉定位头（vision_head）</strong>：几十张现场图几十秒训好，专治反光药片、粘连小物体和布料褶皱角点。</li>
+            <li><strong>实时判别器（success_critic）</strong>：10–20 Hz 同时看画面+腕力+夹爪，动作做到一半就知道抓滑了还是折到位了。</li>
+            <li><strong>末端残差微调（residual_policy）</strong>：代码负责大范围移动和避障，小模型只在最后几厘米微调“手感”。</li>
+          </ul>
+        </article>
+        <article class="case-card">
+          <span class="pill-tag">02 · 算力互斥锁 + 双后端自适应</span>
+          <h3>机器人 GPU 原地快训，绝对不拖垮 50 Hz 控制</h3>
+          <p>v3 直接复用机端类似 <code>sam3</code> 的 GPU 环境原地训、原地推，省掉大视频跨网搬运；同时严防训练抢资源：</p>
+          <ul>
+            <li><strong>算力互斥仲裁器</strong>：机械臂一动（<code>ACTIVE_CONTROL</code>）立即锁死训练，只允许低延迟推理；停稳空闲（<code>IDLE_TRAIN</code>）才放行快训。</li>
+            <li><strong>预提取特征缓存 + 双后端</strong>：推理时顺手缓存特征，微调只要几十秒；本地 Mac 或 CI 没 GPU 时自动切纯 NumPy 后端，全套单测与仿真照跑。</li>
+          </ul>
+        </article>
+        <article class="case-card">
+          <span class="pill-tag">03 · 防抽风、防退化、防炸机的三道保险</span>
+          <h3>自主探索敢放手让它冲，核心靠机制把风险锁死</h3>
+          <p>允许 Agent 自主搜参和在线微调，不等于放任机器乱撞。v3 默认采用“研发宽松安全信封”和三层防线：</p>
+          <ul>
+            <li><strong>硬限幅 + OOD 门控退回</strong>：残差死锁在 <code>±4 cm / ±0.2 rad / ±10 N</code>；遇到陌生画面（OOD 飙升），平滑把控制权交还纯代码，先用 Shadow Mode 试跑打分也行。</li>
+            <li><strong>晋升、秒回滚与叫人线</strong>：Challenger 先过翻车库再替下 Champion；连退 2 次亚百毫秒回滚，连触 2 次安全代理急停或桌面散乱立即停机叫人。</li>
+          </ul>
+        </article>
+        <article class="case-card">
+          <span class="pill-tag">04 · 4 大进阶武器全量内置</span>
+          <h3>跨机抗残缺、越跑仿真越准、经验越攒越多</h3>
+          <p>把原本最折磨工程师的四个隐形痛点，全部做成开箱即用的工具：</p>
+          <ul>
+            <li><strong>Modality Dropout 跨机抗缺失</strong>：训练时随机遮住指尖力或腕力通道，换到缺传感器的机器依然稳跑。</li>
+            <li><strong>Neural-SysID + 账本 + 增强拼图</strong>：黑匣子自动拟合动力学补丁回灌仿真器；探索账本联动 <code>fix-bank</code> 让新任务热启动；<code>v3_autopsy_visual.png</code> 叠加 4 条曲线一眼分清是数据不够还是代码错了。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="v3-diff" class="band">
+      <div class="wrap chapter">
+        <div class="eyebrow"><span></span> V2 VS V3 · 大白话全景对比</div>
+        <h2>v3 和 v2 到底有什么区别？一张表看透所有变化</h2>
+        <p class="dek">v3 不是否定 v2，而是站在 v2.1 已经打牢的 50 Hz 电闸、三态后端、自动体检与人机闭环肩膀上，往“会学习、能自寻优、越用越强”迈出的整代升级。</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>平时干活遇到的事</th><th>v2.1 现行版的做法</th><th>v3 演进蓝图的新能力</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>视觉找目标 / 找角点</strong><br>（布角、反光药片）</td>
+                <td>手写 SAM 3 提示词 + 一堆颜色、面积和形态学阈值，灯光一变或反光一强就飘。</td>
+                <td>随手拿几十张现场图，在机器人 GPU 上几十秒原地训一个专属小视觉头，专治反光、粘连、褶皱角点。</td>
+              </tr>
+              <tr>
+                <td><strong>判断“抓稳了没 / 折好了没”</strong></td>
+                <td>写死力或夹爪阈值，或者等跑完拍 <code>outcome_visual.png</code> 事后由人或 Agent 复盘。</td>
+                <td>训一个 10–20 Hz 实时小判别器（<code>success_critic</code>），同时看画面+腕力+夹爪，做到一半就知道滑了或偏了。</td>
+              </tr>
+              <tr>
+                <td><strong>最后 2 cm 精细接触与微调</strong></td>
+                <td>硬写轨迹公式和固定偏置，改一个数字经常顾此失彼。</td>
+                <td>代码管大方向 + 小残差模型管微调（死锁在安全框内）；遇陌生画面 OOD 自动平滑退回纯代码，绝不抽风。</td>
+              </tr>
+              <tr>
+                <td><strong>调参冲成功率（60% → 95%）</strong></td>
+                <td>Agent 看完验尸报告拍脑袋改几个数字，人盯着一轮一轮慢慢试。</td>
+                <td>Agent 定大方向，连续参数和残差交给内置数学优化器（BO / CMA-ES / Bandit）安全框内自主冲（最多 20 轮），连差 2 次自动回滚。</td>
+              </tr>
+              <tr>
+                <td><strong>换台缺传感器的机器跑</strong></td>
+                <td>手写一堆 <code>if loadcell is None:</code> 降级分支，漏一条就容易报错。</td>
+                <td>训练时故意随机“蒙住”部分传感器（Modality Dropout），训出来的小模型天生抗 <code>loadcell</code> 或某侧 F/T 缺失。</td>
+              </tr>
+              <tr>
+                <td><strong>离线仿真准不准</strong></td>
+                <td>靠一次 15 分钟体检（线性滞后），真机复杂摩擦和非线性还是对不上。</td>
+                <td>每次真机跑完，顺手拿黑匣子拟合小动力学补丁（Neural-SysID）喂回仿真器——真机跑得越多，仿真越像这台真机。</td>
+              </tr>
+              <tr>
+                <td><strong>机器人上原地训推模型</strong></td>
+                <td>没有机端训练调度，不能直接边采边训。</td>
+                <td>新增“算力互斥锁”：机械臂在动时只许推理禁训练；停稳空闲才放行 GPU 快训，绝不拖垮 50 Hz 心跳。</td>
+              </tr>
+              <tr>
+                <td><strong>排障看图（验尸）</strong></td>
+                <td>三联关键帧 + 腕力 / 跟踪滞后曲线。</td>
+                <td>升级版 <code>v3_autopsy_visual.png</code>：额外叠加 OOD 陌生度、残差幅度、门控权重、Critic 置信度，一眼看穿根因。</td>
+              </tr>
+              <tr>
+                <td><strong>做下一个新 Demo</strong></td>
+                <td>主要靠 <code>fix-bank</code> 文字经验提醒，还是从头写起。</td>
+                <td>多了“探索账本 + Warm-Start”：记住哪类任务配哪种小模型和超参最管用，新 Demo 直接热启动。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-banner">
+          <span class="badge off">平滑演进</span>
+          <div><strong>独立包 <code>harness_v3</code> + 超集 MCP，老代码零破坏：</strong>v3 不会把现有 v2.1 推翻重来——现有技能、打包契约和全部回归测试 100% 保持原样；新增的超集 MCP 服务一边完整透传 v2.1 全部工具，一边暴露 v3 的学习与自寻优工具。某个技能只需按需加一份可选的 <code>v3_layer.yaml</code>，就能启用小模型和自主进化；不加这份文件，就 100% 按 v2.1 原样运行。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v3-demo" class="wrap chapter">
+      <div class="eyebrow"><span></span> DEVELOPER EXPERIENCE · 新 Demo 体验</div>
+      <h2>在新开发一个 Demo 时，最后表现有什么不一样？</h2>
+      <p class="dek">假设明天要做一个反光软袋抓取或新布料折叠 Demo：最耗时间的从来不是“写第一版代码”，而是把成功率从“偶尔能成（50%）”磨到“稳定交付（95%）”。这就是 v3 真正拉开差距的地方。</p>
+
+      <div class="callout-grid">
+        <article class="callout cut">
+          <span class="pill-tag">V2 里的典型日常 · 人盯人磨阈值</span>
+          <h3>以前怎么磨一个难搞的新 Demo？</h3>
+          <ul>
+            <li><strong>第一步：写完骨架开始堆补丁</strong>——先写出 <code>policy.py</code> 和一堆视觉阈值，一上真机发现反光偏了 1.5 cm、搓角总是滑。</li>
+            <li><strong>第二步：人肉盯盘一轮轮改数</strong>——Agent 看图猜着调参数、补 <code>if/else</code>，换个角度又飘，换台缺 <code>loadcell</code> 的机器判别又失灵。</li>
+            <li><strong>第三步：真机跑百次能力不涨</strong>——黑匣子只在失败时翻一下，跑了 100 轮系统本身还是靠那几行写死规则。</li>
+          </ul>
+        </article>
+        <article class="callout keep">
+          <span class="pill-tag">V3 里的全新体验 · 边跑边炼边自进化</span>
+          <h3>用 v3 后同样的 Demo 怎么拿下？</h3>
+          <ul>
+            <li><strong>半小时搭干净大骨架</strong>——Agent 只写清晰的几何骨架并从探索账本拉热启动配方，把难啃的毛刺留给小模型。</li>
+            <li><strong>试跑黑匣子原地变成训练集</strong>——前 10–20 次试跑与手拖示教自动转成训练数据，停稳间隙机端 GPU 几十秒炼出 3 个小模型。</li>
+            <li><strong>安全框内无人值守冲刺 95%</strong>——数学优化器 + 在线微调在硬限幅内最多冲 20 轮；连差 2 次自动回滚，真遇急停才叫人。跑完顺便校准仿真、记进账本，下个 Demo 直接站更高起步。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <span class="pill-tag">旗舰靶子 01 · 双臂柔性体折布</span>
+          <h3>用「布料四角内折成包」验证软体视觉 + 接触残差</h3>
+          <p>在现有折布技能上挂载可选 <code>v3_layer.yaml</code>，专打纯规则最头疼的柔性体不确定性：</p>
+          <ul>
+            <li><strong>角点定位小模型</strong>：抗布料褶皱与光照变化，精准给出四个布角的实时定位偏移。</li>
+            <li><strong>折好实时 Critic + 贴桌搓起残差</strong>：动作做到一半就能判断折角有没有散开，末段贴桌柔顺力控微调稳住手感。</li>
+          </ul>
+        </article>
+        <article class="case-card">
+          <span class="pill-tag">旗舰靶子 02 · 反光小目标高精度分拣</span>
+          <h3>用「桌面药片分拣」验证反光定位 + 跨机抗缺失</h3>
+          <p>在现有药片分拣技能上挂载可选 <code>v3_layer.yaml</code>，专打微小目标与跨机传感器差异：</p>
+          <ul>
+            <li><strong>反光/粘连视觉头 + 防滑 Critic</strong>：在强反光和双片挨近时准确挑对目标，并在抬起瞬间实时确认没粘附、没滑脱。</li>
+            <li><strong>Modality Dropout 跨机稳跑</strong>：即使搬到缺失指尖力传感器的机器上，小模型依然靠多通道特征稳稳完成分拣。</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="stop-note">
+        <svg aria-hidden="true"><use href="#i-stop"/></svg>
+        <div><h3>自主进化的安全红线：什么时候机器自己冲，什么时候必须停下来找人？</h3><p>v3 默认开启<strong>研发宽松安全包络</strong>：小模型残差硬限幅死锁在 <code>±4 cm / ±0.2 rad / ±10 N</code>，单轮自主探索最多 <code>20</code> 轮；一旦新权重性能连续 <code>2</code> 次退化立即亚百毫秒回滚老冠军；一旦连续触发 <code>2</code> 次底层安全代理急停、或桌面物品散乱到无法自复位，立刻平稳停稳（<strong>0.2 s 刹停不松爪</strong>）并呼唤现场人员介入。</p></div>
+      </aside>
+
+      <details class="tool-index">
+        <summary>v3 新增 MCP 工具全景（挂载在超集 MCP 下，v2 全部 23 个工具继续原样可用）</summary>
+        <dl>
+          <dt><code>v3_route_paradigm</code></dt><dd>范式路由器：看任务与近期验尸摘要，判断该只改代码、搜参数，还是启动哪种小模型 + 推荐热启动配方。</dd>
+          <dt><code>v3_dataset_curate</code></dt><dd>数据飞轮：把黑匣子、手拖示教与翻车片段抽成相对坐标数据集，支持自动伪标注、数据增广和 Modality Dropout 模拟。</dd>
+          <dt><code>v3_train_model / v3_model_registry</code></dt><dd>机端 GPU 原地按配方训练（视觉头 / Critic / 残差）并注册为 Challenger；支持一键对比指标、晋升 Champion 或亚百毫秒回滚。</dd>
+          <dt><code>v3_optimize_step / v3_autonomous_evolve</code></dt><dd>调用贝叶斯优化 / CMA-ES / Bandit 提出下一组数值候选，或直接执行带安全包络与自动回滚的无人值守进化闭环。</dd>
+          <dt><code>v3_run_hierarchical / v3_autopsy_visual</code></dt><dd>带分层小模型、OOD 门控与 Shadow Mode 跑 50 Hz 闭环，并生成叠加 OOD/α/残差/Critic 四曲线的增强诊断图。</dd>
+          <dt><code>v3_neural_sysid / v3_ledger</code></dt><dd>用真机黑匣子拟合残差动力学校准仿真器（Neural-SysID），以及读写探索账本并与 <code>fix-bank</code> 脱敏联动。</dd>
+          <dt><code>v3_compute_status / v3_deploy_runtime</code></dt><dd>查看机端 GPU/CPU 后端与算力互斥锁状态，以及一键把 v2 底座 + <code>harness_v3</code> 同步部署到目标机隔离目录。</dd>
+        </dl>
+      </details>
+    </section>
+
+    <section id="v3-limits" class="band">
+      <div class="wrap chapter">
+        <div class="eyebrow"><span></span> V3 BOUNDARIES &amp; FAQ · 能力边界与问答</div>
+        <h2>能力边界比 v2 高在哪？坦诚说清能突破什么、不做什么</h2>
+        <p class="dek">不吹“宇宙通用大模型”的空头支票，清楚知道每层能力多推了多少米、哪些边界依然要守，工程落地才心里有底。</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>能力维度</th><th>v3 比 v2 多啃下了哪些硬骨头？</th><th>坦诚的能力边界与前提</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>视觉感知与判别</strong></td>
+                <td>拿下“人一眼能看出、但代码阈值写不死”的问题：布料褶皱角点、反光透明物体、细小物体粘连、动作做到一半的实时防滑与成败判断。</td>
+                <td>针对特定任务和工位做分钟级微调见效极快；并非拿来直接泛化没见过的新品类或全新陌生场景的零样本宇宙通用视觉大模型。</td>
+              </tr>
+              <tr>
+                <td><strong>接触与柔性体动作</strong></td>
+                <td>拿下“最后 2 cm 靠手感”的任务：贴桌搓起、柔顺推包、精密对准——代码保大范围不撞墙且可迁到新位置，残差小模型吃掉最后几厘米非线性误差。</td>
+                <td>大范围轨迹与安全避障仍由代码骨架和 <code>ik_c</code> 负责；需要极度长程自由探索的纯端到端 VLA 路线不是当前主轴（预留了可插拔接口，后续按需可挂）。</td>
+              </tr>
+              <tr>
+                <td><strong>自动化冲刺与反哺</strong></td>
+                <td>拿下“60% → 95%”自动化闭环：数学优化器管数值搜索、防退化秒回滚；真机跑得越多，小模型越准、仿真越真实、跨机传感缺失越稳。</td>
+                <td>底层物理硬件坏了修不好；自主探索最多 20 轮、连触 2 次急停或桌面散乱不可逆时必须由人复位；首次进新工位仍需人在场守实体急停。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么坚持“代码骨架 + 小模型补丁”，而不是全盘换成端到端大模型？</h3>
+          <p>端到端 VLA 大模型需要海量采数与算力集群，出事难定位、换台机器或换个桌高又难调试；而 v3 走的是极致务实的“混合智能”路线——几十条现场数据 + 机端单张 GPU + 分钟级闭环，在不牺牲一丁点 50 Hz 物理安全和可调试性的前提下，把纯 Code-as-Policy 啃不动的硬骨头吃下来。</p></div>
+        </aside>
+
+        <div class="chapter faq">
+          <div><div class="eyebrow"><span></span> V3 FAQ</div><h2>v3 常见问题</h2></div>
+          <div class="questions">
+            <details open><summary>在机器人本机 GPU 上训模型，会不会把 50 Hz 控制卡死甚至撞机？</summary><p><strong>不会。</strong>v3 新增了“算力互斥仲裁器”：只要机械臂处于控制运行态（<code>ACTIVE_CONTROL</code>），系统会直接锁住训练入口，只放行低延迟推理与特征缓存；只有机械臂停稳空闲时（<code>IDLE_TRAIN</code>），才放行 GPU 进行几十秒的快速微调，并且底层永远还有 v2 的常驻安全代理电闸兜底。</p></details>
+            <details><summary>小模型在真机遇到没见过的强反光或杂物，会不会突然乱甩机械臂？</summary><p><strong>不会乱甩，有双重锁死。</strong>第一道锁是物理信封硬限幅（默认 <code>±4 cm / ±0.2 rad / ±10 N</code>），模型输出绝不可能越过这个范围；第二道锁是 OOD 陌生度门控——一旦当前画面或力觉特征明显偏离训练分布，门控权重会平滑把控制权交还给确定性代码骨架；上线前还能先开 Shadow Mode 只打分不控机。</p></details>
+            <details><summary>让 Agent 在安全框内自主探索，会不会“越调越傻”，把本来能跑的改崩？</summary><p><strong>机制上防住了越调越傻。</strong>新训出来的 Challenger 权重必须先在历史黑匣子和“翻车博物馆”上过关，证明不退化才允许上场；上真机后实行 Champion/Challenger 对比，一旦连续 2 次性能退化，系统亚百毫秒自动回滚回上一版 Champion，不会拿差模型硬跑。</p></details>
+            <details><summary>升级到 v3 后，以前写好的 v2.1 技能和工具会失效吗？</summary><p><strong>完全不会。</strong>v3 是作为独立包（<code>harness_v3</code>）建立在 v2.1 之上，原有 v2.1 技能、打包规范和全部测试保持 100% 原样；超集 MCP 服务也会完整透传原有的 23 个工具。只有当你在某个技能目录里放入可选的 <code>v3_layer.yaml</code> 时，才会激活三维分层和小模型能力。</p></details>
+            <details><summary>平时开发机（比如 Mac）没有 NVIDIA GPU，还能开发和测试 v3 吗？</summary><p><strong>完全可以。</strong>v3 内置“双后端自适应”设计：在有 CUDA GPU 的机器人本机跑全速 PyTorch / ONNX；而在开发机或 CI 环境检测到无 GPU 时，自动无缝切换为纯 NumPy 轻量训练与推理引擎，照常在电脑上跑通模型训练、OOD 门控、自主优化循环和全部单元测试。</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
