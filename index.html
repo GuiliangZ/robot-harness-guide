@@ -96,15 +96,15 @@
     <div class="wrap">
       <div class="section-heading"><h2>它是干嘛的？从“想法”到“多机落地”的 5 步工作台</h2><span class="hint">点选任意一步看大白话说明</span></div>
       <div class="flow" role="group" aria-label="机器人新技能落地五步流程">
-        <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>说清任务</span></button>
-        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>离线先跑九成</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>对齐空间与拆步</span></button>
+        <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>分级仿真定切机线</span></button>
         <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>手拖示教（可选）</span></button>
         <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>真机安全快调</span></button>
         <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>打包跨机复跑</span></button>
       </div>
       <div id="flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
-        <h3>01 · 在对话框里说清任务，先锁台号防发错</h3>
-        <p>打开 Codex 或 Claude Code 对话框，先用 <code>use 「台号」</code> 锁住目标机器，再用大白话讲清“抓什么、放哪里、注意什么”，AI 就会挑好模板起出代码骨架。</p>
+        <h3>01 · 动手前先聊透两件事：工作/目标空间 + Subtask 拆解</h3>
+        <p>先用 <code>use 「台号」</code> 锁住目标机，再和 AI 反复对齐：机器人能 reach out 的范围和目标区是否 make sense（拿不准先做小步真机探边），再把大目标拆成一步一步的 Subtasks 探清能力边界。</p>
       </div>
 
       <div class="architecture">
@@ -314,8 +314,8 @@
       <div class="walkthrough">
         <div class="step-tabs" role="group" aria-label="切换使用步骤">
           <button data-step="0" aria-pressed="true" aria-controls="step-0"><span>01</span>开工摸底与锁台号</button>
-          <button data-step="1" aria-pressed="false" aria-controls="step-1"><span>02</span>离线建技能与仿真</button>
-          <button data-step="2" aria-pressed="false" aria-controls="step-2"><span>03</span>首次上真机与体检</button>
+          <button data-step="1" aria-pressed="false" aria-controls="step-1"><span>02</span>需求对齐、拆步与仿真</button>
+          <button data-step="2" aria-pressed="false" aria-controls="step-2"><span>03</span>首次上真机与探边</button>
           <button data-step="3" aria-pressed="false" aria-controls="step-3"><span>04</span>手拖示教（可选）</button>
           <button data-step="4" aria-pressed="false" aria-controls="step-4"><span>05</span>现场调参与热重载</button>
           <button data-step="5" aria-pressed="false" aria-controls="step-5"><span>06</span>复盘分诊与翻车库</button>
@@ -330,26 +330,42 @@
             <p class="tip">用极简会话目标锁 <code>use 「台号」</code> 先锁住当前操作的机器，对齐近期已知事实、红线和传感器状态，防止 AI 手滑把指令发错机器。</p>
           </article>
           <article id="step-1" hidden>
-            <h3>在工位离线开发：用 5 项任务单让 Agent 反问对齐并过仿真</h3>
-            <div class="snippet"><p>我要离线新建一个闭环技能，叫「技能名」，目标机先用「台号」。
-任务说明：
-1. 目标：把桌上的【什么东西，大概尺寸、软硬、是否反光】按【什么规则】放到【哪里】。
-2. 动用部位：【右臂 / 左臂 / 双臂 / 是否需要底盘、导轨、腰】。
-3. 环境布局：桌高约【75 cm】，抓取区在【大致方位】，放置区在【大致方位】，避障注意【容器高度或周围障碍物】。
-4. 动作讲究：【例如竖直下抓 / 轻触探高 / 贴底再松爪 / 抓空最多重试 2 次】。
-5. 常见干扰：【例如中途物体被推偏 / 强反光 / loadcell 掉线降级】，帮我一起写成仿真测试场景。
+            <h3>写代码与仿真前：反复对齐工作空间、拆 Subtask、共商仿真与切真机时机</h3>
+            <p class="snippet-label">① 需求对齐主模板（先聊透空间、子任务、仿真选型与切机线，再写代码）</p>
+            <div class="snippet"><p>我要新建一个机器人技能，叫「技能名」，目标机先用「台号」（后面也希望兼容「另一台号」）。
 
-先别急着写代码：结合 build/ 手册和 skills/_templates/ 的 4 套模板，问我 3–5 个最关键的细节问题，我们对齐后再建技能、写策略，并跑通 sim、regress 和 verify 验收。</p></div>
-            <p class="tip">不需要一上来给精确坐标，也可以直接把 2–3 张桌面俯拍/正视照片或 10 秒人手示范视频一起丢进对话框。85%–90% 的代码逻辑和状态机问题都能在自己电脑上离线清干净。</p>
+【一、总目标与物体特征】
+把桌上的【什么东西，大概尺寸、软硬、是否反光/透明/柔性】按【什么规则】完成【什么动作/放到哪里】；怎样算真成功：【成功标准】。
+
+【二、工作空间 × 目标空间（先确认能不能 work）】
+- 动用部位：【右臂 / 左臂 / 双臂 / 导轨 / 腰 / 底盘】。
+- 机器人工作范围 vs 目标出现范围：桌高约【75 cm】，目标可能出现的区域【范围/姿态变化】，放置/操作区【范围】，周围障碍物【容器高度/忌讳】。
+- 请先结合机器档案与 URDF 核对可达性、视野和净空是否 make sense；如果边缘范围拿不准，请主动建议先做一次轻量的真机空间探边测清楚。
+
+【三、把大目标拆成 Subtask（逐步实现、探清边界）】
+请不要把整条任务黑盒一次写死，先和我一起把总目标拆成一步一步的 Subtask（例如：接近观测 → 定位对准 → 接触抓取 → 搬运/操作 → 释放收臂），明确每一步的前置条件、怎么验收、以及最可能在哪一步碰到能力边界。
+
+【四、动作讲究与泛化适应要求】
+- 手法注意：【例如竖直下抓 / 轻触探高 / 贴底松爪 / 抓空最多重试 2 次】。
+- 泛化与干扰场景：【例如物体换位置/偏转、强反光、不同大小软硬、loadcell 掉线】，最后方案可以综合使用代码、标定与按需训练的小模型来保证适应性。
+
+【关键共商节点：先别急着写代码！】
+请针对上面四点反问我 3–5 个最关键的细节问题，并和我共同讨论拍板两件事：
+1. 仿真选哪一档：用轻量级 SimBackend 够不够，还是需要更高保真的物理仿真（如 MuJoCo / Isaac Sim / 自研 saipine）？请给出建议，拿不准就列利弊跟我一起定。
+2. 仿真做到哪一步就切真机：哪些逻辑和边界必须在仿真里先过关，哪些真实物理/光学现象仿真里训不出来、应该直接上真机做实验？我们对齐后再建技能并分步推进。</p></div>
+            <p class="snippet-label">② 仿真跑完关键验证后：人机共商“何时切真机”的检查句</p>
+            <div class="snippet"><p>目前这几个 Subtask 在【轻仿真 / MuJoCo / Isaac Sim / saipine】里已经测过【可达性 / 状态机 / 碰撞净空 / 干扰场景】。
+请如实告诉我：还有哪些真实物理或视觉环节在仿真里复现不了？按当前结果，我们现在切到「台号」做真机实验是否合适？如果上机，第一步建议先单测哪一个最小 Subtask（如 --stop-after-stage）？</p></div>
+            <p class="tip"><strong>核心经验</strong>：好需求不是一次“甩锅”，而是抓住三个关键共商节点——① 工作空间与目标空间是否合理（不清楚可先让机器小步探边）；② 拆成 Subtask 逐段验证探清边界；③ 共同决定仿真引擎分级，以及仿真到哪一步直接切真机，不在仿真训不出的细节上死耗。</p>
           </article>
           <article id="step-2" hidden>
-            <h3>人站到机器旁边（手边可拍急停）：体检、开启迭代闭环并试跑</h3>
+            <h3>人站到机器旁边（手边可拍急停）：体检、空间探边与分段试跑</h3>
             <div class="snippet"><p>我现在人在「台号」现场，手边有急停开关。请按顺序帮我做：
 1. 用 doctor_check 检查机器人是不是 READY 且空闲；如果状态不对直接停下来告诉我原因。
 2. 如果这台机还没装过机端底座，帮我 deploy-runtime；如未做过体检提示我跑 sysid。
-3. 先调用 iterate start 开启「技能名」的人机协作迭代闭环。
-4. 全部正常后，先用 dev 模式柔和跑一遍「技能名」，跑完先看 outcome_visual.png 终态对比图并调用 iterate review 告诉我结果和下一步需要我做什么。</p></div>
-            <p class="tip">开启 <code>iterate</code> 后，每轮跑完会自动进入视觉核验门禁：必须先核对前后对比图确认真通过，才会放行打包或下一轮，彻底堵住“代码报成功但实际抓空”的假成功。</p>
+3. 【若前期空间边界仍有疑问】先带我做一次柔和的真机空间/视野探边，确认几个关键边界点都能稳稳够到、看得清。
+4. 调用 iterate start 开启「技能名」的人机协作迭代闭环，先用 dev 模式从第一个关键 Subtask（或柔和全流程）开始试跑，跑完先看 outcome_visual.png 终态对比图并调用 iterate review 告诉我结果和下一步需要我做什么。</p></div>
+            <p class="tip">真机试跑不必一上来赌整条长流程，可以按拆好的 Subtask 逐段验证（支持 <code>--start-stage</code> / <code>--stop-after-stage</code>）；开启 <code>iterate</code> 后每轮强制看终态对比图，堵住“代码报成功但实际没做到”的假成功。</p>
           </article>
           <article id="step-3" hidden>
             <h3>【可选】复杂绕障或贴边动作不好写代码？边手拖边聊天教给它</h3>
@@ -397,15 +413,14 @@
       </div>
       <div class="callout-grid">
         <article class="callout cut">
-          <span class="pill-tag">OFFLINE BRIEFING · 离线开发怎么给 AI 讲清楚</span>
-          <h3>给 AI 的 6 类信息 + 3 种加分材料</h3>
+          <span class="pill-tag">REQUIREMENT BRIEFING · 动手前必须跟 AI 反复聊透的 4 件事</span>
+          <h3>4 个对齐重点 + 3 种加分材料</h3>
           <ul>
-            <li><strong>用哪台机、动哪些部位</strong>：目标机和兼容范围，只用单臂还是联动双臂/导轨/腰/底盘。</li>
-            <li><strong>物体的物理脾气</strong>：大概尺寸、软硬、怕不怕捏碎、反光或透明，决定抓法和防反光处理。</li>
-            <li><strong>桌面高度与障碍布局</strong>：桌高、抓取/放置大致方位、容器边缘高度和周围不能撞的东西。</li>
-            <li><strong>手法讲究与忌讳</strong>：必须竖直下抓、先轻触探高、贴底松爪、还是最多重试几次。</li>
-            <li><strong>成败标准与常见干扰</strong>：怎样算成功，以及“被推偏/强反光/传感器掉线”等现场常出的幺蛾子。</li>
-            <li><strong>3 种加分材料直接丢进对话框</strong>：2–3 张现场俯拍/正视照片、10 秒人手示范短视频、手绘草图或旧录包。</li>
+            <li><strong>① 工作空间 × 目标空间是否 make sense</strong>：机器人能 reach out 的范围、动用部位（单/双臂、导轨、腰、底盘）vs 物体出现和放置范围；边缘拿不准时，可先让机器人做轻量真机探边确认。</li>
+            <li><strong>② 把大目标拆成小 Subtask</strong>：和 AI 一起把任务 dissect 成一步步子任务，明确每步干嘛、怎么验收、在哪步容易碰到能力边界，逐段打通。</li>
+            <li><strong>③ 共商仿真分级与“何时上真机”</strong>：一起判断用轻量级 <code>SimBackend</code> 还是 MuJoCo / Isaac Sim / saipine，并定好仿真做到哪一步就切真机（不在仿真训不出的接触/反光上死磕）。</li>
+            <li><strong>④ 物体脾气、动作讲究与泛化干扰</strong>：尺寸/软硬/反光/柔性、手法忌讳，以及换位置、强反光、传感器缺失等常见变化，让最终方案具备强适应力。</li>
+            <li><strong>⑤ 3 种加分材料直接丢进对话框</strong>：2–3 张现场俯拍/正视照片、10 秒人手示范短视频、手绘草图或旧录包。</li>
           </ul>
         </article>
         <article class="callout keep">
@@ -456,9 +471,9 @@
             <td>不负责大模型端到端遥操采数或学习模型训练；极度乱堆、揉皱衣物理顺等很难写成代码规则的动作，需外接专门的训练模型。</td>
           </tr>
           <tr>
-            <td><strong>离线仿真的边界</strong></td>
-            <td>适合先在电脑上测清控制逻辑、延迟补偿、状态机分支和物体被推偏后的重规划。</td>
-            <td>不是高保真物理或光学引擎：模拟不了真实布料软体形变、强反光/透明物体成像和精细摩擦卡滞，光学与真实接触最终仍要真机核对。</td>
+            <td><strong>离线仿真的边界与分级</strong></td>
+            <td>按任务分级选择：轻量级 <code>SimBackend</code> 负责秒级测通可达性、控制逻辑、延迟补偿与状态机；复杂接触或柔性体可按需接入 MuJoCo / Isaac Sim / saipine。</td>
+            <td>仿真不是为了“100% 替代真机”：真实布料摩擦、强反光/透明成像和精细卡滞很难在仿真里训全，仿真过完逻辑与安全边界后，需由人机共商及时切入真机实验。</td>
           </tr>
           <tr>
             <td><strong>跨机与硬件边界</strong></td>
@@ -497,8 +512,8 @@
       <div class="intro">
         <div class="eyebrow"><span></span> ROBOT HARNESS V3 · 多维分层与自主进化蓝图</div>
         <h2 id="v3-title" class="v3-h1">Robot Harness v3</h2>
-        <p class="lead">从“只会写规则代码”升级为“代码骨架 + 现场炼小模型 + 安全自主进化”</p>
-        <p class="summary">一句话讲透区别：v2 像一位只会写规则代码的熟练工程师，擅长把机器人安全地 50 Hz 跑起来；v3 保留 v2 全部的 50 Hz 安全电闸与代码能力，升级成“代码骨架 + 机端 GPU 原地炼小模型 + 数学优化器自主寻优”的混合战队——把以前代码写不死、人肉调崩溃、换台缺传感器的机器就翻车的硬骨头，变成边跑边学、越跑越稳的闭环。</p>
+        <p class="lead">从“纯代码写死规则”升级为“人机共商拆解 → 分级仿真 → 边试边学 → 强泛化与适应”</p>
+        <p class="summary">一句话讲透区别：v2 擅长把确定性控制代码安全地 50 Hz 跑起来；v3 保留 v2 的全部安全电闸与代码底座，但把研发范式扩展为<strong>人类工程师的完整工具箱</strong>——前期先和人聊透工作/目标空间与 Subtask 拆解，按任务共商选轻量仿真或 MuJoCo / Isaac Sim / saipine 以及“何时切真机”；上真机后在自动迭代中边试边收集数据，按需训练小神经网络补齐代码写不死的环节，让最终技能具备跨位置、跨光照、跨微差和跨机型的强泛化与强适应（Adaptation）能力。</p>
         <div class="actions">
           <a class="btn primary" href="#v3-diff"><svg aria-hidden="true"><use href="#i-stack"/></svg>直接看 v2 vs v3 对比</a>
           <a class="btn" href="#v3-how"><svg aria-hidden="true"><use href="#i-flow"/></svg>看三维分层原理图</a>
@@ -512,20 +527,20 @@
         </div>
         <ul class="v3-pillar-list">
           <li>
-            <strong>独立包零破坏演进</strong>
-            <span>新增 <code>harness_v3</code> 独立包与超集 MCP 工具，老技能、老测试全量保留；技能按需挂一份 <code>v3_layer.yaml</code> 即开启 v3。</span>
+            <strong>关键节点人机共商</strong>
+            <span>动手前反复对齐<strong>工作空间 × 目标空间</strong>（可先真机轻探边）与 <strong>Subtask 分段拆解</strong>；仿真选型（轻仿真 / MuJoCo / Isaac Sim / saipine）与“何时切真机”由 Agent 提建议、人机共同拍板。</span>
           </li>
           <li>
-            <strong>机端 GPU 原地训推</strong>
-            <span>复用机端类似 <code>sam3</code> 的 GPU 环境原地快训、原地推理；通过“算力互斥锁”确保动时不训、停时再训，绝不卡死控制环。</span>
+            <strong>人类工程师全工具箱</strong>
+            <span>最终产出不限于纯代码：按子任务需要自由混用确定性代码、标定、视觉/判别/残差小神经网络与贝叶斯寻优，统一受 v2 安全电闸保护。</span>
           </li>
           <li>
-            <strong>3 类按需小模型补丁</strong>
-            <span>视觉定位头 <code>vision_head</code> + 实时防滑判别器 <code>success_critic</code> + 末端柔顺微调 <code>residual_policy</code>，专治纯代码啃不动的环节。</span>
+            <strong>真机自动迭代 · 边试边炼泛化</strong>
+            <span>真机试错沉淀的轨迹、力觉、相机帧与核验标签自动回流数据飞轮，按需训练小模型并用 Modality Dropout 抗传感缺失，持续增强 Adaptation 能力。</span>
           </li>
           <li>
-            <strong>安全包络内自主进化</strong>
-            <span>数学优化器在 <code>±4 cm / ±0.2 rad / ±10 N</code> 硬限幅内自主冲刺（最多 20 轮），连退 2 次自动回滚，连触急停 2 次立刻叫人。</span>
+            <strong>独立包渐进落地（Phase 1 已上线）</strong>
+            <span>新增独立包 <code>harness_v3</code> 与专属 MCP（原 v2 服务零改动）；按技能声明安全包络，Phase 1（<code>success_critic</code> 影子模式 + 数据飞轮）已落地，正分阶段向视觉头、寻优与残差推进。</span>
           </li>
         </ul>
       </aside>
@@ -533,26 +548,26 @@
 
     <section id="v3-what" class="workflow band">
       <div class="wrap">
-        <div class="section-heading"><h2>v3 增强了什么？从“死调规则”升级成 5 步自进化闭环</h2><span class="hint">点选任意一步看大白话说明</span></div>
+        <div class="section-heading"><h2>v3 增强了什么？从“死调规则”升级成 5 步人机共商与自适应闭环</h2><span class="hint">点选任意一步看大白话说明</span></div>
         <div class="flow" role="group" aria-label="Robot Harness v3 自进化五步闭环">
-          <button type="button" aria-controls="v3-flow-output" aria-pressed="true" data-v3-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>代码搭骨架</span></button>
-          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>黑匣子变训练集</span></button>
-          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>机端秒炼小模型</span></button>
-          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>安全框内自主冲</span></button>
-          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>越跑越准还能复用</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="true" data-v3-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>对齐空间与拆步</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>分级仿真定切机</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="2"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>真机迭代边试边学</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>全工具箱混合求解</span></button>
+          <button type="button" aria-controls="v3-flow-output" aria-pressed="false" data-v3-flow="4"><svg aria-hidden="true"><use href="#i-stack"/></svg><span>强泛化与强适应</span></button>
         </div>
         <div id="v3-flow-output" class="flow-output" aria-live="polite" aria-atomic="true">
-          <h3>01 · 半小时先用代码搭干净主骨架，顺手拉热启动配方</h3>
-          <p>Agent 只用清晰几何逻辑写大范围移动、避障与安全原语，同时从“探索账本”拉取相似任务的历史推荐配方，不用再把所有反光毛刺和接触玄学硬塞进一万行 <code>if/else</code>。</p>
+          <h3>01 · 前置共商：聊透工作/目标空间，拆成 Subtask 摸清能力边界</h3>
+          <p>写代码之前，人和 Agent 反复确认“机械臂可达范围 × 目标区”是否 make sense（不清楚就先让机器跑一轮轻量的真机探边），并把大目标拆解成一个个可独立验收的 Subtask，步步推进、尽早探清边界。</p>
         </div>
 
         <div class="architecture">
-          <div><code>代码骨架 + 3 类小模型</code><p>代码保住全局泛化与可调试性，视觉头、实时成败判别器、末端残差各自吃掉最难写的长尾环节。</p></div>
-          <div><code>机端 GPU 原地训推</code><p>复用机端 GPU 与预提特征缓存，停稳间隙几十秒就能微调一轮；无 GPU 的 Mac/CI 自动走纯 NumPy 跑通全测。</p></div>
-          <div><code>安全框内防退化进化</code><p>数学优化器负责低样本连续搜索；新模型先过翻车库再上场，连退 2 次亚百毫秒回滚，遇陌生画面平滑退回纯代码。</p></div>
-          <div><code>真机数据越跑越值钱</code><p>每次真机运行都会校准仿真器、反哺经验账本；真机跑得越多，定位越准、判别越稳、仿真越逼真。</p></div>
+          <div><code>关键节点人机共商</code><p>空间可达性、Subtask 拆解、选哪种仿真引擎、仿真做到哪一步切真机——这 4 个决定成败的拐点都由 Agent 提建议、和人一起定。</p></div>
+          <div><code>多级仿真按需选型</code><p>逻辑和可达性走秒级轻仿真；复杂接触与柔性体按需接 MuJoCo / Isaac Sim / 自研 saipine，不该在仿真死磕的直接切真机。</p></div>
+          <div><code>人类工程师全工具箱</code><p>最终技能可按子任务自由组合代码、标定、视觉/判别/残差小神经网络和数学寻优，全部跑在同一套 50 Hz 安全电闸之上。</p></div>
+          <div><code>真机边试边炼强适应</code><p>真机自动迭代录下的数据直接反哺训练，配合相对坐标与 Modality Dropout，让技能换位置、换光照、换缺传感器的机器都能稳。</p></div>
         </div>
-        <noscript>Robot Harness v3 在 v2 基础上形成 5 步自进化闭环：代码搭骨架、黑匣子数据自动转训练集、机端 GPU 互斥快训 3 类小模型、数学优化器在研发宽松安全包络内自主进化与防退化回滚、以及 Neural-SysID 校准仿真和探索账本跨任务复用。</noscript>
+        <noscript>Robot Harness v3 形成 5 步人机共商与自适应闭环：前期对齐工作/目标空间并拆解 Subtask、共商分级仿真（轻仿真 / MuJoCo / Isaac Sim / saipine）与切真机时机、真机自动迭代边试边采数据、用代码与小神经网络的全工具箱混合求解，最终沉淀为强泛化、强适应的跨机技能。</noscript>
       </div>
     </section>
 
@@ -583,19 +598,19 @@
 
             <!-- Top Row: Meta-Decision Layer -->
             <rect x="20" y="14" width="320" height="86" rx="10" class="d-card-blue"/>
-            <text x="38" y="37" class="d-tag">AGENT 大脑 · L4 元决策层</text>
-            <text x="38" y="60" class="d-title">LLM 总师 + 范式路由器</text>
-            <text x="38" y="82" class="d-sub">看图验尸 · 决定改代码还是炼哪种小模型</text>
+            <text x="38" y="37" class="d-tag">人机共商 · 需求探边与拆解层</text>
+            <text x="38" y="60" class="d-title">空间边界 × Subtask × 切机判断</text>
+            <text x="38" y="82" class="d-sub">先核可达性(可真机探边) · 拆子任务 · 定何时上机</text>
 
             <rect x="360" y="14" width="310" height="86" rx="10" class="d-card"/>
-            <text x="378" y="37" class="d-tag">数学自寻优引擎</text>
-            <text x="378" y="60" class="d-title">BO / CMA-ES / Bandit</text>
-            <text x="378" y="82" class="d-sub">低样本搜参数与残差 · 最多 20 轮安全冲刺</text>
+            <text x="378" y="37" class="d-tag">分级仿真与数学寻优</text>
+            <text x="378" y="60" class="d-title">轻仿真 / MuJoCo / Isaac / saipine</text>
+            <text x="378" y="82" class="d-sub">按任务选仿真深度 · 贝叶斯寻优与分段验证</text>
 
             <rect x="690" y="14" width="270" height="86" rx="10" class="d-card-dashed"/>
-            <text x="708" y="37" class="d-tag">跨任务记忆与热启动</text>
-            <text x="708" y="60" class="d-title">探索账本 + fix-bank</text>
-            <text x="708" y="82" class="d-sub">记录有效配方 · 下个新 Demo 起步更快</text>
+            <text x="708" y="37" class="d-tag">全工具箱适应与经验沉淀</text>
+            <text x="708" y="60" class="d-title">代码 + 神经网络 + fix-bank</text>
+            <text x="708" y="82" class="d-sub">按需选最稳工具 · 强化跨工况 Adaptation</text>
 
             <line x1="340" y1="57" x2="356" y2="57" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
             <line x1="690" y1="57" x2="674" y2="57" class="d-arrow" marker-end="url(#v3-arr)"/>
@@ -608,20 +623,20 @@
 
             <!-- Middle Left: Data Flywheel & Model Forge -->
             <rect x="20" y="142" width="415" height="232" rx="10" class="d-card"/>
-            <text x="38" y="167" class="d-tag">DATA &amp; MODEL FORGE · 机端数据与炼丹工厂</text>
-            <text x="38" y="190" class="d-title">黑匣子原地炼小模型（复用机端 GPU）</text>
+            <text x="38" y="167" class="d-tag">DATA &amp; MODEL FORGE · 真机数据飞轮与小模型工厂</text>
+            <text x="38" y="190" class="d-title">试错数据变泛化能力（开发/训练机训 · 机端轻推理）</text>
 
             <rect x="38" y="204" width="379" height="46" rx="7" class="d-card-soft"/>
-            <text x="50" y="224" class="d-title-sm">① 数据飞轮 + 自动伪标注 + Modality Dropout</text>
-            <text x="50" y="241" class="d-sub-sm">黑匣子/示教/翻车库转相对坐标样本 · 故意遮传感器训练抗缺失</text>
+            <text x="50" y="224" class="d-title-sm">① 多模态数据飞轮 + 真机复盘标签 + Modality Dropout</text>
+            <text x="50" y="241" class="d-sub-sm">自动迭代/示教/翻车录包入库 · 故意遮传感器训练抗缺失</text>
 
             <rect x="38" y="259" width="379" height="46" rx="7" class="d-card-blue"/>
-            <text x="50" y="279" class="d-title-sm">② 算力互斥锁（动时只推 · 停时快训）+ 双后端自适应</text>
-            <text x="50" y="296" class="d-sub-sm">机端 CUDA/ONNX 吃缓存特征秒级微调 · 无 GPU 本机走纯 NumPy</text>
+            <text x="50" y="279" class="d-title-sm">② 训推解耦与多速率隔离（50 Hz 主循环永不阻塞）</text>
+            <text x="50" y="296" class="d-sub-sm">小模型同步/低延迟推理 · 视觉头异步限流不抢控制算力</text>
 
             <rect x="38" y="314" width="379" height="46" rx="7" class="d-card-soft"/>
-            <text x="50" y="334" class="d-title-sm">③ Champion / Challenger 版本仓 + 亚百毫秒回滚</text>
-            <text x="50" y="351" class="d-sub-sm">先过翻车库才许上场 · 连退 2 次自动秒回滚老冠军</text>
+            <text x="50" y="334" class="d-title-sm">③ Champion / Challenger 版本仓 + 过关门禁与秒回滚</text>
+            <text x="50" y="351" class="d-sub-sm">先过留出集与翻车库才许晋升 · 退化一键切回老冠军</text>
 
             <line x1="435" y1="258" x2="459" y2="258" class="d-arrow-blue" marker-end="url(#v3-arr-b)"/>
 
@@ -630,17 +645,17 @@
             <text x="481" y="167" class="d-tag">RUNTIME HIERARCHY · 单技能三维运行态（可挂 v3_layer.yaml）</text>
 
             <rect x="481" y="180" width="461" height="54" rx="7" class="d-card"/>
-            <text x="494" y="201" class="d-title-sm">L3 语义感知与实时判别（10–30 Hz · 隔离推理）</text>
-            <text x="494" y="220" class="d-sub-sm">vision_head（反光/折角定位） + success_critic（防滑/防假成功实时打分）</text>
+            <text x="494" y="201" class="d-title-sm">L3 感知与实时判别（视觉异步受相机帧率限 · Critic 亚毫秒）</text>
+            <text x="494" y="220" class="d-sub-sm">vision_head（反光/折角定位） + success_critic（Phase 1 已上线影子打分）</text>
 
             <rect x="481" y="242" width="461" height="60" rx="7" class="d-card-blue"/>
-            <text x="494" y="263" class="d-title-sm">L2 代码骨架 + 残差微调融合（50 Hz）</text>
-            <text x="494" y="281" class="d-sub-sm">v2 确定性代码主控 + residual_policy 末段微调（±4 cm / ±0.2 rad / ±10 N）</text>
-            <text x="494" y="296" class="d-label-blue">OOD 陌生度门控 α(t)：画面陌生时自动平滑退回纯代码 · 支持 Shadow Mode</text>
+            <text x="494" y="263" class="d-title-sm">L2 代码骨架 + 残差微调融合（50 Hz · 按技能声明包络）</text>
+            <text x="494" y="281" class="d-sub-sm">分 Subtask 执行 · 确定性原语主控 + 限幅小网络吃掉末段非线性和适应误差</text>
+            <text x="494" y="296" class="d-label-blue">OOD 陌生度弃权与平滑退回纯代码 · 新模型一律先跑 Shadow Mode 验证</text>
 
             <rect x="481" y="310" width="461" height="52" rx="7" class="d-card-warn"/>
-            <text x="494" y="331" class="d-title-sm">L1 v2 常驻安全电闸 + Neural-SysID 校准仿真器</text>
-            <text x="494" y="349" class="d-sub-sm">唯一持控 · 0.2 s 刹停不松爪 · 真机黑匣子反哺仿真（越跑越像真机）</text>
+            <text x="494" y="331" class="d-title-sm">L1 v2 常驻安全电闸（Process A 强制包络与物理底线）</text>
+            <text x="494" y="349" class="d-sub-sm">唯一持控 · 0.2 s 刹停不松爪 · 残差硬限幅在电闸侧强制执行</text>
 
             <!-- Bottom Loop -->
             <line x1="711" y1="374" x2="711" y2="398" class="d-arrow-warn" marker-end="url(#v3-arr-w)"/>
@@ -657,40 +672,39 @@
 
       <div class="case-grid">
         <article class="case-card">
-          <span class="pill-tag">01 · 代码管大局，3 类小模型吃掉硬骨头</span>
-          <h3>保留代码骨架，只把“写不死”的部分外包给小模型</h3>
-          <p>端到端大模型换个桌子高度就容易崩；纯代码最怕反光、褶皱和接触手感。v3 让两者各司其职：</p>
+          <span class="pill-tag">01 · 前置共商：空间探边 + Subtask 拆解</span>
+          <h3>先聊透“能不能 work”和“分几步走”，再动手</h3>
+          <p>很多 Demo 卡死不是因为代码写不好，而是前期没把空间范围和子任务拆清楚：</p>
           <ul>
-            <li><strong>视觉定位头（vision_head）</strong>：几十张现场图几十秒训好，专治反光药片、粘连小物体和布料褶皱角点。</li>
-            <li><strong>实时判别器（success_critic）</strong>：10–20 Hz 同时看画面+腕力+夹爪，动作做到一半就知道抓滑了还是折到位了。</li>
-            <li><strong>末端残差微调（residual_policy）</strong>：代码负责大范围移动和避障，小模型只在最后几厘米微调“手感”。</li>
+            <li><strong>工作空间 × 目标空间对齐</strong>：动手前先核对机械臂/导轨/腰可达范围和目标区是否匹配，模糊边缘允许先派机器做小步真机探边。</li>
+            <li><strong>Subtask 逐段拆解与探边</strong>：把总目标 dissect 成可独立验证的小子任务，一步步打通，尽早摸清系统真实的能力边界。</li>
           </ul>
         </article>
         <article class="case-card">
-          <span class="pill-tag">02 · 算力互斥锁 + 双后端自适应</span>
-          <h3>机器人 GPU 原地快训，绝对不拖垮 50 Hz 控制</h3>
-          <p>v3 直接复用机端类似 <code>sam3</code> 的 GPU 环境原地训、原地推，省掉大视频跨网搬运；同时严防训练抢资源：</p>
+          <span class="pill-tag">02 · 分级仿真 + 切真机时机共商</span>
+          <h3>按任务选仿真深度，不在仿真死磕训不出的东西</h3>
+          <p>不同任务需要的仿真程度完全不同，仿真也不是每次都要 100% 通过才配进真机：</p>
           <ul>
-            <li><strong>算力互斥仲裁器</strong>：机械臂一动（<code>ACTIVE_CONTROL</code>）立即锁死训练，只允许低延迟推理；停稳空闲（<code>IDLE_TRAIN</code>）才放行快训。</li>
-            <li><strong>预提取特征缓存 + 双后端</strong>：推理时顺手缓存特征，微调只要几十秒；本地 Mac 或 CI 没 GPU 时自动切纯 NumPy 后端，全套单测与仿真照跑。</li>
+            <li><strong>按需选仿真引擎</strong>：常规刚体逻辑用秒级轻仿真（<code>SimBackend</code>）；涉及复杂接触或柔性体可共商选用 MuJoCo / Isaac Sim / 自研 saipine。</li>
+            <li><strong>共商 Sim-to-Real 切换点</strong>：逻辑、可达性与碰撞在仿真清干净后，真实反光、摩擦和软体形变由 Agent 与人共商直接切入真机实验。</li>
           </ul>
         </article>
         <article class="case-card">
-          <span class="pill-tag">03 · 防抽风、防退化、防炸机的三道保险</span>
-          <h3>自主探索敢放手让它冲，核心靠机制把风险锁死</h3>
-          <p>允许 Agent 自主搜参和在线微调，不等于放任机器乱撞。v3 默认采用“研发宽松安全信封”和三层防线：</p>
+          <span class="pill-tag">03 · 人类工程师全工具箱 + 强 Adaptation</span>
+          <h3>不局限于纯代码：代码、标定与小神经网络协同泛化</h3>
+          <p>面对真实世界的变化，最终产出的代码像人类工程师一样调用最趁手的工具组合：</p>
           <ul>
-            <li><strong>硬限幅 + OOD 门控退回</strong>：残差死锁在 <code>±4 cm / ±0.2 rad / ±10 N</code>；遇到陌生画面（OOD 飙升），平滑把控制权交还纯代码，先用 Shadow Mode 试跑打分也行。</li>
-            <li><strong>晋升、秒回滚与叫人线</strong>：Challenger 先过翻车库再替下 Champion；连退 2 次亚百毫秒回滚，连触 2 次安全代理急停或桌面散乱立即停机叫人。</li>
+            <li><strong>按子任务混用范式</strong>：全局移动与避障靠确定性代码骨架；反光/折角定位靠 <code>vision_head</code>，防滑/防假成功靠 <code>success_critic</code>，末段手感靠限幅残差微调。</li>
+            <li><strong>强泛化与 Adaptation</strong>：在真机自动迭代中边试边收集多工况数据训练小网络，配合相对坐标与 Modality Dropout，换位置、换光照、缺传感器都能稳住。</li>
           </ul>
         </article>
         <article class="case-card">
-          <span class="pill-tag">04 · 4 大进阶武器全量内置</span>
-          <h3>跨机抗残缺、越跑仿真越准、经验越攒越多</h3>
-          <p>把原本最折磨工程师的四个隐形痛点，全部做成开箱即用的工具：</p>
+          <span class="pill-tag">04 · 训推解耦 + 按技能锁包络 + 过关才晋升</span>
+          <h3>分阶段务实推进，绝不拿真机安全换“花哨自治”</h3>
+          <p>v3 严格把学习能力关在安全笼子里，每上一个阶段都用对照指标说话：</p>
           <ul>
-            <li><strong>Modality Dropout 跨机抗缺失</strong>：训练时随机遮住指尖力或腕力通道，换到缺传感器的机器依然稳跑。</li>
-            <li><strong>Neural-SysID + 账本 + 增强拼图</strong>：黑匣子自动拟合动力学补丁回灌仿真器；探索账本联动 <code>fix-bank</code> 让新任务热启动；<code>v3_autopsy_visual.png</code> 叠加 4 条曲线一眼分清是数据不够还是代码错了。</li>
+            <li><strong>训推解耦与多速率</strong>：默认在开发机/训练机训练、机端只跑轻量推理（保护底层控制栈与 CUDA IPC）；小模型亚毫秒同步算，视觉模型异步且受相机帧率约束。</li>
+            <li><strong>每技能独立包络 + 真机人机批次</strong>：残差上限按技能单独声明（如药片 ±8 mm、布料 ±20 mm）并由 Process A 强执；真机采用“候选批次 + 人复位 + 复盘门禁”，所有新权重先跑 Shadow Mode 过关再晋升。</li>
           </ul>
         </article>
       </div>
@@ -709,24 +723,34 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>前期需求对齐与探边</strong></td>
+                <td>一次性给任务说明后直接起代码和仿真，遇到边缘够不到或流程拆得太粗，常到真机才返工。</td>
+                <td>写代码前先跟人反复对齐<strong>工作空间 × 目标空间</strong>（可先做轻量真机探边），并把大目标拆成一步步 <strong>Subtask</strong> 探清能力边界。</td>
+              </tr>
+              <tr>
+                <td><strong>仿真选型与“何时上真机”</strong></td>
+                <td>固定跑单一轻量级 <code>SimBackend</code>，容易陷入“仿真里死磕真实光学/软体”或“盲目直接上机”。</td>
+                <td>人机共商分级选型（轻仿真 vs MuJoCo / Isaac Sim / saipine），并按任务共同定好<strong>仿真到哪一步就切真机</strong>的 Handoff 节点。</td>
+              </tr>
+              <tr>
                 <td><strong>视觉找目标 / 找角点</strong><br>（布角、反光药片）</td>
                 <td>手写 SAM 3 提示词 + 一堆颜色、面积和形态学阈值，灯光一变或反光一强就飘。</td>
-                <td>随手拿几十张现场图，在机器人 GPU 上几十秒原地训一个专属小视觉头，专治反光、粘连、褶皱角点。</td>
+                <td>基于真机/人工标定数据按需训练轻量 <code>vision_head</code>（异步推理、受相机帧率约束），专治反光、粘连、褶皱角点。</td>
               </tr>
               <tr>
                 <td><strong>判断“抓稳了没 / 折好了没”</strong></td>
                 <td>写死力或夹爪阈值，或者等跑完拍 <code>outcome_visual.png</code> 事后由人或 Agent 复盘。</td>
-                <td>训一个 10–20 Hz 实时小判别器（<code>success_critic</code>），同时看画面+腕力+夹爪，做到一半就知道滑了或偏了。</td>
+                <td><strong>（Phase 1 已落地）</strong>亚毫秒实时判别器 <code>success_critic</code> 先以影子模式运行，辅助提早预警失败、捕捉假失败/假成功。</td>
               </tr>
               <tr>
-                <td><strong>最后 2 cm 精细接触与微调</strong></td>
-                <td>硬写轨迹公式和固定偏置，改一个数字经常顾此失彼。</td>
-                <td>代码管大方向 + 小残差模型管微调（死锁在安全框内）；遇陌生画面 OOD 自动平滑退回纯代码，绝不抽风。</td>
+                <td><strong>最后 2 cm 接触与泛化适应</strong></td>
+                <td>偏纯确定性规则代码和固定偏置，换位置、换物体微差或换光照经常要人肉调参。</td>
+                <td>产出<strong>全工具箱混合技能</strong>（代码骨架 + 标定 + 小神经网络 + 限幅残差），真机迭代数据持续反哺训练，大幅提升泛化与 Adaptation 能力。</td>
               </tr>
               <tr>
                 <td><strong>调参冲成功率（60% → 95%）</strong></td>
                 <td>Agent 看完验尸报告拍脑袋改几个数字，人盯着一轮一轮慢慢试。</td>
-                <td>Agent 定大方向，连续参数和残差交给内置数学优化器（BO / CMA-ES / Bandit）安全框内自主冲（最多 20 轮），连差 2 次自动回滚。</td>
+                <td>仿真内贝叶斯优化全自动寻优；真机采用“Agent 提出 K 组候选 + 人复位批次跑 + 复盘门禁”，过关才晋升 Champion，退化一键回滚。</td>
               </tr>
               <tr>
                 <td><strong>换台缺传感器的机器跑</strong></td>
@@ -734,24 +758,14 @@
                 <td>训练时故意随机“蒙住”部分传感器（Modality Dropout），训出来的小模型天生抗 <code>loadcell</code> 或某侧 F/T 缺失。</td>
               </tr>
               <tr>
-                <td><strong>离线仿真准不准</strong></td>
-                <td>靠一次 15 分钟体检（线性滞后），真机复杂摩擦和非线性还是对不上。</td>
-                <td>每次真机跑完，顺手拿黑匣子拟合小动力学补丁（Neural-SysID）喂回仿真器——真机跑得越多，仿真越像这台真机。</td>
-              </tr>
-              <tr>
-                <td><strong>机器人上原地训推模型</strong></td>
-                <td>没有机端训练调度，不能直接边采边训。</td>
-                <td>新增“算力互斥锁”：机械臂在动时只许推理禁训练；停稳空闲才放行 GPU 快训，绝不拖垮 50 Hz 心跳。</td>
+                <td><strong>训推架构与算力安全</strong></td>
+                <td>没有学习模型训练与推理管理链路。</td>
+                <td>默认开发机/训练机训练、机端只跑轻量推理，不争抢 <code>rustbot-daemon</code> 显存与 CUDA IPC；机端算力先体检记库后再按需开放。</td>
               </tr>
               <tr>
                 <td><strong>排障看图（验尸）</strong></td>
                 <td>三联关键帧 + 腕力 / 跟踪滞后曲线。</td>
-                <td>升级版 <code>v3_autopsy_visual.png</code>：额外叠加 OOD 陌生度、残差幅度、门控权重、Critic 置信度，一眼看穿根因。</td>
-              </tr>
-              <tr>
-                <td><strong>做下一个新 Demo</strong></td>
-                <td>主要靠 <code>fix-bank</code> 文字经验提醒，还是从头写起。</td>
-                <td>多了“探索账本 + Warm-Start”：记住哪类任务配哪种小模型和超参最管用，新 Demo 直接热启动。</td>
+                <td>新增 <code>v3_critic_trace.png</code> 追踪 <code>p_success(t)</code>、报警点、OOD 陌生度与阶段分界线，与 <code>outcome_visual.png</code> 互相印证。</td>
               </tr>
             </tbody>
           </table>
@@ -759,7 +773,7 @@
 
         <div class="note-banner">
           <span class="badge off">平滑演进</span>
-          <div><strong>独立包 <code>harness_v3</code> + 超集 MCP，老代码零破坏：</strong>v3 不会把现有 v2.1 推翻重来——现有技能、打包契约和全部回归测试 100% 保持原样；新增的超集 MCP 服务一边完整透传 v2.1 全部工具，一边暴露 v3 的学习与自寻优工具。某个技能只需按需加一份可选的 <code>v3_layer.yaml</code>，就能启用小模型和自主进化；不加这份文件，就 100% 按 v2.1 原样运行。</div>
+          <div><strong>独立包 <code>harness_v3</code> + 独立精简 MCP，老代码零破坏：</strong>v3 不会把现有 v2.1 推翻重来——原 <code>robot-harness</code> MCP 服务、已有技能与全量回归测试 100% 保持原样；新增的 <code>robot-harness-v3</code> 服务精简聚焦 4–5 个核心工具（<code>v3_data / v3_train / v3_models / v3_run</code> + Phase 3 的 <code>v3_evolve</code>），技能按需加一份 <code>v3_layer.yaml</code> 即可启用。</div>
         </div>
       </div>
     </section>
@@ -780,12 +794,12 @@
           </ul>
         </article>
         <article class="callout keep">
-          <span class="pill-tag">V3 里的全新体验 · 边跑边炼边自进化</span>
+          <span class="pill-tag">V3 里的全新体验 · 共商拆解 + 边试边学强适应</span>
           <h3>用 v3 后同样的 Demo 怎么拿下？</h3>
           <ul>
-            <li><strong>半小时搭干净大骨架</strong>——Agent 只写清晰的几何骨架并从探索账本拉热启动配方，把难啃的毛刺留给小模型。</li>
-            <li><strong>试跑黑匣子原地变成训练集</strong>——前 10–20 次试跑与手拖示教自动转成训练数据，停稳间隙机端 GPU 几十秒炼出 3 个小模型。</li>
-            <li><strong>安全框内无人值守冲刺 95%</strong>——数学优化器 + 在线微调在硬限幅内最多冲 20 轮；连差 2 次自动回滚，真遇急停才叫人。跑完顺便校准仿真、记进账本，下个 Demo 直接站更高起步。</li>
+            <li><strong>先聊透空间、拆 Subtask 与定仿真</strong>——先核对可达空间（必要时真机小步探边），把任务拆成逐段可验的子任务，共商选轻仿真或 MuJoCo / Isaac Sim / saipine，定好仿真过哪几项就直接切真机。</li>
+            <li><strong>真机自动迭代里边试边炼泛化</strong>——按 Subtask 跑真机实验，每次试错录下的轨迹、力觉、相机帧与人工复盘自动变成数据集，按需训出视觉头、实时判别器或末段残差小模型。</li>
+            <li><strong>产出“人类工程师全工具箱”混合代码</strong>——最终技能同时融合清晰代码骨架、标定、小神经网络与安全限幅，换位置、换光照、缺传感器都能稳健适应，不再只是固定点位的脆弱脚本。</li>
           </ul>
         </article>
       </div>
@@ -813,19 +827,18 @@
 
       <aside class="stop-note">
         <svg aria-hidden="true"><use href="#i-stop"/></svg>
-        <div><h3>自主进化的安全红线：什么时候机器自己冲，什么时候必须停下来找人？</h3><p>v3 默认开启<strong>研发宽松安全包络</strong>：小模型残差硬限幅死锁在 <code>±4 cm / ±0.2 rad / ±10 N</code>，单轮自主探索最多 <code>20</code> 轮；一旦新权重性能连续 <code>2</code> 次退化立即亚百毫秒回滚老冠军；一旦连续触发 <code>2</code> 次底层安全代理急停、或桌面物品散乱到无法自复位，立刻平稳停稳（<strong>0.2 s 刹停不松爪</strong>）并呼唤现场人员介入。</p></div>
+        <div><h3>分阶段过关与真机安全红线：不拿安全换自动化</h3><p>v3 严格遵守 <strong>Phase 0 地基 → Phase 1 Critic 影子 → Phase 2 视觉头 → Phase 3 贝叶斯寻优与残差</strong> 的过关制：残差包络<strong>按每个技能单独声明</strong>（如药片 <code>±8 mm</code>、布料 <code>±20 mm</code>）并由底层电闸 Process A 强制执行；真机实验一律走 v2 现有连续失败 2 次拦截与 <code>iterate</code> 看图复盘门禁，Critic 只作辅助证据、绝不代替人看终态图。</p></div>
       </aside>
 
       <details class="tool-index">
-        <summary>v3 新增 MCP 工具全景（挂载在超集 MCP 下，v2 全部 23 个工具继续原样可用）</summary>
+        <summary>v3 精简 MCP 工具一览（独立 <code>robot-harness-v3</code> 服务，原 v2 服务保持不动）</summary>
         <dl>
-          <dt><code>v3_route_paradigm</code></dt><dd>范式路由器：看任务与近期验尸摘要，判断该只改代码、搜参数，还是启动哪种小模型 + 推荐热启动配方。</dd>
-          <dt><code>v3_dataset_curate</code></dt><dd>数据飞轮：把黑匣子、手拖示教与翻车片段抽成相对坐标数据集，支持自动伪标注、数据增广和 Modality Dropout 模拟。</dd>
-          <dt><code>v3_train_model / v3_model_registry</code></dt><dd>机端 GPU 原地按配方训练（视觉头 / Critic / 残差）并注册为 Challenger；支持一键对比指标、晋升 Champion 或亚百毫秒回滚。</dd>
-          <dt><code>v3_optimize_step / v3_autonomous_evolve</code></dt><dd>调用贝叶斯优化 / CMA-ES / Bandit 提出下一组数值候选，或直接执行带安全包络与自动回滚的无人值守进化闭环。</dd>
-          <dt><code>v3_run_hierarchical / v3_autopsy_visual</code></dt><dd>带分层小模型、OOD 门控与 Shadow Mode 跑 50 Hz 闭环，并生成叠加 OOD/α/残差/Critic 四曲线的增强诊断图。</dd>
-          <dt><code>v3_neural_sysid / v3_ledger</code></dt><dd>用真机黑匣子拟合残差动力学校准仿真器（Neural-SysID），以及读写探索账本并与 <code>fix-bank</code> 脱敏联动。</dd>
-          <dt><code>v3_compute_status / v3_deploy_runtime</code></dt><dd>查看机端 GPU/CPU 后端与算力互斥锁状态，以及一键把 v2 底座 + <code>harness_v3</code> 同步部署到目标机隔离目录。</dd>
+          <dt><code>v3_plan</code>（已上线）</dt><dd>基于可选 <code>task_spec.yaml</code> 落地前置探边与泛化验收：<code>workspace_audit</code> 50 ms 出可达热力图 <code>reach_map.png</code>；<code>probe_workspace</code> 逐点人工确认悬停探边；<code>sim_recommend</code> 分级推荐（<code>SimBackend / saipine / MuJoCo / Isaac Sim</code>）；<code>handoff_check</code> 半结构化切真机评估卡；<code>subtask_breakdown</code> 瓶颈剖析；<code>generalize_verify</code> 目标空间全域泛化成绩单。</dd>
+          <dt><code>v3_data</code>（已上线）</dt><dd>按技能 <code>v3_layer.yaml</code> 扰动类别批量生成仿真录包、输出 v2 真值基线报告、统计数据集、人工补标 <code>pass/fail</code>，以及 <code>sync_iterate</code> 把经看图核验的真机/仿真 <code>iterate review</code> 复盘自动同步入库。</dd>
+          <dt><code>v3_train</code>（已上线）</dt><dd>训练按需小模型（Phase 1 为纯 NumPy + Modality Dropout <code>success_critic</code>），自动做留出集评测、关卡判定并登记为 Challenger。</dd>
+          <dt><code>v3_models</code>（已上线）</dt><dd>版本化模型仓：列表、查看模型卡、版本对比、带关卡门禁的 <code>promote</code> 晋升，以及毫秒级指针 <code>rollback</code> 回滚。</dd>
+          <dt><code>v3_run</code>（已上线）</dt><dd>对历史/真机录包离线回放打分并出 <code>v3_critic_trace.png</code>、走 v2 正常路径挂只读影子 <code>shadow_sim</code>，以及只读机端算力体检 <code>probe_compute</code>。</dd>
+          <dt><code>v3_evolve</code>（Phase 3 规划）</dt><dd>仿真内贝叶斯全自动寻优；真机支持“提出 K 组候选 + 人复位批次跑 + 复盘门禁”的协同迭代，以及 Process A 强执包络下的残差微调。</dd>
         </dl>
       </details>
     </section>
@@ -853,26 +866,26 @@
                 <td>大范围轨迹与安全避障仍由代码骨架和 <code>ik_c</code> 负责；需要极度长程自由探索的纯端到端 VLA 路线不是当前主轴（预留了可插拔接口，后续按需可挂）。</td>
               </tr>
               <tr>
-                <td><strong>自动化冲刺与反哺</strong></td>
-                <td>拿下“60% → 95%”自动化闭环：数学优化器管数值搜索、防退化秒回滚；真机跑得越多，小模型越准、仿真越真实、跨机传感缺失越稳。</td>
-                <td>底层物理硬件坏了修不好；自主探索最多 20 轮、连触 2 次急停或桌面散乱不可逆时必须由人复位；首次进新工位仍需人在场守实体急停。</td>
+                <td><strong>泛化适应与真机反哺</strong></td>
+                <td>提供 <code>RelativeTaskFrame</code>、在线 <code>F0</code>/桌高/夹持刚度/局部视觉-运动雅可比等 Test-Time 自适应积木，搭配 <code>generalize_verify</code> 全域压测与 <code>sync_iterate</code> 真机复盘数据回流，让技能越跑越稳、跨工况强适应。</td>
+                <td>底层物理硬件坏了修不好；真机试错采用“人机共商批次 + 现场复位 + 看图复盘门禁”，在拿到真机数据并通过真机一致率关卡前，小模型结论仅作辅助证据。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么坚持“代码骨架 + 小模型补丁”，而不是全盘换成端到端大模型？</h3>
-          <p>端到端 VLA 大模型需要海量采数与算力集群，出事难定位、换台机器或换个桌高又难调试；而 v3 走的是极致务实的“混合智能”路线——几十条现场数据 + 机端单张 GPU + 分钟级闭环，在不牺牲一丁点 50 Hz 物理安全和可调试性的前提下，把纯 Code-as-Policy 啃不动的硬骨头吃下来。</p></div>
+        <aside class="evidence"><span aria-hidden="true">“</span><div><h3>为什么坚持“全工具箱混合求解 + 分阶段过关”，而不是一步全盘端到端大模型？</h3>
+          <p>纯端到端 VLA 需要海量采数与算力集群，出事难定位、换工位或换桌高难排查；纯手写规则又扛不住反光、柔性摩擦与传感差异。v3 把人类工程师的完整工具箱装进底座——先聊透空间和 Subtask、按需选仿真与切真机、用代码和 Test-Time 自适应打底、再用真机试错数据按需训练小神经网络补齐短板，在不牺牲一丁点 50 Hz 安全与可调试性的前提下做到强泛化与强适应。</p></div>
         </aside>
 
         <div class="chapter faq">
           <div><div class="eyebrow"><span></span> V3 FAQ</div><h2>v3 常见问题</h2></div>
           <div class="questions">
-            <details open><summary>在机器人本机 GPU 上训模型，会不会把 50 Hz 控制卡死甚至撞机？</summary><p><strong>不会。</strong>v3 新增了“算力互斥仲裁器”：只要机械臂处于控制运行态（<code>ACTIVE_CONTROL</code>），系统会直接锁住训练入口，只放行低延迟推理与特征缓存；只有机械臂停稳空闲时（<code>IDLE_TRAIN</code>），才放行 GPU 进行几十秒的快速微调，并且底层永远还有 v2 的常驻安全代理电闸兜底。</p></details>
-            <details><summary>小模型在真机遇到没见过的强反光或杂物，会不会突然乱甩机械臂？</summary><p><strong>不会乱甩，有双重锁死。</strong>第一道锁是物理信封硬限幅（默认 <code>±4 cm / ±0.2 rad / ±10 N</code>），模型输出绝不可能越过这个范围；第二道锁是 OOD 陌生度门控——一旦当前画面或力觉特征明显偏离训练分布，门控权重会平滑把控制权交还给确定性代码骨架；上线前还能先开 Shadow Mode 只打分不控机。</p></details>
-            <details><summary>让 Agent 在安全框内自主探索，会不会“越调越傻”，把本来能跑的改崩？</summary><p><strong>机制上防住了越调越傻。</strong>新训出来的 Challenger 权重必须先在历史黑匣子和“翻车博物馆”上过关，证明不退化才允许上场；上真机后实行 Champion/Challenger 对比，一旦连续 2 次性能退化，系统亚百毫秒自动回滚回上一版 Champion，不会拿差模型硬跑。</p></details>
-            <details><summary>升级到 v3 后，以前写好的 v2.1 技能和工具会失效吗？</summary><p><strong>完全不会。</strong>v3 是作为独立包（<code>harness_v3</code>）建立在 v2.1 之上，原有 v2.1 技能、打包规范和全部测试保持 100% 原样；超集 MCP 服务也会完整透传原有的 23 个工具。只有当你在某个技能目录里放入可选的 <code>v3_layer.yaml</code> 时，才会激活三维分层和小模型能力。</p></details>
-            <details><summary>平时开发机（比如 Mac）没有 NVIDIA GPU，还能开发和测试 v3 吗？</summary><p><strong>完全可以。</strong>v3 内置“双后端自适应”设计：在有 CUDA GPU 的机器人本机跑全速 PyTorch / ONNX；而在开发机或 CI 环境检测到无 GPU 时，自动无缝切换为纯 NumPy 轻量训练与推理引擎，照常在电脑上跑通模型训练、OOD 门控、自主优化循环和全部单元测试。</p></details>
+            <details open><summary>为什么写代码前一定要先聊透“工作/目标空间”和“Subtask 拆解”？</summary><p><strong>因为很多返工根本不是代码 Bug，而是空间假设不成立或粒度太粗。</strong>如果目标区超出了机械臂 + 导轨的舒服可达范围，或者一上来就让 Agent 黑盒写完 6 个连续动作，跑失败时根本不知道是哪一环撞上了硬件边界。先核对空间（拿不准就让机器人先做小步真机探边），再把大目标拆成一步步可验收的 Subtask，就能尽早看清能力边界在哪里。</p></details>
+            <details><summary>仿真怎么选？是不是每次都要在仿真里 100% 跑通才能上真机？</summary><p><strong>不是的，仿真深度和切真机时机必须按任务共商决定。</strong>常规抓取、避障和状态机用秒级轻仿真（<code>SimBackend</code>）就够了；遇到复杂接触、柔性布料或合成数据需求，可以按需接入 MuJoCo / Isaac Sim / 自研 saipine。而且像真实反光、布料摩擦、精细卡滞这些现象仿真里本来就训不全——只要仿真把可达性、逻辑和防撞底线测干净，就可以由 Agent 给出判断、和人讨论后直接切真机做小步实验。</p></details>
+            <details><summary>最终产出的技能怎么兼顾“人类工程师的全工具箱”和强泛化（Adaptation）？</summary><p><strong>不搞非黑即白：哪个子任务用代码稳就用代码，哪个环节规则写不死就用真机数据训小神经网络补上。</strong>代码骨架加标定保证大范围空间可达与跨位置迁移；视觉头、实时 Critic、限幅残差和 Modality Dropout 负责吃掉反光、软体、接触非线性与传感缺失——同时配合相对坐标与试错数据回流，让同一套技能换位置、换光照、换微差物体和换机器都能自适应。</p></details>
+            <details><summary>为什么现在默认开发机训练、机端只跑轻量推理，而不是直接上机端 GPU 原地训？</summary><p><strong>为了绝不拖垮真机底层控制栈。</strong>机端 GPU 与 <code>rustbot-daemon</code> 的 CUDA IPC 和相机桥共享资源，在没实测显存余量前直接原地训练，一旦显存撑爆可能牵连底层守护进程。v3 默认在开发机或独立训练机训练、导出轻量权重上机推理；等跑完只读算力体检 <code>probe_compute</code> 并记入知识库确认余量后，再按需打开机端训练后端。</p></details>
+            <details><summary>小模型遇到没见过的工况会不会抽风？升级到 v3 会影响原来的 v2.1 技能吗？</summary><p><strong>有双重防线，且对 v2.1 零破坏。</strong>第一，所有新模型先跑只读 Shadow Mode 验证（Phase 1 已上线），过关才晋升，且支持毫秒级回滚；未来接入残差控制时，每个技能单独声明硬限幅并由底层电闸 Process A 强制执行，遇陌生状态触发 OOD 弃权或平滑退回纯代码。第二，<code>harness_v3</code> 是独立包与独立 MCP 服务，老技能不加 <code>v3_layer.yaml</code> 时 100% 按 v2.1 原样运行。</p></details>
           </div>
         </div>
       </div>
