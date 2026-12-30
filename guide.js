@@ -21,7 +21,7 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
-matchMedia('(max-width:57rem)').addEventListener('change', () => showMenu(false));
+matchMedia('(max-width:68rem)').addEventListener('change', () => showMenu(false));
 
 const links = all('#nav a');
 function currentSection() {
@@ -46,10 +46,10 @@ window.addEventListener('resize', currentSection);
 const output = one('#flow-output');
 const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
-  ['02 · 按任务共商分级仿真，并定好“何时切真机”', '常规刚体逻辑用秒级轻仿真（SimBackend），复杂接触或柔性体可共商接入 MuJoCo / Isaac Sim / saipine；不是每次仿真都要 100% 跑通才上机，仿真把可达性与逻辑测稳后，人机共同判断切入真机的时机。'],
-  ['03 ·【可选】难用嘴讲清的动作，边手拖边聊天教给 AI', '常规任务可直接跳过这一步；只有遇上绕开障碍物、贴桌轻抠等刁钻动作时，才双手握着机械臂示范，边拖边喊它记关键点、帮忙降导轨或合爪，最后直接转成闭环代码。'],
-  ['04 · 真机安全“电闸”保底，按 Subtask 迭代 + 3 秒热重载', '上真机后先按需做小步空间探边，再按拆好的 Subtask 逐段试跑；底层安全代理守着防撞和 0.2 秒刹停不松爪，iterate 闭环强制看图防“假成功”，并把试错数据留下来做后续泛化。'],
-  ['05 · 打包交付成品，换台同型机器不用 AI 直接复跑', '新机器花 15 分钟跑完自动体检后，同一份技能包不用改代码、也不用再开 AI 对话框，命令行一行直接跑，或者挂进 talk2dag 网页点按钮反复运行。']
+  ['02 · 离线模拟正常和异常场景', '用 sim 验证单次动作，再用 regress 组合场景、保护档和种子。记录哪些问题能在仿真里复现，哪些需要在真机上核实。'],
+  ['03 · 复杂轨迹可用手拖示教', '绕障和贴边路径难以用文字说明时，可以按本机手册记录示范、关键点和观测。常规任务可跳过，再用离线回放复核动作。'],
+  ['04 · 核对本机和工位后再分步验证', '先核对设备健康、占用、急停、传感器与工位标定。根据现场授权逐步核验实物结果和停止证据。仿真专用技能无法直接上机。'],
+  ['05 · 交付同一份程序，分别复核工位', 'verify 测试临时安装的技能包，audit 按版本核对结果。工位测量表留在本机。换台或换桌后，重新核对档案、两臂测量范围和现场条件。']
 ];
 const v3Output = one('#v3-flow-output');
 const v3FlowText = v3Output ? [
@@ -61,90 +61,80 @@ const v3FlowText = v3Output ? [
 ] : [];
 
 const versionTabs = all('[data-version-tab]');
-const versionPanels = {v2: one('#panel-v2'), v3: one('#panel-v3')};
-let activeVersion = 'v2';
+const versionPanels = new Map(versionTabs.map(button => [
+  button.dataset.versionTab, document.getElementById(button.getAttribute('aria-controls'))
+]));
+const header = one('.header');
+function measureHeader() {
+  document.documentElement.style.setProperty('--nav-height', header.offsetHeight + 'px');
+  currentSection();
+}
+if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+else window.addEventListener('resize', measureHeader);
 
-function switchVersion(ver, {updateUrl = true, scrollTop = false, targetHash = ''} = {}) {
-  const next = ver === 'v3' ? 'v3' : 'v2';
-  activeVersion = next;
-  versionTabs.forEach(btn => {
-    const on = btn.dataset.versionTab === next;
-    btn.setAttribute('aria-selected', String(on));
-    btn.tabIndex = on ? 0 : -1;
+function switchVersion(version) {
+  versionTabs.forEach(button => {
+    const active = button.dataset.versionTab === version;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
   });
-  Object.entries(versionPanels).forEach(([key, panel]) => {
-    if (panel) panel.hidden = key !== next;
-  });
-  all('[data-nav-for]').forEach(link => {
-    link.hidden = link.dataset.navFor !== next;
-  });
+  versionPanels.forEach((panel, key) => { panel.hidden = key !== version; });
+  all('[data-nav-for]').forEach(link => { link.hidden = link.dataset.navFor !== version; });
+  one('.footer a:last-of-type').href = version === 'v2' ? '#top' : '#' + version;
   showMenu(false);
-  if (updateUrl && history.replaceState) {
-    const url = new URL(location.href);
-    url.searchParams.delete('tab');
-    if (targetHash) url.hash = targetHash;
-    else if (next === 'v3') url.hash = '#v3';
-    else if (url.hash.startsWith('#v3')) url.hash = '';
-    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  measureHeader();
+}
+
+function navigateFromAddress() {
+  const key = location.hash.slice(1);
+  const dest = key && document.getElementById(key);
+  const panel = dest && dest.closest('.version-panel');
+  const requested = new URLSearchParams(location.search).get('tab');
+  const tab = versionPanels.has(key) ? key :
+    (panel ? panel.id.slice('panel-'.length) :
+      (!key && versionPanels.has(requested) ? requested : 'v2'));
+  switchVersion(tab);
+  if (dest && panel) {
+    if (dest.tagName === 'DETAILS') dest.open = true;
+    dest.scrollIntoView({behavior:'instant'});
   }
-  if (targetHash && targetHash !== '#v3') {
-    const dest = one(targetHash);
-    if (dest) dest.scrollIntoView({behavior: 'auto'});
-  } else if (scrollTop) {
-    window.scrollTo({top: 0, behavior: 'auto'});
-  }
+  else if (versionPanels.has(key) || key === 'top') window.scrollTo({top:0, behavior:'instant'});
   currentSection();
 }
 
-function resolveVersionFromLocation() {
-  const params = new URLSearchParams(location.search);
-  const hash = location.hash || '';
-  if (hash === '#v3' || hash.startsWith('#v3-')) return {ver: 'v3', hash};
-  if (params.get('tab') === 'v3') return {ver: 'v3', hash: ''};
-  if (hash && one('#panel-v2 ' + hash)) return {ver: 'v2', hash};
-  return {ver: 'v2', hash: ''};
+function openVersion(version) {
+  if (!versionPanels.has(version)) return;
+  const url = new URL(location.href);
+  url.searchParams.delete('tab');
+  url.hash = version === 'v2' ? 'top' : version;
+  if (url.href !== location.href) {
+    try { history.pushState(null, '', url.href); }
+    catch { location.hash = url.hash; }
+  }
+  switchVersion(version);
+  window.scrollTo({top:0, behavior:'instant'});
+  currentSection();
 }
 
 versionTabs.forEach((btn, idx) => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.versionTab === activeVersion) {
-      window.scrollTo({top: 0, behavior: 'smooth'});
-      return;
-    }
-    switchVersion(btn.dataset.versionTab, {updateUrl: true, scrollTop: true});
-  });
+  btn.addEventListener('click', () => openVersion(btn.dataset.versionTab));
   btn.addEventListener('keydown', event => {
-    const map = {ArrowLeft: -1, ArrowRight: 1, Home: 'start', End: 'end'};
-    if (!(event.key in map)) return;
+    const total = versionTabs.length;
+    const next = {ArrowLeft:(idx + total - 1) % total, ArrowRight:(idx+1) % total, Home:0, End:total-1}[event.key];
+    if (!Number.isInteger(next)) return;
     event.preventDefault();
-    const nextIdx = map[event.key] === 'start'
-      ? 0
-      : map[event.key] === 'end'
-        ? versionTabs.length - 1
-        : (idx + versionTabs.length + map[event.key]) % versionTabs.length;
-    const target = versionTabs[nextIdx];
-    target.focus();
-    switchVersion(target.dataset.versionTab, {updateUrl: true, scrollTop: true});
+    versionTabs[next].focus();
+    openVersion(versionTabs[next].dataset.versionTab);
   });
 });
-
-all('[data-switch-tab]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    switchVersion(btn.dataset.switchTab, {updateUrl: true, scrollTop: true});
-  });
-});
-
-window.addEventListener('hashchange', () => {
-  const loc = resolveVersionFromLocation();
-  if (loc.ver !== activeVersion) {
-    switchVersion(loc.ver, {updateUrl: false, targetHash: loc.hash});
-  } else {
-    currentSection();
-  }
-});
-
-const initLoc = resolveVersionFromLocation();
-switchVersion(initLoc.ver, {updateUrl: false, targetHash: initLoc.hash});
+all('[data-switch-tab]').forEach(button => button.addEventListener('click', () => {
+  const version = button.dataset.switchTab;
+  openVersion(version);
+  one('[data-version-tab="' + version + '"]').focus({preventScroll:true});
+}));
+window.addEventListener('hashchange', navigateFromAddress);
+window.addEventListener('popstate', navigateFromAddress);
+navigateFromAddress();
 
 function bindGroup(selector, change) {
   const choices = all(selector);
@@ -181,6 +171,67 @@ if (v3Output) {
     v3Output.querySelector('p').textContent = v3FlowText[index][1];
   });
 }
+const experiment = one('.surface-lab');
+const benchCopy = {
+  baseline: ['参考面重合', '标定有效', '桌高和测量表一致，仿真任务完成。'],
+  raised: ['当前桌面', '第一拍拦截', '新观测与旧标定不符，尚未发出动作。'],
+  refit: ['新参考面', '恢复运行', '按新高度复测并复核，仿真再次完成。']
+};
+bindGroup('[data-bench]', index => {
+  const state = all('[data-bench]')[index].dataset.bench;
+  const [label, status, detail] = benchCopy[state];
+  experiment.dataset.state = state;
+  one('#bench-surface').textContent = label;
+  one('#bench-result strong').textContent = status;
+  one('#bench-result span').textContent = detail;
+});
+bindGroup('[data-reuse]', index => {
+  all('.reuse-panels article').forEach((article, i) => { article.hidden = i !== index; });
+});
+
+const commands = one('#verify-commands');
+const initialCommand = commands.textContent;
+const selectedProfile = one('[data-sim][aria-pressed="true"]').dataset.sim;
+bindGroup('[data-sim]', index => {
+  const profile = all('[data-sim]')[index].dataset.sim;
+  commands.textContent = initialCommand.replaceAll(selectedProfile, profile);
+  one('.dir-tip code').textContent = 'output/' + profile + '-check';
+  one('#notice').textContent = '已切换到虚拟档案 ' + profile;
+  commands.closest('.snippet').dispatchEvent(new Event('contentchange'));
+});
+
+// Only explain the example. No device or event data is read or sent.
+const receipt = one('#release-verdict');
+function showDecision() {
+  const arrival = one('#arrival').value;
+  const assistance = one('#assistance').value;
+  const stopped = one('#stopping').value === 'confirmed';
+  const result = receipt.querySelector('.decision');
+  let example;
+  if (arrival === 'no') {
+    example = ['failed', '实物未达标', '程序已结束，工件仍在槽外，任务失败。'];
+  } else if (assistance === 'help') {
+    example = ['intervened', '人工协助', '有人帮忙扶正，不能记为自主完成。'];
+  } else if (arrival === 'unknown') {
+    example = ['unknown', '结果未知', '缺少工件到位证据，无法确认任务完成。'];
+  } else if (!stopped) {
+    example = ['stop_unconfirmed', '停稳未确认', '工件已入槽，仍需单独确认停稳。'];
+  } else {
+    example = ['passed', '自主完成', assistance === 'disturbance'
+      ? '只施加预设干扰，机器人自行完成入槽。'
+      : '工件已入槽，未接受人工协助。'];
+  }
+  const [status, label, reason] = example;
+  result.dataset.verdict = status;
+  result.querySelector('strong').textContent = label;
+  result.querySelector('code').textContent = status;
+  result.querySelector('p').textContent = reason + (stopped ? '停稳已确认。' :
+    '收到停止请求，尚未确认持续静止、目标清除和租约归还。');
+}
+receipt.addEventListener('change', showDecision);
+window.addEventListener('pageshow', showDecision);
+showDecision();
+
 const stepTotal = all('[data-step]').length;
 const formatStep = (idx) => String(idx + 1).padStart(2, '0') + ' / ' + String(stepTotal).padStart(2, '0');
 bindGroup('[data-step]', index => {
@@ -205,25 +256,32 @@ all('.snippet').forEach(snippet => {
   const label = paragraph.textContent.length <= 14 ? paragraph.textContent : heading;
   button.setAttribute('aria-label', '复制示例 · ' + label);
   let reset;
+  function restoreCopy() {
+    clearTimeout(reset);
+    button.classList.remove('copied');
+    button.querySelector('use').setAttribute('href', '#i-copy');
+    button.querySelector('span').textContent = '复制';
+  }
+  snippet.addEventListener('contentchange', restoreCopy);
   button.addEventListener('click', async () => {
+    const text = paragraph.textContent;
     let copied = false;
     try {
-      await navigator.clipboard.writeText(paragraph.textContent);
+      await navigator.clipboard.writeText(text);
       copied = true;
     } catch {
       selectSnippet(paragraph);
       try { copied = document.execCommand('copy'); } catch { copied = false; }
       if (copied) window.getSelection().removeAllRanges();
     }
+    if (paragraph.textContent !== text) return;
     button.classList.toggle('copied', copied);
     button.querySelector('use').setAttribute('href', copied ? '#i-check' : '#i-copy');
     button.querySelector('span').textContent = copied ? '已复制' : '请手动复制';
     one('#notice').textContent = copied ? '示例已复制' : '文字已选中，请手动复制';
     clearTimeout(reset);
     reset = setTimeout(() => {
-      button.classList.remove('copied');
-      button.querySelector('use').setAttribute('href', '#i-copy');
-      button.querySelector('span').textContent = '复制';
+      restoreCopy();
       one('#notice').textContent = '';
     }, 2200);
   });

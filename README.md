@@ -1,39 +1,41 @@
-# Robot Harness · 机器人技能研发与落地说明书
+# Robot Harness · 技能开发指南与 0.3.0 新能力
 
-[GitLab 项目仓库](https://git.sudoai.cc/guiliangz/robot-harness) · [打开在线指南](https://guiliangz.github.io/robot-harness-guide/) · [下载离线版 ZIP](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
+[打开指南](https://guiliangz.github.io/robot-harness-guide/) · [0.3.0 新能力](https://guiliangz.github.io/robot-harness-guide/#release) · [下载离线指南](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
 
-这是一份面向团队同事的中文大白话说明书，讲清 **Robot Harness 是干嘛的、工作原理是什么，以及如何在 Codex / Claude Code 对话框里完成机器人技能的研发、调试、上机和跨机复跑**。
+这份中文指南面向开发双臂机器人技能、复现实验和核对结果的同事。
 
-## 说明书内容结构
+| 从哪里开始 | 可以做什么 |
+|---|---|
+| [v2 指南](https://guiliangz.github.io/robot-harness-guide/#what) | 了解开发流程、双进程控制和设备差异，通过七步对话模板准备技能 |
+| [0.3.0 新能力](https://guiliangz.github.io/robot-harness-guide/#release) | 切换桌高实验的三个阶段，查看旧标定为什么被拒绝 |
+| [能力清单](https://guiliangz.github.io/robot-harness-guide/#release-skills) | 从十个项目找到六类可复用接口，以及需要本机测量和单独验收的部分 |
+| [离线验收](https://guiliangz.github.io/robot-harness-guide/#release-checks) | 区分直接完成、自恢复与预期拒绝，展开周期表核对数据 |
+| [判定示例](https://guiliangz.github.io/robot-harness-guide/#release-verdict) | 尝试改变实物位置、人员操作和停机证据，查看判定结果 |
+| [本地复测](https://guiliangz.github.io/robot-harness-guide/#release-try) | 选择虚拟机型档案，复制仿真命令并检查汇总文件 |
+| [v3 蓝图](https://guiliangz.github.io/robot-harness-guide/#v3) | 了解分级仿真、学习和参数寻优的设计方向 |
 
-- **它是干嘛的**：用 5 步工作流和 4 大痛点拆解，说明如何让机器人新任务开发更快、上机更稳、换同型机器不重写代码。
-- **工作原理**：一张全景原理图讲清人机对话研发、可选手拖示教、通用能力底座、常驻安全代理（“墙上电闸”隔离：0.2 s 刹停不松爪、3 秒热重载、黑匣子自动验尸）、人机协作迭代引导闭环（`iterate` 防假成功视觉门禁与失败三向分诊）、15 分钟自动体检与“翻车博物馆”。
-- **怎么用**：提供可直接复制进 Codex / Claude Code 的 7 步对话模板（摸底锁台号、**需求对齐/工作与目标空间探边/Subtask 拆解/分级仿真与切真机共商**、首次上真机与探边、可选手拖示教、现场调参与热重载、复盘分诊与翻车库、打包交付与跨机复跑），以及离线对齐 4 重点清单和 3 件离不开人的现场守则。
-- **能力边界与常见问题**：对照说明算法、分级仿真（轻仿真 / MuJoCo / Isaac Sim / saipine）、硬件与现场运营边界，解答日常协作中的常见疑问，以及和 `robot-doctor`、`talk2dag` 的配合方式。
-- **顶部整页 Tab「v3 演进蓝图」（同一网址 `#v3` 直达）**：用大白话完整总结 Robot Harness v3——关键节点人机共商（空间探边、Subtask 拆解、仿真分级与切真机判断）、独立包与精简 MCP 架构、训推解耦与多速率隔离、人类工程师全工具箱（代码 + 标定 + 小神经网络 + 寻优）带来的强泛化与强 Adaptation 能力、Phase 1 已上线进展与分阶段过关路线。
+## 版本和数据范围
 
-## 阅读方式
+0.3.0 沿用 v2 双进程架构。页面指向 [GitLab 开发分支的固定版本](https://git.sudoai.cc/guiliangz/robot-harness/-/tree/b3f26fcace7c80e80d2290792cd87cdc4562d53b) 和[接入手册](https://git.sudoai.cc/guiliangz/robot-harness/-/blob/b3f26fcace7c80e80d2290792cd87cdc4562d53b/docs/shared-skills.md)，均需项目权限。版本号不代表各台真实设备的安装状态。
 
-解压 ZIP 后打开 `index.html`。网页、样式、脚本与内联 SVG 图解全部纯静态零依赖，可在本地离线完整阅读。网页不采集输入，不发出机器人指令。浏览器若限制写入剪贴板，可手动选中并复制示例。
+本页记录 2026 年 12 月 29 日的离线验收。四份虚拟档案覆盖两档保护和两个种子，两个主示例共 160 轮任务，另有 32 轮故障验证。六个旧示例的回归与源码测试分别报告。现场运行仍须按目标设备的规定完成本机测量、复核、预检和授权。
 
-指南中的「台号」和「技能名」需要换成实际值。实际权限、硬件接口保护与停机能力需逐台核实，不要把演示图或程序返回的成功状态当作实测证据。
+## 阅读与维护
 
-## 网页维护
+下载并解压后打开 `index.html`。图解、实验示意和判定示例都在本地运行，页面不收集操作内容，也不与机器人通信。访问项目链接和安装外部依赖需另外具备对应权限与环境。浏览器若限制剪贴板，可手动选中命令复制。
 
-- `index.html` 保存说明书正文（含 `v2 现行版` 与 `v3 演进蓝图` 两个整页 Tab）、全景工作原理图、4 项部件交互卡、Codex / Claude Code 7 步可复制模板、能力边界对照表与常见问题。
-- `style.css` 处理桌面、手机、顶部版本 Tab、图解卡片与打印版式。
-- `guide.js` 处理整页版本 Tab 切换（含 `#v3` / `?tab=v3` 直达）、导航高亮、5 步流程切换、部件联动、7 步上手模板切换与一键复制。
-- `assets/` 保存 sudo 字标、图标和 AI 生成的双臂移动机器人示意图。
-- `downloads/robot-harness-guide.zip` 是独立离线包，仅收录文档与站点文件。
+- `index.html` 保存正文、内联图解、实验汇总和复测命令。
+- `style.css` 提供桌面、移动和打印版式。
+- `guide.js` 处理页签、目录、键盘、示例切换和复制。
+- `assets/` 保存品牌素材和原站机器人示意图。
+- `downloads/robot-harness-guide.zip` 只收录公开指南文件，不含技能源码、设备配置、原始录包或现场资料。
 
-静态托管直接从仓库根目录发布。更新离线包时，在仓库根目录执行以下命令：
+仓库根目录直接作为静态站点发布。提交页面文件后，可以用以下命令重建离线版，再将生成的压缩包随站点一起发布。更新数据时需同时核对页面、移动版、离线包与对应版本的复测结果。
 
 ```sh
 mkdir -p downloads
 git archive --format=zip --prefix=robot-harness-guide/ --output=downloads/robot-harness-guide.zip HEAD -- index.html style.css guide.js assets README.md .nojekyll
 ```
-
-打包前先提交要发布的文件，确保 HEAD 包含本次更新。仓库仅包含公开说明网站，不包含任何内网地址、机器人程序、设备配置、手册原件或现场数据。
 
 ## 图片与品牌来源
 
