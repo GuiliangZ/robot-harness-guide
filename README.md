@@ -8,7 +8,10 @@
 |---|---|
 | [AI 协作模板](https://guiliangz.github.io/robot-harness-guide/#prompts) | 复制通用提示词，或选择叠布、电芯入槽、分拣示例，填入任务和合格标准，下载为 TXT |
 | [现场交接](https://guiliangz.github.io/robot-harness-guide/#reset) | 复制重摆物料的协助请求和回复，查看 AI 收到回复后要核实哪些条件 |
-| [研发分工](https://guiliangz.github.io/robot-harness-guide/#updates) | 了解 P0 自动验收和失败复现、P1 视觉与标定检查和经验复用、P2 多机实验安排 |
+| [调参的五个变化](https://guiliangz.github.io/robot-harness-guide/#updates) | 先找经验、局部快查、按失败试参数、识别重复动作、让两个版本同时工作 |
+| [日常用法](https://guiliangz.github.io/robot-harness-guide/#dev-tools) | 复制离线调参提示词，查看快筛和逐档复测分别适合什么情况 |
+| [20 组调参实测](https://guiliangz.github.io/robot-harness-guide/#tune-results) | 对照旧版、新版快筛和 58 档全测的开发机等待时间 |
+| [研发分工](https://guiliangz.github.io/robot-harness-guide/#priorities) | 了解 P0 自动验收和失败复现、P1 视觉与标定检查和经验复用、P2 多机实验安排 |
 | [七项离线复测](https://guiliangz.github.io/robot-harness-guide/#offline-checks) | 看哪些技能得到草稿，哪些要继续排查或补证 |
 | [v2 指南](https://guiliangz.github.io/robot-harness-guide/#what) | 了解开发流程、双进程控制和设备差异，按需查阅七组分步指令 |
 | [0.3.0 新能力](https://guiliangz.github.io/robot-harness-guide/#release) | 切换桌高实验的三个阶段，查看旧标定为什么被拒绝 |
@@ -23,6 +26,19 @@
 已有项目可直接复制通用提示词，勾选“精简为一段话”可生成简短版。新任务可先选择示例，再填写台号、任务和验收条件。默认让 AI 先离线工作，只有已有明确授权、现场检查通过，才进入相应范围内的验证。只打算做仿真时，选择“仅离线研发”。表单内容只在当前页面中处理，复制或下载后再自行发给开发 Agent。页面不发消息，也不控制设备。
 
 本轮没有专门开发物料复位技能。如果本机有已验证、获准、能快速完成的现成方法，可以优先使用。没有、试过没成或需要额外投入时，AI 在确认停稳和现场安全后请人协助重摆物料，等待期间继续独立的离线工作。现场回复只用于更新环境信息。重新核实物料状态、人员清场、设备和授权后，才能判断是否具备下一轮试验条件。
+
+## 让 AI 少做重复试验
+
+先告诉 AI 目标和验收条件。让它用 `experience` 检索已复核的参考，需要时导出到新目录。特定版本的叠布推送、电芯入槽和右侧松手可用 `tune` 快查局部，自动挑选少量候选。通用技能用 `iterate --auto` 按失败场景试参数。报告里的 `action_equivalence` 只标记同一批完整记录中产生相同动作和结果的组合，不代替验收。用 `pipeline` 让旧版模拟和新版验证重叠，运行中的版本不自动替换。最终方案仍要从初始状态独立完整复核，不自动上机。
+
+每个任务 20 组预设参数，共 58 个不同倍率。快筛流程完整测试其中 4 档，再独立复核胜出者。需要每档证据时用 `tune` 的 `verify` 模式完整测试全部 58 档。
+
+| 离线调参等待 | 旧版逐组测 | 新版快筛 | 新版全测 |
+|---|---:|---:|---:|
+| 叠布推送 | 1083.10 秒 | 79.51 秒（13.62 倍） | 330.20 秒（3.28 倍） |
+| 电芯入槽 | 419.39 秒 | 31.98 秒（13.11 倍） | 157.02 秒（2.67 倍） |
+
+仅统计开发机离线调参等待，未计入模型思考、部署和真机动作。旧版和快筛计启动到退出，全测用框架内部计时。两项主试验中快筛选到了全测最佳档。另测电芯 9 档时快筛漏选，9 个正常场景合计多用 0.6 模拟秒，不能保证全局最优。[计时和复核范围](https://guiliangz.github.io/robot-harness-guide/#tune-method)
 
 ## 版本和数据范围
 

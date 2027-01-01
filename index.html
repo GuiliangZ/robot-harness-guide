@@ -15,8 +15,8 @@
   <meta property="og:image:alt" content="参考 sudo 双臂移动机器人外观生成的 AI 示意图">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=collab2">
-  <script src="guide.js?v=collab2" defer></script>
+  <link rel="stylesheet" href="style.css?v=iteration1">
+  <script src="guide.js?v=iteration1" defer></script>
   <noscript><style>.prompt-editor,.prompt-bottom,[data-copy-target]{display:none!important}.prompt-workspace{display:block!important}.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select,.version-tabs{display:none}.profiles{display:block}.profile-data article[hidden],.version-panel[hidden]{display:block}.reuse-menu,.bench-steps,.sim-select,.decision-inputs{display:none!important}.reuse-panels article[hidden]{display:block}.reuse{display:block!important}.reuse-panels article+article{margin-top:1.5rem}#nav{display:none}</style></noscript>
 </head>
 <body id="top">
@@ -73,7 +73,7 @@
       <div class="eyebrow"><span></span> 双臂机器人技能开发指南</div>
       <h1 id="title">Robot Harness</h1>
       <p class="lead">你定验收标准，AI 负责研发和复测</p>
-      <p class="summary">从叠布到电芯入槽，把任务和合格标准交给 AI。它先在电脑上试错，核对结果，再把需要你判断或现场协助的事说清楚。</p>
+      <p class="summary">说清目标和合格标准，AI 先找已验证的做法，再针对失败试参数，少做重复试验。最后从头独立复核，分清哪些能交付、哪些还需现场验证。</p>
       <div class="actions">
         <a class="btn primary" href="#prompts"><svg aria-hidden="true"><use href="#i-chat"/></svg>AI 协作模板</a>
         <a class="btn" href="#updates"><svg aria-hidden="true"><use href="#i-stack"/></svg>本次更新</a>
@@ -337,11 +337,11 @@
             <p class="tip">目标锁用于避免操作错机器。锁定台号不会自动取得控制权或真机授权。</p>
           </article>
           <article id="step-1" hidden>
-            <h3>让 AI 拆步骤、选仿真方法</h3>
-            <div class="snippet"><p>请按已确认的目标和验收标准拆解任务，检查工作范围、视野与避障空间。为每个步骤确定成功和失败的证据，自己选择适合的仿真方法。先测正常情况，再加入偏位、遮挡、夹空或卡住等难例。失败时先复现、修正并完整复测，不用等我逐步确认。</p></div>
+            <h3>让 AI 先找经验，再试有用的改动</h3>
+            <div class="snippet"><p>按目标和验收标准，先查同类技能的经验。需要参考代码就导出到新目录。核对工作范围、视野和净空，自己拆步骤。先复现失败，只在允许范围里调参。能局部快查的先筛候选，标出参数不同但实际动作相同的组。可并行时，让旧版继续模拟，同时验证新版。最后从初态独立完整复核，保留原有保护，不自动上机。</p></div>
             <p class="snippet-label">离线验证后，准备现场方案</p>
             <div class="snippet"><p>请列出已经验证的环节、仍需真实材料或现场光照确认的环节。给出下一次最小范围的实机验证方案、停止条件和需要的现场配合。先不启动设备。</p></div>
-            <p class="tip">仿真难以还原真实布料的形变、摩擦和反光。保留未知项，避免只因程序运行结束就判定实物合格。</p>
+            <p class="tip">日常调参可先快筛。要给每档参数出具证据时，要求逐档全测。<a href="#updates">查看五项变化和离线用时</a>。真实布料的形变、摩擦和反光仍需现场验证。</p>
           </article>
           <article id="step-2" hidden>
             <h3>上机前，先核对当前状态和工位</h3>
@@ -412,7 +412,8 @@
           <dt><code>verify / audit</code></dt><dd>测试安装副本，再按版本、档案、工位和保护档复核结果。<a href="#release-try">查看示例 →</a></dd>
           <dt><code>teach（可选）</code></dt><dd>可选能力：遇到不好描述的复杂动作时，边手拖机械臂边对话打标（<code>mark</code>），由 AI 代控导轨和夹爪（<code>adjust</code>），示教完转成闭环代码。</dd>
           <dt><code>reload / run</code></dt><dd>在允许时刷新策略，或按现场授权执行任务。工位绑定和验收声明会限制运行中重载。</dd>
-          <dt><code>autodev / tune / experience / pipeline</code></dt><dd>迭代分支的离线复核、局部调参、历史经验和版本交接。<a href="#dev-tools">查看工具分工</a></dd>
+          <dt><code>experience / tune / iterate --auto</code></dt><dd>先找参考、快查局部改动，再按失败试参数并识别重复动作。<a href="#updates">查看五项变化</a></dd>
+          <dt><code>pipeline / autodev</code></dt><dd>让旧版模拟和新版验证重叠，核对终态并解包复测。<a href="#dev-tools">查看日常用法</a></dd>
           <dt><code>autopsy / museum / fix-bank</code></dt><dd>查看黑匣子验尸报告与人机引导；把现场翻车存进“翻车博物馆”回归，并沉淀脱敏修复经验。</dd>
           <dt><code>pack / install / rollback / t2d-export</code></dt><dd>打包成品技能、安装与快速回滚版本，或导出挂回 <code>talk2dag</code> 网页流程。</dd>
           <dt><code>harness_kb note add / robot-doctor</code></dt><dd>把实测到的机器新坑写进共享知识库；<code>robot-doctor</code> 负责开工前检查硬件是否就绪。</dd>
@@ -514,7 +515,8 @@
           <div id="prompt-text" role="region" tabindex="0" aria-label="可复制的完整提示词">
             <p id="short-text" hidden></p>
             <p id="prompt-intro">请接手当前项目的机器人技能研发，沿用已确认的台号、任务和验收标准。</p>
-            <p>先查本机档案和历史记录，核对目标锁。你负责拆任务、选方案、写代码、跑仿真。失败先查录包和画面，复现后修正。用独立证据验收，保留原标准和安全保护。通过后打包解压，用原用例和新增难例从头复测。</p>
+            <p>先查档案、核对目标锁，再找已复核的同类经验，需要代码就导出到新目录。你负责拆任务、写代码、跑仿真。根据失败原因试参数，能局部快查就先筛候选，标出动作重复的方案。可并行时，一边模拟旧版，一边验证新版。</p>
+            <p>保留原验收标准和安全保护，用独立证据判断结果。最后把选中的方案从头独立完整复核，打包解压后再跑原用例和新增难例，不自动上机。</p>
             <p id="scope-offline" hidden>本轮只做离线研发，不连接、部署或操作真机。</p>
             <p id="scope-field">先做离线研发。没有明确授权就不连接或操作真机。获准后，先核对设备就绪、原厂任务空闲、控制权、急停、标定和清场，再分步验证。异常立即按规程停机，断联或无法确认停稳时，立即通知现场人员按规程拍实体急停确认。</p>
             <p id="scope-material">把时间留给演示的核心动作。两轮之间要重摆物料，有本机已验证、获准且能快速完成的办法就用。没有、试过没成或要专门开发，就别反复尝试。确认停稳和现场安全后，主动请现场人员协助，讲清工位、原因和摆法。记录协助，重新核对物料、清场、设备和授权，不能凭回复自动复跑。</p>
@@ -528,7 +530,7 @@
         </article>
       </div>
       <noscript><p class="dek">当前可直接选中通用提示词复制。</p></noscript>
-      <p class="prompt-foot">需要人帮忙摆回物料时，按 <a href="#reset">现场交接示例</a> 说明。要单独交代某一步，也可以用 <a href="#start">分步对话模板</a>。</p>
+      <p class="prompt-foot"><a href="#updates">五项变化与实测用时</a>　<a href="#dev-tools">日常调参示例</a>　<a href="#reset">现场交接示例</a>　<a href="#start">分步对话模板</a></p>
     </section>
 
     <section id="reset" class="band" aria-labelledby="reset-heading">
@@ -574,9 +576,72 @@
     </section>
 
     <section id="updates" class="wrap collab-chapter" aria-labelledby="updates-heading">
-      <div class="eyebrow"><span></span> 本次更新 · 研发分工</div>
-      <h2 id="updates-heading">哪些工作可以交给 AI？</h2>
-      <p class="dek">P0 先确认核心动作是否达标、失败能否重现。P1 减少重复判断。P2 让不同设备的实验安排更顺畅。以下按研发优先级排列，各台实机的能力要看本机版本和验证记录。</p>
+      <div class="eyebrow"><span></span> 本次更新 · 离线调参</div>
+      <h2 id="updates-heading">AI 怎么少做重复试验？</h2>
+      <p class="dek">说清目标，AI 先找经验、少跑重复试验，最后独立完整复核，不自动上机。<a href="#dev-tools">复制日常调参提示词</a></p>
+      <div class="tuning-grid">
+        <div class="daily-tools">
+          <h3>日常研发的五个变化</h3>
+          <dl>
+            <div><dt>先找类似的成功案例 <code>experience</code></dt>
+              <dd>查相似任务，按需把已复核的代码、参数和用例导出到新目录。旧经验只帮你决定先试什么，换了工位仍要重测。</dd></div>
+            <div><dt>先试改动的那一段 <code>tune</code></dt>
+              <dd>例如只改推布的速度，就从推送前开始算。相同输入可以复用，工具自动挑出几个方案，再跑完整流程。</dd></div>
+            <div><dt>针对失败调整参数 <code>iterate --auto</code></dt>
+              <dd>比如夹空了，先复测夹空的场景，在给定范围内试抓取参数。没通过的方案先淘汰，保留下来的再从头复测。</dd></div>
+            <div><dt>识别重复动作 <code>action_equivalence</code></dt>
+              <dd>参数不同，机器人可能走得一模一样。系统对照同批的动作时序、保护后的指令、底盘动作、限幅和终态，标出重复组。缺记录不合并，分组本身不算验收。</dd></div>
+            <div><dt>旧版在跑，新版也能测 <code>pipeline</code></dt>
+              <dd>旧版继续模拟，新版在独立副本里验证，互不覆盖。桌面抓取实验中，两项工作有 9.77 秒同时进行。运行中的版本不会自动切换。</dd></div>
+          </dl>
+        </div>
+        <figure id="tune-results" class="timing-figure" aria-labelledby="timing-title">
+          <figcaption>
+            <h3 id="timing-title">20 组离线调参要等多久？</h3>
+            <p>每项任务各测 20 组，去重后有 58 档。快筛只完整测试其中 4 档。下图按各自旧版用时对比，条越短，等待越少。</p>
+          </figcaption>
+          <div class="timing-task">
+            <h4>叠布推送</h4>
+            <div class="timing-row timing-prior"><span>旧版逐组测</span><span class="time-rail" aria-hidden="true"><i style="width:100.000%"></i></span><span class="time-value">1083.10 秒</span><span class="time-factor">基准</span></div>
+            <div class="timing-row timing-all"><span>新版全测</span><span class="time-rail" aria-hidden="true"><i style="width:30.487%"></i></span><span class="time-value">330.20 秒</span><span class="time-factor">3.28 倍</span></div>
+            <div class="timing-row timing-fast"><span>新版快筛</span><span class="time-rail" aria-hidden="true"><i style="width:7.341%"></i></span><span class="time-value">79.51 秒</span><span class="time-factor">13.62 倍</span></div>
+          </div>
+          <div class="timing-task">
+            <h4>电芯入槽</h4>
+            <div class="timing-row timing-prior"><span>旧版逐组测</span><span class="time-rail" aria-hidden="true"><i style="width:100.000%"></i></span><span class="time-value">419.39 秒</span><span class="time-factor">基准</span></div>
+            <div class="timing-row timing-all"><span>新版全测</span><span class="time-rail" aria-hidden="true"><i style="width:37.440%"></i></span><span class="time-value">157.02 秒</span><span class="time-factor">2.67 倍</span></div>
+            <div class="timing-row timing-fast"><span>新版快筛</span><span class="time-rail" aria-hidden="true"><i style="width:7.625%"></i></span><span class="time-value">31.98 秒</span><span class="time-factor">13.11 倍</span></div>
+          </div>
+          <div class="timing-reading">
+            <p><strong>日常找方案</strong>　先局部快筛，从 58 档中挑 4 档完整测试，再用独立的原计算路径从头复核胜出者。</p>
+            <p><strong>需要逐档证据</strong>　用 <code>tune</code> 的 <code>verify</code> 模式。把 58 档都完整测一遍，再独立复核最佳方案。</p>
+          </div>
+          <p class="timing-scope">仅计离线调参等待，不含模型思考、部署或真机动作。</p>
+        </figure>
+      </div>
+      <p class="tuning-caution"><strong>快筛可能漏选。</strong> 这批叠布和电芯试验都选中了与全测相同的方案。另测电芯 9 档时，快筛错过最佳档，9 个正常场景合计多用 0.6 模拟秒。快筛不能保证全局最优。</p>
+      <details class="tool-index auto-details" id="tune-method">
+        <summary>哪些任务能快查，计时包括什么？</summary>
+        <p>本轮局部快查支持叠布 1.3.12 特定版本的推送、电芯 2.0.2 rel13 的入槽和右侧松手。上图只比较前两项。叠布实验采用固定场景和扩大拖布补救范围的版本，和<a href="#offline-checks">七项技能复测中的整套叠布任务</a>分开统计。电芯卡滞时必须正确识别未落座，不能记作成功插入。</p>
+        <p>旧版每组都跑完整测试和独立复核。新版先对 20 组做局部检查，汇总后完整筛选 4 档，含原倍率。叠布选中 0.51，电芯选中 0.97。这里的倍率是仿真试验参数，不能直接套到设备上。</p>
+        <p>旧版和新版快筛统计启动到退出的时间，包括首次准备、复核和写本地报告。新版 58 档全测记录框架内部总时间。旧版叠布第 18 组首次复核不一致，该轮被拒，额外 43.79 秒单列。数据来自 2026 年 12 月 31 日开发机实验，其他负载和场景可能不同。</p>
+      </details>
+      <details class="tool-index auto-details" id="dev-tools" open>
+        <summary>日常调参，怎么跟 AI 说？</summary>
+        <article class="mini-command">
+          <h3>把这段发给项目里的 AI</h3>
+          <div class="snippet"><p>按已经确定的目标和验收标准，先用 experience 找已复核的参考，需要时导出到新目录。支持局部快查的动作，用 tune 自动挑候选。通用技能用 iterate --auto 针对失败试参数，对照完整记录标出重复动作。有旧版要同时模拟时，用 pipeline 隔离验证新版。
+结果相近或需要逐档证据时改用全测。最后把选中的方案从头独立完整复核。保留原验收标准和保护设置，报告失败和未验证项。这轮只在开发机上做，不连接、不部署、不操作真机。</p></div>
+        </article>
+        <p>需要导出参考时，<code>experience --similar pick</code> 可查找抓取案例。用 <code>experience --export &lt;来源摘要&gt; --dest &lt;新目录&gt;</code> 提取副本，不会覆盖原技能、注册或运行。只有技能、模拟档案、运行库、种子和验证模式等条件匹配时，历史参数才影响候选排序。</p>
+        <p>重复动作识别只对同批记录完整的通用分步技能做诊断。早期几拍相同不能证明全程相同。可并行时，<code>pipeline</code> 保留旧版副本，只将仍有效的最新验证结果存为本地草稿。并发数为 1 时顺序执行。</p>
+        <p>准备交付时，用 <code>autodev</code> 核对模拟终态、解压草稿并增加新样本。用 <code>autopsy</code> 复查录包，把轮间摆料与运行中人工帮助分开记。初态完整的通用分步技能可做离线故障复测，实机录包格式仅用构造数据检查过。</p>
+        <p>以上为迭代分支用法，先核对实际安装的工具。<a href="#prompts">定制协作提示词</a>　<a href="#reset">现场复位原则</a>　<a href="#release-try">0.3.0 固定版复测</a></p>
+      </details>
+      <div class="priority-intro" id="priorities">
+        <h3>各项能力验证到哪一步了？</h3>
+        <p class="dek">P0 先确认核心动作是否达标、失败能否重现。P1 减少重复判断。P2 让不同设备的实验安排更顺畅。各台实机的能力要看本机版本和验证记录。</p>
+      </div>
       <dl class="update-list">
         <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>自动验收<span class="priority">P0</span></dt><dd>把“做好了”变成可以检查的条件。分拣时要看物体是否真的被夹起、释放，最后是否在指定槽位。</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#i-replay"/></svg>失败复现<span class="priority">P0</span></dt><dd>从录包提取初始场景，在仿真中重跑，比较失败信号。桌面抓取已重现夹空。缺少初态就标出缺口，不用动作回放代替复现。</dd></div>
@@ -585,22 +650,6 @@
         <div><dt><svg aria-hidden="true"><use href="#i-book"/></svg>历史经验复用<span class="priority">P1</span></dt><dd>历史经验可帮助 AI 决定先试哪个方案。换物体、版本或工位仍要复测，旧记录只作参考。</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#i-flow"/></svg>多机实验调度<span class="priority">P2</span></dt><dd>开发机能按不同的仿真档案并行复测，合并重复问题。真机仍按台分别锁定、预检和验收，尚未验证无人多机运行。</dd></div>
       </dl>
-      <details class="tool-index auto-details" id="dev-tools">
-        <summary>新版开发工具怎么配合？</summary>
-        <p>以下工具可由 AI 在支持的开发分支中调用。先核对本地环境，日常协作不需要记命令。</p>
-        <ul class="dev-tools-list">
-          <li><code>experience</code><span>检索已验证的经验。只有技能、仿真档案、运行库、种子等条件匹配时，历史参数才会影响候选排序。</span></li>
-          <li><code>tune</code><span>先快速比较局部改动，例如特定版本的叠布推送、电芯入槽和右侧松手。选中的方案要从头完整复核。</span></li>
-          <li><code>autodev</code><span>测试原版，尝试允许的参数修正，核对模拟终态。通过后解压草稿，重跑原场景并加入新样本。</span></li>
-          <li><code>autopsy</code><span>分别记录轮间摆料与运行中人工帮助。通用分步技能有完整初态时，可指定可信的本地技能离线复测一次。实机录包格式只用构造数据做过检查。</span></li>
-          <li><code>pipeline</code><span>让旧版的模拟运行和新版验证并行，分别记录版本和结果。运行固定版本需要单独发起，不自动上机。</span></li>
-        </ul>
-        <article class="mini-command">
-          <h3>可把这句直接发给 AI</h3>
-          <div class="snippet"><p>在开发机上核对已锁定的仿真档案，运行 autodev 复测本次技能。先处理 summary.json 里的 agent_actions，保留失败和证据不足的用例。只有确实需要人工判断的 human_requests 才合并问我。给我看 summary.md，不上真机。</p></div>
-        </article>
-        <p>示例里的工具属于迭代分支。<a href="#release-try">0.3.0 固定版本的复测步骤</a>单独保留，命令以实际安装版本为准。</p>
-      </details>
     </section>
 
     <section id="offline-checks" class="band" aria-labelledby="checks-heading">
@@ -633,15 +682,7 @@
             <div class="snippet"><p>请用同一份代码，按我已指定的仿真档案做离线对照。支持时用 autodev 的 --also-profile，给各档案分配独立会话，共享并行预算，保持原目标锁。每个档案分别验收，合并相同的问题，一次汇报哪些通过、哪些失败、哪些缺证据。不要连接真机。</p></div>
           </article>
         </details>
-        <details class="tool-index auto-details" id="tune-results">
-          <summary>改一次参数，要等多久才能看到结果？</summary>
-          <p>另一组开发机实验比较了 20 组预设参数，共 58 个不同倍率。下面是整批仿真和独立复核用时，不包含 AI 写代码、部署和真实动作。</p>
-          <ul class="dev-tools-list">
-            <li><strong>叠布推送</strong><span>旧版逐组全测用时 1,083.10 秒。先做局部筛选、再完整验证 4 个候选，用时 79.51 秒。新版逐档完整验证用时 330.20 秒。</span></li>
-            <li><strong>电芯入槽</strong><span>旧版逐组全测用时 419.39 秒。先筛后验用时 31.98 秒。新版逐档完整验证用时 157.02 秒。</span></li>
-          </ul>
-          <p>本组快筛与全测选出的倍率相同。另一次电芯试验快筛漏掉了最优值，需要逐项证据时仍要全测。旧版叠布曾有一轮复核不一致被拒，额外 43.79 秒单列。这里使用特定版本的局部调参实验，与上表的整套叠布技能不同。</p>
-        </details>
+        <p class="prompt-foot"><a href="#tune-results">查看 20 组离线调参的快筛与全测耗时</a></p>
       </div>
     </section>
   </div>
@@ -1343,7 +1384,7 @@ uv run --frozen python scripts/verify_shared_skills.py --machine sim6 --out outp
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
-  <a class="offline" download href="downloads/robot-harness-guide.zip?v=collab2">下载指南 ZIP</a>
+  <a class="offline" download href="downloads/robot-harness-guide.zip?v=iteration1">下载指南 ZIP</a>
   <a href="https://www.sudo.ai/zh">sudo robotics 官网</a>
   <a href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer" title="Robot Harness 工具源码 · 需项目权限">GitLab 项目仓库</a>
   <a href="https://git.sudoai.cc/guiliangz/robot-harness-guide" rel="noreferrer" title="介绍网页源码 · 需 GitLab 项目权限">指南源码</a>
