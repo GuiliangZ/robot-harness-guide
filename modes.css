@@ -1,0 +1,109 @@
+/* Two modes, shared tabletop. Keep the animation usable in the offline guide. */
+#modes {
+  padding-block: clamp(2.5rem, 4.6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+.mode-layout {
+  margin-top: 1.9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5.4fr);
+  gap: clamp(1.6rem, 4.8vw, 4rem);
+  align-items: center;
+}
+.mode-choice, .mode-choice [role=group] {display: grid; gap: .85rem}
+.mode-choice [data-mode] {
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  color: var(--muted);
+  line-height: 1.65;
+  border-radius: .85rem;
+  border: 1px solid var(--rule);
+  font-size: .965rem;
+  text-wrap: pretty;
+}
+.mode-choice [data-mode] svg {width: 2.25rem; height: 2.25rem; margin-top: .08rem; stroke-width: 2.5}
+.mode-choice [data-mode] strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .64rem;
+  color: var(--ink);
+  margin-bottom: .26rem;
+  font-size: 1.16rem;
+}
+.mode-choice small {color: var(--muted); font: 600 .81rem/1.55 Arial, sans-serif}
+.mode-choice [data-mode]:hover {border-color: #83bdeb}
+.mode-choice button[aria-pressed=true] {border-color: #198bd6; background: #eff8ff; box-shadow: 0 0 0 .5px #198bd6}
+.mode-choice button[aria-pressed=true] :is(svg, small) {color: var(--accent-text)}
+.mode-sample {padding: .36rem .1rem 0}
+.mode-sample > div, .mode-head, .mode-playback, .mode-sample button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.mode-sample button {color: var(--accent-text); font-size: .9rem; font-weight: 600; min-height: 2.6rem; gap: .45rem}
+.mode-sample button.copied {color: #116c54}
+#mode-say {font-size: .94rem; line-height: 1.82; color: #34455e; user-select: text; text-wrap: pretty}
+#mode-player {
+  overflow: hidden;
+  border-radius: 1.05rem;
+  border: 1px solid #d2dee9;
+  background: #fff;
+  box-shadow: 0 7px 24px #1237680b;
+}
+.mode-head {padding: .92rem 1.38rem; font-variant-numeric: tabular-nums}
+.mode-head strong {font-size: 1.08rem}
+#mode-step {font-size: .89rem; color: var(--accent-text); font-weight: 600; text-align: right}
+#mode-scene {width: 100%; height: auto; display: block; fill: none; stroke: none}
+.mt-route {fill: none; stroke-width: 2.8; stroke-dasharray: 4 8; opacity: .8}
+.mode-playback {padding: .5rem .85rem 0; color: var(--ink)}
+.mode-playback button {border-radius: 50%; display: grid; place-items: center; flex: 0 0 2.75rem; height: 2.75rem}
+.mode-playback button:hover {background: #ebf5fc; color: var(--accent-text)}
+#mode-play-icon {fill: currentColor; stroke: none}
+#mode-progress {
+  flex: 1;
+  height: 2.3rem;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent-text);
+}
+#mode-legend {padding: .35rem 1.45rem 1rem; color: var(--muted); line-height: 1.7; font-size: .92rem; text-wrap: pretty}
+.mode-note {margin: 1.55rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.72; text-wrap: pretty}
+.mode-note a {color: var(--accent-text); font-weight: 600; white-space: nowrap; display: inline-block}
+.mode-note a:hover {text-decoration: underline}
+@media (max-width: 60rem) {
+  .mode-layout {gap: 1.2rem; grid-template-columns: 1fr 1.1fr}
+  .mode-choice [data-mode] {padding: .84rem .95rem; gap: .7rem; font-size: .92rem}
+  .mode-choice [data-mode] svg {width: 1.8rem; height: 1.8rem}
+  .mode-choice [data-mode] strong {font-size: 1.04rem}
+  #mode-say {font-size: .9rem}
+}
+@media (max-width: 48rem) {
+  .mode-layout {grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem}
+  .mode-choice {display: contents}
+  .mode-choice [role=group] {grid-template-columns: 1fr 1fr; gap: .64rem}
+  .mode-choice [data-mode] {padding: .75rem .82rem; font-size: .865rem; line-height: 1.57}
+  .mode-choice [data-mode] svg {display: none}
+  .mode-choice [data-mode] strong {display: block; margin-bottom: .4rem; font-size: 1rem}
+  .mode-choice small {display: block; font-size: .78rem; line-height: 1.4}
+  .mode-sample {order: 1; padding-top: 0}
+  .mode-head {padding: .65rem 1rem}
+  .mode-head strong {font-size: .96rem}
+  #mode-step {font-size: .8rem}
+  #mode-legend {padding: .12rem 1rem .8rem; font-size: .87rem}
+  .mode-playback {padding: .15rem .36rem 0; gap: .35rem}
+  .mode-note {margin-top: 1.2rem; font-size: .83rem}
+  #modes h2 {font-size: clamp(1.22rem, 5.8vw, 1.85rem)}
+}
+@media print {
+  .mode-playback, .mode-sample button {display: none}
+  #modes {break-inside: avoid; padding-block: 1rem}
+  .mode-layout {grid-template-columns: 1fr 1fr}
+  .mode-choice {display: grid}
+  .mode-choice [role=group] {grid-template-columns: 1fr}
+}

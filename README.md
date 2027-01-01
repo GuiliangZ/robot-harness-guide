@@ -1,11 +1,12 @@
 # Robot Harness · 技能开发与 AI 协作指南
 
-[打开指南](https://guiliangz.github.io/robot-harness-guide/) · [复制 AI 协作提示词](https://guiliangz.github.io/robot-harness-guide/#prompts) · [0.3.0 新能力](https://guiliangz.github.io/robot-harness-guide/#release) · [下载离线指南](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
+[打开指南](https://guiliangz.github.io/robot-harness-guide/) · [两种模式动画](https://guiliangz.github.io/robot-harness-guide/#modes) · [复制 AI 协作提示词](https://guiliangz.github.io/robot-harness-guide/#prompts) · [0.3.0 新能力](https://guiliangz.github.io/robot-harness-guide/#release) · [下载离线指南](https://guiliangz.github.io/robot-harness-guide/downloads/robot-harness-guide.zip)
 
 这份中文指南面向开发双臂机器人技能、复现实验和核对结果的同事。
 
 | 从哪里开始 | 可以做什么 |
 |---|---|
+| [只做一次，还是以后常用？](https://guiliangz.github.io/robot-harness-guide/#modes) | 切换 Task Mode 和 Skill Mode，看分拣动画，复制相应的说法 |
 | [零食与饮料分拣案例](https://guiliangz.github.io/robot-harness-guide/snack-sorting.html) | 阅读完整的开发日程、工时预估和人员分工，或[下载原始 Markdown](downloads/snack-sorting.md) |
 | [AI 协作模板](https://guiliangz.github.io/robot-harness-guide/#prompts) | 复制通用提示词，或选择叠布、电芯入槽、分拣示例，填入任务和合格标准，下载为 TXT |
 | [现场交接](https://guiliangz.github.io/robot-harness-guide/#reset) | 复制重摆物料的协助请求和回复，查看 AI 收到回复后要核实哪些条件 |
@@ -43,6 +44,8 @@
 
 ## 版本和数据范围
 
+2027 年 1 月 1 日新增两种模式的对照。一次性任务用[主分支的 `task`](https://git.sudoai.cc/guiliangz/robot-harness/-/blob/main/tools/task-mode.md)，要先提供桌面场景或使用内置示例。[同事安装包](https://git.sudoai.cc/guiliangz/robot-harness/-/blob/codex/harness-release/release/README.md)需要 GitLab 项目权限。双件分拣在一次离线验证中连续发出了 1,127 条指令，共 22.54 模拟秒。另一段动画演示同一个分拣技能在三种场景中分别测试。图中位置经过投影，时间加速。网页和指南压缩包只供阅读和回放，未接入真机。本次同步保留了旧版示例和它们的固定源码链接。
+
 AI 协作页汇总 2026 年 12 月 31 日的迭代分支记录。桌面抓取、移动抓取和分拣三份草稿解包后共通过 32 个用例。追罐扩测暴露失败，双臂和插接缺独立终态证据，叠布仍待排查。七项测试均为离线验证。另做了[三种仿真档案的对照](https://guiliangz.github.io/robot-harness-guide/#profile-results)，两项技能解包后 72 / 72 通过。工具 `autodev`、`autopsy`、`tune`、`experience`、`pipeline` 以实际安装版本为准。
 
 
@@ -57,6 +60,7 @@ AI 协作页汇总 2026 年 12 月 31 日的迭代分支记录。桌面抓取、
 - `index.html` 保存正文、内联图解、实验汇总和复测命令。
 - `snack-sorting.html` 与 `snack-sorting.css` 是分拣案例的阅读页和样式。`downloads/snack-sorting.md` 保留回答原文，案例仅提供排期预估。
 - `style.css` 提供桌面、移动和打印版式。
+- `modes.css` 和 `modes.js` 控制模式切换、提示词和动画。回放数据仅保留缩放后的绘图坐标和阶段。
 - `guide.js` 处理页签、目录、键盘、模板编辑、剪贴板和 TXT 下载。
 - `assets/` 保存品牌素材和原站机器人示意图。
 - `downloads/robot-harness-guide.zip` 只收录公开指南文件，不含技能源码、设备配置、原始录包或现场资料。
@@ -65,7 +69,7 @@ AI 协作页汇总 2026 年 12 月 31 日的迭代分支记录。桌面抓取、
 
 ```sh
 mkdir -p downloads
-git archive --format=zip --prefix=robot-harness-guide/ --output=downloads/robot-harness-guide.zip HEAD -- index.html style.css guide.js snack-sorting.html snack-sorting.css downloads/snack-sorting.md assets README.md .nojekyll
+git archive --format=zip --prefix=robot-harness-guide/ --output=downloads/robot-harness-guide.zip HEAD -- index.html style.css guide.js modes.css modes.js snack-sorting.html snack-sorting.css downloads/snack-sorting.md assets README.md .nojekyll
 ```
 
 ## 图片与品牌来源

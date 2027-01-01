@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Robot Harness · 技能开发与 AI 协作指南</title>
-  <meta name="description" content="复制适用于 Codex 和 Claude Code 的机器人技能研发提示词，了解 AI 如何自主调试、核对结果，以及何时请现场人员协助恢复物料。">
+  <meta name="description" content="看两段分拣动画，学会让 AI 一次搬完眼前的东西，或把动作做成能反复用的技能。可复制两种模式的提示词。任务模式目前只做离线仿真。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/">
   <meta property="og:title" content="Robot Harness · 技能开发与 AI 协作指南">
-  <meta property="og:description" content="复制适用于 Codex 和 Claude Code 的机器人技能研发提示词，了解 AI 如何自主调试、核对结果，以及何时请现场人员协助恢复物料。">
+  <meta property="og:description" content="只做这一次，还是以后常用？看两种模式的离线分拣动画，复制适合你的 AI 提示词。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guiliangz.github.io/robot-harness-guide/">
   <meta property="og:image" content="https://guiliangz.github.io/robot-harness-guide/assets/sudo-mobile.png">
@@ -16,8 +16,10 @@
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=iteration1">
+  <link rel="stylesheet" href="modes.css?v=1">
+  <script src="modes.js?v=1" defer></script>
   <script src="guide.js?v=iteration1" defer></script>
-  <noscript><style>.prompt-editor,.prompt-bottom,[data-copy-target]{display:none!important}.prompt-workspace{display:block!important}.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select,.version-tabs{display:none}.profiles{display:block}.profile-data article[hidden],.version-panel[hidden]{display:block}.reuse-menu,.bench-steps,.sim-select,.decision-inputs{display:none!important}.reuse-panels article[hidden]{display:block}.reuse{display:block!important}.reuse-panels article+article{margin-top:1.5rem}#nav{display:none}</style></noscript>
+  <noscript><style>.mode-playback,.prompt-editor,.prompt-bottom,[data-copy-target]{display:none!important}.prompt-workspace{display:block!important}.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select,.version-tabs{display:none}.profiles{display:block}.profile-data article[hidden],.version-panel[hidden]{display:block}.reuse-menu,.bench-steps,.sim-select,.decision-inputs{display:none!important}.reuse-panels article[hidden]{display:block}.reuse{display:block!important}.reuse-panels article+article{margin-top:1.5rem}#nav{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -55,13 +57,13 @@
       <button type="button" role="tab" id="tab-v3" aria-selected="false" aria-controls="panel-v3" data-version-tab="v3">v3 蓝图</button>
     </div>
     <nav id="nav" aria-label="页面导航">
-      <a href="#what" data-nav-for="v2">工作流程</a><a href="#how" data-nav-for="v2">原理</a><a href="#start" data-nav-for="v2">上手</a><a href="#limits" data-nav-for="v2">边界</a><a href="#faq" data-nav-for="v2">问答</a>
+      <a href="#modes" data-nav-for="v2">两种模式</a><a href="#how" data-nav-for="v2">原理</a><a href="#start" data-nav-for="v2">上手</a><a href="#limits" data-nav-for="v2">边界</a><a href="#faq" data-nav-for="v2">问答</a>
       <a href="#prompts" data-nav-for="prompts" hidden>提示词模板</a><a href="#reset" data-nav-for="prompts" hidden>现场复位</a><a href="#updates" data-nav-for="prompts" hidden>本次更新</a><a href="#offline-checks" data-nav-for="prompts" hidden>验证结果</a>
       <a href="#release" data-nav-for="release" hidden>桌高实验</a><a href="#release-skills" data-nav-for="release" hidden>能力清单</a><a href="#release-checks" data-nav-for="release" hidden>验收结果</a><a href="#release-try" data-nav-for="release" hidden>本地复测</a>
       <a href="#v3-what" data-nav-for="v3" hidden>概览</a><a href="#v3-how" data-nav-for="v3" hidden>原理</a><a href="#v3-diff" data-nav-for="v3" hidden>版本对照</a><a href="#v3-demo" data-nav-for="v3" hidden>示例</a><a href="#v3-limits" data-nav-for="v3" hidden>问答</a>
     </nav>
     <div class="bar-tools">
-      <a class="gitlab" aria-label="在 GitLab 打开 Robot Harness 项目仓库（需项目权限）" title="Robot Harness 项目仓库 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab<span> 项目</span></span></a>
+      <a class="gitlab" aria-label="在 GitLab 打开 Robot Harness 项目仓库（需项目权限）" title="Robot Harness 项目仓库 · 需 GitLab 项目权限" href="https://git.sudoai.cc/guiliangz/robot-harness/-/tree/main" rel="noreferrer"><svg aria-hidden="true"><use href="#i-gitlab"/></svg><span>GitLab<span> 项目</span></span></a>
       <button type="button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -72,13 +74,13 @@
     <div class="intro">
       <div class="eyebrow"><span></span> 双臂机器人技能开发指南</div>
       <h1 id="title">Robot Harness</h1>
-      <p class="lead">你定验收标准，AI 负责研发和复测</p>
-      <p class="summary">说清目标和合格标准，AI 先找已验证的做法，再针对失败试参数，少做重复试验。最后从头独立复核，分清哪些能交付、哪些还需现场验证。</p>
+      <p class="lead">说清楚要做什么，AI 来安排动作</p>
+      <p class="summary">眼前这一次，先把整套动作排好，再连着做。想让机器人以后也会做，就换几种摆法多测几轮。</p>
       <div class="actions">
-        <a class="btn primary" href="#prompts"><svg aria-hidden="true"><use href="#i-chat"/></svg>AI 协作模板</a>
-        <a class="btn" href="#updates"><svg aria-hidden="true"><use href="#i-stack"/></svg>本次更新</a>
+        <a class="btn primary" href="#modes"><svg aria-hidden="true"><use href="#i-flow"/></svg>看动画选模式</a>
+        <a class="btn" href="#prompts"><svg aria-hidden="true"><use href="#i-chat"/></svg>AI 协作模板</a>
       </div>
-      <p class="extension-link">开发案例 · <a href="snack-sorting.html">零食与饮料分拣，从需求到验收</a></p>
+      <p class="extension-link"><a href="snack-sorting.html">零食与饮料分拣案例</a> · <a href="#updates">研发工具更新</a></p>
     </div>
     <figure class="hero-art">
       <div class="robot-figure">
@@ -101,9 +103,119 @@
     </figure>
   </section>
 
+  <section id="modes" aria-labelledby="modes-heading">
+    <div class="wrap">
+      <div class="eyebrow"><span></span> 两种模式 · 离线演示</div>
+      <h2 id="modes-heading">只做这一次，还是以后常用？</h2>
+      <div class="mode-layout">
+        <div class="mode-choice">
+          <div role="group" aria-label="切换模式并观看动画">
+            <button type="button" data-mode="task" aria-pressed="true" aria-controls="mode-player mode-say">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36h24a6 6 0 0 0 0-12H16a6 6 0 0 1 0-12h10"/><circle cx="8" cy="36" r="3"/><circle cx="35" cy="12" r="8"/><path d="m31 12 3 3 5-6"/></svg>
+              <span><strong>只做这一次 <small lang="en">Task Mode</small></strong>先排好整套动作，预演一遍。开始后连着做，不用等 AI 回复。</span>
+            </button>
+            <button type="button" data-mode="skill" aria-pressed="false" aria-controls="mode-player mode-say">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 14 24 24 4 14Zm-20 20 20 10 20-10M4 34l20 10 20-10"/><path d="m19 13 4 3 6-6"/></svg>
+              <span><strong>以后反复用 <small lang="en">Skill Mode</small></strong>换摆法、加干扰，失败就改好再测。通过后留下技能草稿。</span>
+            </button>
+          </div>
+          <div class="mode-sample">
+            <div><strong>跟 AI 这样说</strong><button type="button" data-copy-target="mode-say"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制这句</span></button></div>
+            <p id="mode-say">用 Task Mode 跑双件分拣示例。白的放左边，黄的放右边。先预演，再连着搬完。只做仿真，不上真机。</p>
+          </div>
+        </div>
+        <figure id="mode-player">
+          <div class="mode-head"><strong id="mode-title">连续搬两件</strong><span id="mode-step">整条路线已备好</span></div>
+          <svg id="mode-scene" viewBox="0 0 660 360" role="img" aria-labelledby="mode-description">
+            <title id="mode-description">桌面分拣动画。夹爪依次把白色和黄色物体移到对应位置。</title>
+            <defs>
+              <linearGradient id="mt-sky" x2="0" y2="1">
+                <stop stop-color="#dceaf5"/><stop offset="1" stop-color="#f4f9fd"/>
+              </linearGradient>
+              <linearGradient id="mt-table" x2=".2" y2="1">
+                <stop stop-color="#fbfdff"/><stop offset="1" stop-color="#e3edf6"/>
+              </linearGradient>
+              <linearGradient id="mt-shell" x1=".04" y1=".15" x2=".42" y2="1">
+                <stop stop-color="#fff"/><stop offset=".48" stop-color="#edf3f8"/><stop offset="1" stop-color="#b1c4d5"/>
+              </linearGradient>
+              <linearGradient id="mt-metal" x2="1" y2="0">
+                <stop stop-color="#18283e"/><stop offset=".45" stop-color="#4f6580"/><stop offset="1" stop-color="#172941"/>
+              </linearGradient>
+              <pattern id="mt-grid" width="44" height="32" patternUnits="userSpaceOnUse"><path d="M44 0H0v32" stroke="#a0bcd3" opacity=".32" stroke-width="1.3" fill="none"/></pattern>
+              <g id="mt-puck">
+                <ellipse cy="4" rx="20" ry="13" fill="currentColor"/>
+                <path d="M-20-7V4Q-18 15 0 16T20 4V-7Z" fill="currentColor"/>
+                <ellipse cy="-7" rx="20" ry="13" fill="var(--puck)" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m-8-7 5 3L8-11" opacity=".48" stroke="currentColor" stroke-width="3" fill="none"/>
+              </g>
+              <g id="mt-joint">
+                <circle r="34" fill="#a4b8ca"/><circle r="32" fill="url(#mt-shell)"/>
+                <circle r="24" fill="url(#mt-metal)"/><circle r="16" fill="#0e2038"/>
+                <circle r="10" fill="#263f58"/><circle r="6" fill="#6dd5f9"/>
+                <path d="M-12-22a25 25 0 0 1 23 0" stroke="#c8f5ff" stroke-width="2.4" fill="none"/>
+              </g>
+              <g id="mt-target">
+                <ellipse cy="7" rx="70" ry="44" fill="#829db6" opacity=".17"/>
+                <ellipse cy="3" rx="67" ry="43" fill="currentColor" opacity=".5"/>
+                <ellipse rx="67" ry="43" fill="#fff" stroke="currentColor" stroke-width="2"/>
+                <ellipse rx="57" ry="35" fill="var(--well)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <path d="M-10 0h20M0-6V6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              </g>
+            </defs>
+            <rect width="660" height="360" fill="url(#mt-sky)"/>
+            <path d="M72 98Q75 83 92 83H568Q585 83 588 98L678 360H-18Z" fill="#bbcfdf"/>
+            <path d="M75 99Q78 87 94 87H566Q582 87 585 99L673 360H-13Z" fill="url(#mt-table)"/>
+            <path d="M75 99H585L673 360H-13Z" fill="url(#mt-grid)"/>
+            <path d="M20 327 83 113 577 113 640 327Z" fill="none" stroke="#aac3d7" stroke-dasharray="6 7" stroke-width="1.4"/>
+            <g id="mt-zone0" transform="translate(124 201)" style="color:#3181c2;--well:#e4f3ff"><use href="#mt-target"/></g>
+            <g id="mt-zone1" transform="translate(536 201)" style="color:#cf8215;--well:#fff0c7"><use href="#mt-target"/></g>
+            <path id="mt-path0" d="M330 303Q218 314 124 201" class="mt-route" stroke="#3582be"/>
+            <path id="mt-path1" d="M244 265Q400 320 536 201" class="mt-route" stroke="#c78622"/>
+            <ellipse id="mt-drop0" cx="330" cy="309" rx="22" ry="14" opacity=".17" fill="#17334a"/>
+            <ellipse id="mt-drop1" cx="244" cy="271" rx="22" ry="14" opacity=".17" fill="#17334a"/>
+            <g id="mt-piece0" transform="translate(330 303)" style="color:#4883ba;--puck:#fff"><use href="#mt-puck"/></g>
+            <g id="mt-piece1" transform="translate(244 265)" style="color:#d4860c;--puck:#ffcc4d"><use href="#mt-puck"/></g>
+            <ellipse id="mt-shadow" cx="330" cy="210" rx="59" ry="20" opacity=".11" fill="#132f4a"/>
+            <g id="mt-arm" fill="none" stroke-linecap="round">
+              <path id="mt-arm-shadow" transform="translate(4 8)" stroke="#567ba2" opacity=".18" stroke-width="55"/>
+              <path id="mt-upper" stroke="#a6b8cc" stroke-width="56"/>
+              <path id="mt-upper-shell" stroke="url(#mt-shell)" stroke-width="53"/>
+              <path id="mt-lower" stroke="#91abc2" stroke-width="49"/>
+              <path id="mt-lower-shell" stroke="url(#mt-shell)" stroke-width="46"/>
+              <path id="mt-detail" stroke="#bacbdc" stroke-width="4"/>
+              <use id="mt-elbow" href="#mt-joint"/>
+            </g>
+            <g id="mt-claw" transform="translate(330 72)">
+              <rect x="-20" y="-83" width="40" height="41" rx="7" fill="url(#mt-metal)"/>
+              <path d="M-19-64H19M-19-57H19" stroke="#8696a8" stroke-width="2"/>
+              <g fill="#253b55" stroke="#0f2038" stroke-width="1.2">
+                <path id="mt-a" transform="translate(-36 0)" d="M-8-35H6L0-14V6H-10L-12-16Z"/>
+                <path id="mt-b" transform="translate(36 0)" d="M8-35H-6L0-14V6H10L12-16Z"/>
+              </g>
+              <rect x="-51" y="-49" width="102" height="21" rx="6" fill="#394f69"/>
+              <rect x="-48" y="-56" width="96" height="23" rx="7" fill="url(#mt-shell)" stroke="#96acbf"/>
+              <rect x="-13" y="-47" width="26" height="6" rx="3" fill="#0c2b47"/>
+              <rect x="-9" y="-46" width="18" height="3" rx="1.5" fill="#39c2ff" id="mt-light"/>
+              <use href="#mt-joint" transform="translate(0 -87) scale(.71)"/>
+            </g>
+          </svg>
+          <div class="mode-playback">
+            <button type="button" id="mode-play" aria-label="播放动画">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path id="mode-play-icon" d="m7 4 13 8-13 8Z"/></svg>
+            </button>
+            <input type="range" id="mode-progress" min="0" max="1000" value="0" aria-label="拖动查看演示过程">
+            <button type="button" id="mode-replay" aria-label="从头重播" title="从头重播"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+          </div>
+          <figcaption id="mode-legend">这次模拟连搬两件用了 22.54 秒。每秒检查 50 次，后台另跑的仿真不打断动作。</figcaption>
+        </figure>
+      </div>
+      <p class="mode-note">动画按仿真记录加速播放。任务模式只在电脑上模拟桌面抓放，需提供物体和位置。目标偏移过大就停，未接真机。 <a href="https://git.sudoai.cc/guiliangz/robot-harness/-/blob/codex/harness-release/release/README.md" rel="noreferrer">同事下载与安装 ↗</a></p>
+    </div>
+  </section>
+
   <section id="what" class="workflow band">
     <div class="wrap">
-      <div class="section-heading"><h2>从任务描述到跨机复用</h2><span class="hint">选择一步查看工作内容</span></div>
+      <div class="section-heading"><h2>技能模式怎么从开发走到复用？</h2><span class="hint">选择一步查看工作内容</span></div>
       <div class="flow" role="group" aria-label="机器人新技能落地五步流程">
         <button type="button" aria-controls="flow-output" aria-pressed="true" data-flow="0"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>明确任务</span></button>
         <button type="button" aria-controls="flow-output" aria-pressed="false" data-flow="1"><svg aria-hidden="true"><use href="#i-book"/></svg><span>离线仿真</span></button>
@@ -468,7 +580,7 @@
       <details><summary>用对话框能完成哪些工作？</summary><p>使用 <a href="#prompts">AI 协作模板</a> 交代目标和合格标准。AI 先跑仿真、查录包、修正并复测。目标不清、实物需要重摆或证据确实不足时再找人。真机仍按现场授权和安全规程执行。</p></details>
       <details><summary>换同系列机器能直接跑吗？</summary><p>先核对本机传感器、夹具、工作面和任务要求。启用工位约束的技能会检查记录的版本、有效期和测量范围。仿真测量表无法用于实机。</p></details>
       <details><summary>运行结束，为什么还不能算自主成功？</summary><p>例如夹爪可能抓空，也可能由人扶正了物体。启用验收的技能要分别核对实物判据、人工协助和停稳证据。旧记录缺少这些信息时会标出证据不足。<a href="#release-verdict">试着判一轮 →</a></p></details>
-      <details><summary>每一步都要调用大模型吗？</summary><p>技能开发阶段可以使用 AI。执行时由机器上的策略代码和视觉模型处理传感器反馈，无需每一步都等待大模型回答。</p></details>
+      <details><summary>每一步都要调用大模型吗？</summary><p>不用。<a href="#modes">任务模式</a>会先排好整套动作，预演通过才开始模拟。中途由本地程序检查位置和抓取情况，异常就停。技能模式也可以靠本地程序处理反馈。</p></details>
       <details><summary>必须手拖示教吗？</summary><p>手拖示教是可选步骤。对复杂绕障或轨迹要求很高的动作，可以按机器手册和现场授权采集示范，再离线验证。</p></details>
       <details><summary>robot-doctor 和 talk2dag 各自负责什么？</summary><p><code>robot-doctor</code> 提供就绪与健康信息，<code>talk2dag</code> 负责页面流程。0.3.0 支持固定技能模板和参数限制。导出后仍需在页面后端接入校验，才能按现场流程使用。</p></details>
     </div>
@@ -478,8 +590,8 @@
   <div id="panel-prompts" class="version-panel" role="tabpanel" aria-labelledby="tab-prompts" hidden>
     <section id="prompts" class="wrap collab-chapter" aria-labelledby="prompt-heading">
       <div class="eyebrow"><span></span> AI 协作 · Codex / Claude Code</div>
-      <h2 id="prompt-heading">怎么把任务交给 AI？</h2>
-      <p class="dek">已有任务，直接复制通用提示词。新任务，选个例子，改好目标和合格标准，发给项目里的 AI。<a href="snack-sorting.html">查看零食与饮料分拣案例</a></p>
+      <h2 id="prompt-heading">怎么让 AI 开发可复用技能？</h2>
+      <p class="dek">只做这一次？用 <a href="#modes">任务模式短句</a>。要长期复用，选个例子，填好目标和合格标准。<a href="snack-sorting.html">查看零食与饮料分拣案例</a></p>
       <div class="prompt-workspace">
         <div class="prompt-editor">
           <div class="editor-top">
@@ -579,7 +691,7 @@
     <section id="updates" class="wrap collab-chapter" aria-labelledby="updates-heading">
       <div class="eyebrow"><span></span> 本次更新 · 离线调参</div>
       <h2 id="updates-heading">AI 怎么少做重复试验？</h2>
-      <p class="dek">说清目标，AI 先找经验、少跑重复试验，最后独立完整复核，不自动上机。<a href="#dev-tools">复制日常调参提示词</a></p>
+      <p class="dek">临时任务可以<a href="#modes">排好动作一次做完</a>。开发长期技能时，AI 先找经验、少跑重复试验，最后独立完整复核，不自动上机。<a href="#dev-tools">复制日常调参提示词</a></p>
       <div class="tuning-grid">
         <div class="daily-tools">
           <h3>日常研发的五个变化</h3>
@@ -1385,9 +1497,9 @@ uv run --frozen python scripts/verify_shared_skills.py --machine sim6 --out outp
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
-  <a class="offline" download href="downloads/robot-harness-guide.zip?v=iteration1">下载指南 ZIP</a>
+  <a class="offline" download href="downloads/robot-harness-guide.zip?v=modes1">下载指南 ZIP</a>
   <a href="https://www.sudo.ai/zh">sudo robotics 官网</a>
-  <a href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer" title="Robot Harness 工具源码 · 需项目权限">GitLab 项目仓库</a>
+  <a href="https://git.sudoai.cc/guiliangz/robot-harness/-/tree/main" rel="noreferrer" title="Robot Harness 工具源码 · 需项目权限">GitLab 主分支</a>
   <a href="https://git.sudoai.cc/guiliangz/robot-harness-guide" rel="noreferrer" title="介绍网页源码 · 需 GitLab 项目权限">指南源码</a>
   <a href="#top">回到顶部</a>
   <small class="attribution">GuiliangZ 的项目指南 · 机器人外观参考 <a href="https://www.sudo.ai/zh/blog/sudo-r1">sudo 公开演示</a>，具体配置以目标机为准。</small>
