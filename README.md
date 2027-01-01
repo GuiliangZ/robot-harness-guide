@@ -6,6 +6,7 @@
 
 | 从哪里开始 | 可以做什么 |
 |---|---|
+| [零食与饮料分拣案例](https://guiliangz.github.io/robot-harness-guide/snack-sorting.html) | 阅读完整的开发日程、工时预估和人员分工，或[下载原始 Markdown](downloads/snack-sorting.md) |
 | [AI 协作模板](https://guiliangz.github.io/robot-harness-guide/#prompts) | 复制通用提示词，或选择叠布、电芯入槽、分拣示例，填入任务和合格标准，下载为 TXT |
 | [现场交接](https://guiliangz.github.io/robot-harness-guide/#reset) | 复制重摆物料的协助请求和回复，查看 AI 收到回复后要核实哪些条件 |
 | [调参的五个变化](https://guiliangz.github.io/robot-harness-guide/#updates) | 先找经验、局部快查、按失败试参数、识别重复动作、让两个版本同时工作 |
@@ -54,6 +55,7 @@ AI 协作页汇总 2026 年 12 月 31 日的迭代分支记录。桌面抓取、
 下载并解压后打开 `index.html`。提示词编辑、图解、实验示意和判定示例都在本地运行，页面不收集操作内容，也不与机器人通信。访问项目链接和安装外部依赖需另外具备对应权限与环境。浏览器若限制剪贴板，可手动选中命令复制。
 
 - `index.html` 保存正文、内联图解、实验汇总和复测命令。
+- `snack-sorting.html` 与 `snack-sorting.css` 是分拣案例的阅读页和样式。`downloads/snack-sorting.md` 保留回答原文，案例仅提供排期预估。
 - `style.css` 提供桌面、移动和打印版式。
 - `guide.js` 处理页签、目录、键盘、模板编辑、剪贴板和 TXT 下载。
 - `assets/` 保存品牌素材和原站机器人示意图。
@@ -63,7 +65,7 @@ AI 协作页汇总 2026 年 12 月 31 日的迭代分支记录。桌面抓取、
 
 ```sh
 mkdir -p downloads
-git archive --format=zip --prefix=robot-harness-guide/ --output=downloads/robot-harness-guide.zip HEAD -- index.html style.css guide.js assets README.md .nojekyll
+git archive --format=zip --prefix=robot-harness-guide/ --output=downloads/robot-harness-guide.zip HEAD -- index.html style.css guide.js snack-sorting.html snack-sorting.css downloads/snack-sorting.md assets README.md .nojekyll
 ```
 
 ## 图片与品牌来源

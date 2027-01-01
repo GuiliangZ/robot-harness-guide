@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>零食与饮料分拣 · 技能开发案例 · Robot Harness</title>
+  <meta name="description" content="把零食放进红色篮子，饮料放进蓝色篮子。通过一个假设的开发日程，了解机器人技能开发、仿真、现场测试以及人和 AI 的分工。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://guiliangz.github.io/robot-harness-guide/snack-sorting.html">
+  <meta property="og:title" content="零食与饮料分拣 · Robot Harness 技能开发案例">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://guiliangz.github.io/robot-harness-guide/snack-sorting.html">
+  <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=iteration1">
+  <link rel="stylesheet" href="snack-sorting.css">
+</head>
+<body class="sorting-case" id="top">
+<a class="skip" href="#story">跳到案例正文</a>
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
+    <a class="guide-back" href="index.html#prompts">返回指南</a>
+  </div>
+</header>
+<main class="case-wrap">
+  <div class="case-title">
+    <div class="eyebrow"><span></span>技能开发案例 · 工时预估</div>
+    <h1>零食与饮料分拣</h1>
+  </div>
+  <div class="case-layout">
+    <aside class="case-contents" aria-label="案例目录">
+      <h2>本例目录</h2>
+      <ol>
+        <li><a href="#estimate">预计开发时间</a></li>
+        <li><a href="#workflow">开发流程</a></li>
+        <li><a href="#roles">人和 AI 的分工</a></li>
+        <li><a href="#hands-on">人的投入时间</a></li>
+        <li><a href="#difficulty">难度与工期</a></li>
+      </ol>
+      <a class="case-download" href="downloads/snack-sorting.md" download>下载原文 <span>Markdown</span></a>
+    </aside>
+    <article id="story">
+<p>我拿你说的这个任务，按照我们现在最新的 Robot Harness 框架，给你模拟一下完整的开发体验。</p>
+<p>假设你今天上午 9 点跟我说：</p>
+<blockquote>
+<p>帮我开发一个新技能，把桌面上散放的零食和饮料分别放进两个篮子。零食放红色篮子，饮料放蓝色篮子。物品位置可以随机变化，尽量自己完成开发和验证。</p>
+</blockquote>
+<p>然后整个研发过程大概是这样的。</p>
+<h2 id="estimate">一、预计需要多长时间？</h2>
+<p>假设机器人状态正常，相机已经标定，桌面在机械臂工作范围内，使用常见的包装零食和密封饮料。</p>
+<table class="case-schedule">
+<thead>
+<tr>
+<th scope="col">开发目标</th>
+<th scope="col" style="text-align:right">预计时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一版仿真跑通</td>
+<td style="text-align:right">1–2 小时</td>
+</tr>
+<tr>
+<td>第一次真机完整分拣成功</td>
+<td style="text-align:right">3–6 小时</td>
+</tr>
+<tr>
+<td>可以稳定重复演示</td>
+<td style="text-align:right">1–2 天</td>
+</tr>
+<tr>
+<td>支持更多商品、遮挡、复杂摆放</td>
+<td style="text-align:right">3–7 天</td>
+</tr>
+</tbody>
+</table>
+<p><strong>我会给这个 Demo 预留一个工作日，争取半天内看到第一次完整成功。</strong></p>
+<h2 id="workflow">二、整个开发流程</h2>
+<h3>🕘 09:00–09:15｜你告诉我需求</h3>
+<p>你需要做的事情很简单：</p>
+<ul>
+<li>准备一张桌子。</li>
+<li>准备两个不同颜色的篮子。</li>
+<li>准备几包零食、几瓶饮料。</li>
+<li>告诉我使用哪台机器人。</li>
+<li>告诉我怎样才算完成。</li>
+</ul>
+<p>例如现场是这样：</p>
+<pre><code class="language-text">┌─────────────────────────────┐
+│                             │
+│  🧃 饮料       🍪 饼干       │
+│                             │
+│       🥤 可乐       🍫 巧克力 │
+│                             │
+│  🟥 红色篮子    🟦 蓝色篮子   │
+│                             │
+└─────────────────────────────┘
+              🤖
+            机器人
+</code></pre>
+<p>你把东西摆好，告诉我可以开始了。</p>
+<p><strong>人的参与时间约 15 分钟。</strong></p>
+<hr />
+<h3>🕘 09:15–09:45｜我自己分析现场、查找经验</h3>
+<p>我会自动查找之前开发过的技能。</p>
+<table class="case-reuse">
+<thead>
+<tr>
+<th scope="col">已有能力</th>
+<th scope="col">可以复用的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>桌面抓取</td>
+<td>定位物体、接近、抓取、提起</td>
+</tr>
+<tr>
+<td>药片分拣</td>
+<td>分类、选择目标位置、放置</td>
+</tr>
+<tr>
+<td>易拉罐抓取</td>
+<td>饮料类物体的抓取经验</td>
+</tr>
+<tr>
+<td>零食配送范例</td>
+<td>零食和饮料的识别与匹配流程</td>
+</tr>
+<tr>
+<td>电芯插入</td>
+<td>放置过程中的反馈与结果检查思路</td>
+</tr>
+</tbody>
+</table>
+<p>这些是可以参考的已有能力，具体能复用多少需要核对目标机器人。</p>
+<p>然后我会分析：</p>
+<ul>
+<li>桌子有多高。</li>
+<li>哪些物品可以抓。</li>
+<li>篮子在哪里、是什么颜色。</li>
+<li>机械臂能不能够到。</li>
+<li>哪些抓取路线可能发生碰撞。</li>
+<li>哪种物品应该先抓。</li>
+</ul>
+<p><strong>这个阶段基本不需要你参与。</strong></p>
+<hr />
+<h3>🕙 09:45–10:30｜我自己写策略代码</h3>
+<p>我会把任务拆解成以下流程。</p>
+<pre><code class="language-text">        观察整个桌面
+              ↓
+     识别所有商品和篮子
+              ↓
+      选择最容易抓的商品
+              ↓
+          是什么类别？
+          ↙       ↘
+        零食       饮料
+         ↓          ↓
+       红篮子      蓝篮子
+          ↘       ↙
+           执行抓取
+              ↓
+         确认是否抓住
+              ↓
+         移动到篮子
+              ↓
+          放入并松手
+              ↓
+         检查是否放对
+              ↓
+       重新观察剩余物品
+              ↓
+       全部分拣完成后回位
+</code></pre>
+<p>还会考虑各种异常情况：</p>
+<ul>
+<li>抓空了怎么办？</li>
+<li>饮料滑落了怎么办？</li>
+<li>零食袋变形了怎么办？</li>
+<li>物体被其他商品挡住怎么办？</li>
+<li>篮子位置发生变化怎么办？</li>
+<li>商品放到了篮子外面怎么办？</li>
+</ul>
+<p>这些逻辑由我负责设计。</p>
+<p><strong>你不需要写代码，也不用教我每一步怎么运动。</strong></p>
+<hr />
+<h3>🕥 10:30–11:30｜我自己在仿真里面反复试验</h3>
+<p>这时候，刚刚优化的框架就开始发挥作用了。</p>
+<p>我可以设计多组仿真场景，例如：</p>
+<table class="case-scenarios">
+<thead>
+<tr>
+<th scope="col">仿真场景</th>
+<th scope="col">测试目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>商品随机摆放</td>
+<td>能否正确分拣</td>
+</tr>
+<tr>
+<td>两个篮子交换位置</td>
+<td>是否真的根据颜色判断</td>
+</tr>
+<tr>
+<td>饮料倾斜</td>
+<td>能否重新选择抓取姿态</td>
+</tr>
+<tr>
+<td>零食和饮料靠得很近</td>
+<td>会不会碰倒其他物品</td>
+</tr>
+<tr>
+<td>第一次抓取失败</td>
+<td>能否自动恢复</td>
+</tr>
+<tr>
+<td>商品中途移动</td>
+<td>能否重新定位</td>
+</tr>
+<tr>
+<td>桌面已经清空</td>
+<td>能否正确结束任务</td>
+</tr>
+</tbody>
+</table>
+<p>程序可以自动尝试不同抓取点、抓取顺序、运动路线和放置方式。</p>
+<p>发现失败后，分析原因，修改策略，继续仿真。</p>
+<p><strong>你这时候完全可以去开会、吃饭、做其他工作。</strong></p>
+<p>不过，真实零食袋的变形、饮料重量、反光包装等问题，仍需要真机验证。</p>
+<hr />
+<h3>🕦 11:30–12:30｜第一次真机测试</h3>
+<p>这个阶段需要现场有人配合。</p>
+<p>在获得相应授权、确认机器人就绪、任务空闲、控制权和急停状态正常之后，我会逐步测试。</p>
+<table class="case-trials">
+<thead>
+<tr>
+<th scope="col">测试顺序</th>
+<th scope="col">测试内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>只观察，确认识别结果</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>验证机械臂接近目标</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>单独抓取一瓶饮料</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>将饮料放入蓝色篮子</td>
+</tr>
+<tr>
+<td>第五次</td>
+<td>抓取零食并放入红色篮子</td>
+</tr>
+<tr>
+<td>第六次</td>
+<td>完整执行整桌分拣</td>
+</tr>
+</tbody>
+</table>
+<p>你主要负责现场安全看护，以及必要时重新摆放物料。</p>
+<p>我负责观察机器人反馈、分析失败原因和调整代码。</p>
+<hr />
+<h3>🕐 13:00–15:00｜真机反复优化</h3>
+<p>例如真机测试时发现：</p>
+<blockquote>
+<p>饮料能抓起来，但是零食袋总是滑掉。</p>
+</blockquote>
+<p>我会分析：</p>
+<ul>
+<li>抓取位置是不是不合适。</li>
+<li>是否应该从包装袋边缘抓取。</li>
+<li>提起过程是不是太快。</li>
+<li>是否需要更换抓取姿态。</li>
+</ul>
+<p>然后生成不同候选方案，先在仿真中筛选，再安排真机复测。</p>
+<p>这时候可能会出现这样的对话。</p>
+<p><strong>我：</strong> 机器人已经停稳，刚才饮料全部分拣成功，零食袋抓取失败。请把零食重新放回桌面，摆好后离开机械臂工作区域。</p>
+<p><strong>你：</strong> 摆好了。</p>
+<p><strong>我：</strong> 收到，我会重新检查现场和设备状态，继续验证修改后的方案。</p>
+<p>你不需要自己研究机器人为什么抓不起来。</p>
+<hr />
+<h3>🕒 15:00–16:00｜稳定性验收和交付</h3>
+<p>我会安排不同摆放方式进行测试。</p>
+<p>例如可以约定以下验收标准：</p>
+<ul>
+<li>零食全部进入红色篮子。</li>
+<li>饮料全部进入蓝色篮子。</li>
+<li>交换篮子位置后仍然正确。</li>
+<li>商品没有破损。</li>
+<li>没有掉落到桌面或地面。</li>
+<li>连续多轮独立完成。</li>
+<li>完成后机器人安全回位。</li>
+</ul>
+<p>最后生成：</p>
+<ul>
+<li>可复用的技能代码。</li>
+<li>精简部署包。</li>
+<li>操作说明。</li>
+<li>仿真和真机测试报告。</li>
+<li>失败案例及恢复经验。</li>
+</ul>
+<p>下次再开发类似技能，就可以直接复用这些成果。</p>
+<h2 id="roles">三、整个过程中，人到底需要做什么？</h2>
+<p>这是我认为你最关心的部分。</p>
+<table class="case-roles">
+<thead>
+<tr>
+<th scope="col">工作内容</th>
+<th scope="col" style="text-align:center">AI</th>
+<th scope="col" style="text-align:center">人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出任务目标</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>确定验收标准</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>准备桌子、商品和篮子</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>分析现场环境</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>查找已有技能</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>设计解决方案</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>编写代码</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>仿真测试</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>调整参数</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>分析失败原因</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>生成新的解决方案</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>真机测试授权</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>真机控制与数据分析</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>现场安全看护</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>必要时重新摆放物料</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>自动判断任务结果</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>最终效果确认</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>打包和积累经验</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="hands-on">四、预计你需要投入多少时间？</h2>
+<p>假设整个开发花费 6 小时。</p>
+<table class="case-time">
+<thead>
+<tr>
+<th scope="col">人的工作</th>
+<th scope="col" style="text-align:right">预计主动操作时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述需求</td>
+<td style="text-align:right">5 分钟</td>
+</tr>
+<tr>
+<td>准备现场</td>
+<td style="text-align:right">10–15 分钟</td>
+</tr>
+<tr>
+<td>确认第一次真机测试</td>
+<td style="text-align:right">5 分钟</td>
+</tr>
+<tr>
+<td>中途协助重新摆放物料</td>
+<td style="text-align:right">10–25 分钟</td>
+</tr>
+<tr>
+<td>最终验收</td>
+<td style="text-align:right">10 分钟</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>40–60 分钟</strong></td>
+</tr>
+</tbody>
+</table>
+<p>此外，真机调试阶段还需要安排现场安全看护，预计预留 1–3 小时，可以由现场同事承担。主动操作时间和看护时间会有重叠。</p>
+<h2 id="difficulty">五、什么情况下会特别快，什么情况下会特别慢？</h2>
+<table class="case-difficulty">
+<thead>
+<tr>
+<th scope="col">任务难度</th>
+<th scope="col">场景</th>
+<th scope="col" style="text-align:right">预计开发时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⭐</td>
+<td>固定位置的纸盒零食、罐装饮料、固定篮子</td>
+<td style="text-align:right">1–3 小时</td>
+</tr>
+<tr>
+<td>⭐⭐</td>
+<td>商品随机摆放，篮子颜色固定</td>
+<td style="text-align:right">3–6 小时</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>多种商品，篮子位置随机变化</td>
+<td style="text-align:right">1–2 天</td>
+</tr>
+<tr>
+<td>⭐⭐⭐⭐</td>
+<td>软包装、透明瓶、反光商品、相互遮挡</td>
+<td style="text-align:right">3–7 天</td>
+</tr>
+<tr>
+<td>⭐⭐⭐⭐⭐</td>
+<td>任意陌生商品、严重堆叠、复杂环境</td>
+<td style="text-align:right">1–3 周甚至更久</td>
+</tr>
+</tbody>
+</table>
+<p>以上都是工程排期预估。手册中已有桌面抓取和分拣分别 12/12 通过的离线记录，但还没有这个完整零食饮料分拣任务的真机开发计时，因此不能当作交付承诺。</p>
+<hr />
+<p><strong>按照我对最新框架的判断，你这个任务属于非常适合用 Code as Policies 开发的技能。</strong></p>
+<p>我会建议第一版先准备两瓶饮料、两包容易抓取的零食和两个大口彩色篮子，争取当天完成演示。</p>
+<p>未来理想的研发体验就是：</p>
+<p><strong>你上午把东西摆好，告诉我想实现什么，然后去做自己的事情。下午回来，我给你演示机器人如何自动把零食和饮料分类放好。</strong></p>
+    </article>
+  </div>
+</main>
+<footer class="case-wrap case-footer">
+  <a href="index.html#prompts">AI 协作模板</a>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+</body>
+</html>
