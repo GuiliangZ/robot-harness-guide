@@ -46,9 +46,9 @@ window.addEventListener('resize', currentSection);
 const output = one('#flow-output');
 const flowText = [
   [output.querySelector('h3').textContent, output.querySelector('p').textContent],
-  ['02 · 离线模拟正常和异常场景', '用 sim 验证单次动作，再用 regress 组合场景、保护档和种子。记录哪些问题能在仿真里复现，哪些需要在真机上核实。'],
+  ['02 · 离线模拟正常和异常场景', '先重现失败，再改策略、加难例。支持 autodev 的开发分支可自动检查模拟结果，解压草稿后用原用例和新样本复测。'],
   ['03 · 复杂轨迹可用手拖示教', '绕障和贴边路径难以用文字说明时，可以按本机手册记录示范、关键点和观测。常规任务可跳过，再用离线回放复核动作。'],
-  ['04 · 核对本机和工位后再分步验证', '先核对设备健康、占用、急停、传感器与工位标定。根据现场授权逐步核验实物结果和停止证据。仿真专用技能无法直接上机。'],
+  ['04 · 核对本机和工位后再分步验证', '核对设备状态、任务、控制权、急停、标定和授权。需要重摆物料时，确认停稳和现场安全后，请现场人员协助。重新核对清场与运行条件，不能凭回复启动。'],
   ['05 · 交付同一份程序，分别复核工位', 'verify 测试临时安装的技能包，audit 按版本核对结果。工位测量表留在本机。换台或换桌后，重新核对档案、两臂测量范围和现场条件。']
 ];
 const v3Output = one('#v3-flow-output');
@@ -239,6 +239,104 @@ bindGroup('[data-step]', index => {
   one('#step-counter').textContent = formatStep(index);
 });
 
+// The prompt stays in memory and never enters the page URL or a network request.
+const brief = one('#prompt-text');
+const fields = {
+  station: one('#prompt-station'),
+  task: one('#prompt-task'),
+  criteria: one('#prompt-criteria')
+};
+const examples = {
+  general: ['', ''],
+  cloth: ['把桌上方布的四个角向内折，再推到指定区域', '四角都收好，推送后布包不散开，整包进入目标区域'],
+  cell: ['逐颗夹取电芯并插入盒内的指定槽位', '每颗电芯都按规定方向落座，没有卡住或滑脱。只完成插入动作不算通过'],
+  sort: ['把桌上的物品按类别放进对应的分拣槽', '逐件核对目标、实际抓持与松手，物品最终在正确的槽位内，没有错分或遗漏']
+};
+const drafts = new Map(Object.entries(examples));
+let activeExample = 'general';
+const presetButtons = all('[data-example]');
+const defaultIntro = one('#prompt-intro').textContent;
+const resetTemplates = {
+  general: ['恢复起始摆放', '恢复物料的位置和朝向'],
+  cloth: ['从平铺的方布开始', '铺好方布，对齐起始位置和方向'],
+  cell: ['从入槽前的状态开始', '恢复电芯和盒子的起始摆放'],
+  sort: ['从物品尚未分拣的状态开始', '恢复待分拣物品和分拣槽的初始摆放']
+};
+const replyTemplate = one('#reset-response').textContent;
+function updateHandoff(station, name) {
+  const [reason, instruction] = resetTemplates[activeExample];
+  const where = '【' + (station || '台号／工位') + '】';
+  one('#reset-name').textContent = name + ' · 按实际情况填写';
+  one('#reset-request').textContent = where + '下一轮需要' + reason +
+    '。请先按现场规程确认设备停稳、可以安全接近，再按参考图' + instruction +
+    '。若仍有夹持、卡料或安全状态不明，请勿靠近，立即报告。请告知摆放情况和人员是否已退出工作区。';
+  one('#reset-response').textContent = where + replyTemplate.slice(replyTemplate.indexOf('】') + 1);
+  all('.exchange [data-copy-target]').forEach(btn => btn.dispatchEvent(new Event('contentchange')));
+}
+function promptText() {
+  return all('#prompt-text p:not([hidden])').map(p => p.textContent).join('\n\n');
+}
+function renderPrompt() {
+  const [station, task, criteria] = Object.values(fields).map(f => f.value.trim());
+  const fieldWork = one('[name=scope]:checked').value === 'field';
+  const sentences = [];
+  if (station || task || criteria) {
+    const sentence = text => /[。！？.!?]$/.test(text) ? text : text + '。';
+    sentences.push('请接手这个机器人技能的研发。' + (station ? '目标台号或工位为' + sentence(station) : '沿用已确认的台号。'));
+    sentences.push(task ? '任务是' + sentence(task) : '沿用项目中已确认的任务目标。');
+    sentences.push(criteria ? '验收时请确认' + sentence(criteria) : '沿用项目中已确认的验收标准。');
+  }
+  one('#prompt-intro').textContent = sentences.join('\n') || defaultIntro;
+  one('#scope-offline').hidden = fieldWork;
+  one('#scope-field').hidden = one('#scope-material').hidden = !fieldWork;
+  const template = presetButtons.find(button => button.dataset.example === activeExample);
+  const name = activeExample === 'general' && sentences.length ? '自定义' : template.textContent;
+  one('#prompt-name').textContent = name + '提示词';
+  updateHandoff(station, name);
+  one('#copy-prompt').dispatchEvent(new Event('contentchange'));
+  one('#clear-prompt').disabled = !Object.values(fields).some(f => f.value) &&
+    fieldWork && activeExample === 'general' &&
+    [...drafts].every(([key, values]) => values.every((s, i) => s === examples[key][i]));
+}
+function stashDraft() {
+  drafts.set(activeExample, [fields.task.value, fields.criteria.value]);
+}
+const chooseExample = bindGroup('[data-example]', index => {
+  stashDraft();
+  activeExample = presetButtons[index].dataset.example;
+  [fields.task.value, fields.criteria.value] = drafts.get(activeExample);
+  renderPrompt();
+});
+Object.values(fields).forEach(f => f.addEventListener('input', renderPrompt));
+all('[name=scope]').forEach(radio => radio.addEventListener('change', renderPrompt));
+one('#clear-prompt').addEventListener('click', () => {
+  fields.station.value = fields.task.value = fields.criteria.value = '';
+  for (const [key, values] of Object.entries(examples)) drafts.set(key, values);
+  activeExample = 'general';
+  one('[name=scope][value=field]').checked = true;
+  chooseExample(0);
+  if (one('#prompt-fields').offsetHeight) fields.station.focus({preventScroll:true});
+  else one('#edit-brief').focus({preventScroll:true});
+});
+const editBrief = one('#edit-brief');
+editBrief.addEventListener('click', () => {
+  const open = editBrief.getAttribute('aria-expanded') !== 'true';
+  editBrief.setAttribute('aria-expanded', String(open));
+  editBrief.textContent = open ? '收起填写区' : '填写或修改任务';
+});
+one('#save-prompt').addEventListener('click', () => {
+  const file = new Blob([promptText() + '\n'], {type:'text/plain;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'robot-harness-' + activeExample + '.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+window.addEventListener('pageshow', renderPrompt);
+renderPrompt();
+
 function selectSnippet(paragraph) {
   const range = document.createRange();
   range.selectNodeContents(paragraph);
@@ -255,38 +353,50 @@ all('.snippet').forEach(snippet => {
   const heading = snippet.closest('article').querySelector('h3').textContent;
   const label = paragraph.textContent.length <= 14 ? paragraph.textContent : heading;
   button.setAttribute('aria-label', '复制示例 · ' + label);
+  snippet.appendChild(button);
+  bindCopy(button, paragraph, snippet);
+});
+all('[data-copy-target]').forEach(button => {
+  bindCopy(button, document.getElementById(button.dataset.copyTarget), button);
+});
+function bindCopy(button, paragraph, changeTarget) {
+  const originalText = button.querySelector('span').textContent;
+  const read = paragraph === brief ? promptText : () => paragraph.textContent;
+  let sequence = 0;
   let reset;
   function restoreCopy() {
+    sequence++;
     clearTimeout(reset);
     button.classList.remove('copied');
     button.querySelector('use').setAttribute('href', '#i-copy');
-    button.querySelector('span').textContent = '复制';
+    button.querySelector('span').textContent = originalText;
   }
-  snippet.addEventListener('contentchange', restoreCopy);
+  changeTarget.addEventListener('contentchange', restoreCopy);
   button.addEventListener('click', async () => {
-    const text = paragraph.textContent;
+    const text = read();
+    const run = ++sequence;
     let copied = false;
     try {
       await navigator.clipboard.writeText(text);
       copied = true;
     } catch {
+      if (sequence !== run || read() !== text) return;
       selectSnippet(paragraph);
       try { copied = document.execCommand('copy'); } catch { copied = false; }
       if (copied) window.getSelection().removeAllRanges();
     }
-    if (paragraph.textContent !== text) return;
+    if (sequence !== run || read() !== text) return;
     button.classList.toggle('copied', copied);
     button.querySelector('use').setAttribute('href', copied ? '#i-check' : '#i-copy');
     button.querySelector('span').textContent = copied ? '已复制' : '请手动复制';
-    one('#notice').textContent = copied ? '示例已复制' : '文字已选中，请手动复制';
+    one('#notice').textContent = copied ? originalText + '完成' : '文字已选中，请手动复制';
     clearTimeout(reset);
     reset = setTimeout(() => {
       restoreCopy();
       one('#notice').textContent = '';
     }, 2200);
   });
-  snippet.appendChild(button);
-});
+}
 
 // 离线包已经在本地，下载按钮只在网站上显示。
 if (location.protocol === 'file:') document.querySelector('.footer .offline')?.remove();
