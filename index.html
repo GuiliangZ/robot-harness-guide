@@ -15,8 +15,8 @@
   <meta property="og:image:alt" content="参考 sudo 双臂移动机器人外观生成的 AI 示意图">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/sudo-symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=collab1">
-  <script src="guide.js?v=collab1" defer></script>
+  <link rel="stylesheet" href="style.css?v=collab2">
+  <script src="guide.js?v=collab2" defer></script>
   <noscript><style>.prompt-editor,.prompt-bottom,[data-copy-target]{display:none!important}.prompt-workspace{display:block!important}.terminal article[hidden]{display:block}.terminal article{min-height:0}.walkthrough{display:block}.step-tabs,.flow,#menu,.hint,#step-counter,.profile-select,.version-tabs{display:none}.profiles{display:block}.profile-data article[hidden],.version-panel[hidden]{display:block}.reuse-menu,.bench-steps,.sim-select,.decision-inputs{display:none!important}.reuse-panels article[hidden]{display:block}.reuse{display:block!important}.reuse-panels article+article{margin-top:1.5rem}#nav{display:none}</style></noscript>
 </head>
 <body id="top">
@@ -504,6 +504,7 @@
             <label><input type="radio" name="scope" value="field" checked>按已有授权推进</label>
             <label><input type="radio" name="scope" value="offline">仅离线研发</label>
           </fieldset>
+          <label class="short-choice"><input type="checkbox" id="short-prompt">精简为一段话</label>
         </div>
         <article class="prompt-preview">
           <div class="prompt-bar">
@@ -511,6 +512,7 @@
             <button type="button" id="copy-prompt" data-copy-target="prompt-text"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制提示词</span></button>
           </div>
           <div id="prompt-text" role="region" tabindex="0" aria-label="可复制的完整提示词">
+            <p id="short-text" hidden></p>
             <p id="prompt-intro">请接手当前项目的机器人技能研发，沿用已确认的台号、任务和验收标准。</p>
             <p>先查本机档案和历史记录，核对目标锁。你负责拆任务、选方案、写代码、跑仿真。失败先查录包和画面，复现后修正。用独立证据验收，保留原标准和安全保护。通过后打包解压，用原用例和新增难例从头复测。</p>
             <p id="scope-offline" hidden>本轮只做离线研发，不连接、部署或操作真机。</p>
@@ -577,11 +579,11 @@
       <p class="dek">P0 先确认核心动作是否达标、失败能否重现。P1 减少重复判断。P2 让不同设备的实验安排更顺畅。以下按研发优先级排列，各台实机的能力要看本机版本和验证记录。</p>
       <dl class="update-list">
         <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>自动验收<span class="priority">P0</span></dt><dd>把“做好了”变成可以检查的条件。分拣时要看物体是否真的被夹起、释放，最后是否在指定槽位。</dd></div>
-        <div><dt><svg aria-hidden="true"><use href="#i-replay"/></svg>失败复现<span class="priority">P0</span></dt><dd>从录包找出失败条件。初始状态和场景数据足够时，在仿真中复现，补成回归用例。只有动作回放时，不能认定故障已复现。</dd></div>
-        <div><dt><svg aria-hidden="true"><use href="#i-view"/></svg>视觉检查<span class="priority">P1</span></dt><dd>对照动作前后的画面和读数。先分清目标没进入视野、识别失败和抓取失败，避免一出错就让人重新摆放。</dd></div>
-        <div><dt><svg aria-hidden="true"><use href="#i-measure"/></svg>标定与环境检查<span class="priority">P1</span></dt><dd>根据本机测量拟合标定参数，检查桌面、夹具和视野是否变化。旧标定失效就暂停相关步骤，列出缺失的测量。</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-replay"/></svg>失败复现<span class="priority">P0</span></dt><dd>从录包提取初始场景，在仿真中重跑，比较失败信号。桌面抓取已重现夹空。缺少初态就标出缺口，不用动作回放代替复现。</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-view"/></svg>视觉检查<span class="priority">P1</span></dt><dd>先分清目标没进视野、识别失败和抓取失败。定位和跟踪做过离线测试，现场遮挡或反光仍要看实际画面。</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-measure"/></svg>标定与环境检查<span class="priority">P1</span></dt><dd>标定拟合已在离线数据上验证。换桌、换夹具或移动相机后，仍要用当前工位的测量复核，缺数据就说明缺哪项。</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#i-book"/></svg>历史经验复用<span class="priority">P1</span></dt><dd>历史经验可帮助 AI 决定先试哪个方案。换物体、版本或工位仍要复测，旧记录只作参考。</dd></div>
-        <div><dt><svg aria-hidden="true"><use href="#i-flow"/></svg>多机实验调度<span class="priority">P2</span></dt><dd>按机器能力和占用安排实验，等待复位时继续别的离线任务。每台真机单独锁定、预检和验收。这里没有多机无人运行的实测结论。</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-flow"/></svg>多机实验调度<span class="priority">P2</span></dt><dd>开发机能按不同的仿真档案并行复测，合并重复问题。真机仍按台分别锁定、预检和验收，尚未验证无人多机运行。</dd></div>
       </dl>
       <details class="tool-index auto-details" id="dev-tools">
         <summary>新版开发工具怎么配合？</summary>
@@ -590,6 +592,7 @@
           <li><code>experience</code><span>检索已验证的经验。只有技能、仿真档案、运行库、种子等条件匹配时，历史参数才会影响候选排序。</span></li>
           <li><code>tune</code><span>先快速比较局部改动，例如特定版本的叠布推送、电芯入槽和右侧松手。选中的方案要从头完整复核。</span></li>
           <li><code>autodev</code><span>测试原版，尝试允许的参数修正，核对模拟终态。通过后解压草稿，重跑原场景并加入新样本。</span></li>
+          <li><code>autopsy</code><span>分别记录轮间摆料与运行中人工帮助。通用分步技能有完整初态时，可指定可信的本地技能离线复测一次。实机录包格式只用构造数据做过检查。</span></li>
           <li><code>pipeline</code><span>让旧版的模拟运行和新版验证并行，分别记录版本和结果。运行固定版本需要单独发起，不自动上机。</span></li>
         </ul>
         <article class="mini-command">
@@ -621,6 +624,15 @@
           </table>
         </div>
         <aside class="review-example"><h3>一次不需要人调参的修复</h3><p>另一次实验故意把抓取高度设错，最初 6 次全部失败。工具从预设候选里选回模板高度，解包后原有 6 个样本和新增 6 个样本都通过了。</p></aside>
+        <details class="tool-index auto-details" id="profile-results">
+          <summary>同一份代码换三种仿真档案，结果如何？</summary>
+          <p>这是另一批离线对照。用相同代码分别复测桌面抓取和药片分拣。三份档案各自锁定，两项技能各跑 12 个解包用例，每档 24 个，合计 72 / 72 通过。原会话的目标锁没有变化。</p>
+          <p>这组数字只说明开发机能安排多份仿真对照。没有连接真实设备，也没有执行物料复位。换到真实工位需另做验证。</p>
+          <article class="mini-command">
+            <h3>让 AI 安排多档案对照</h3>
+            <div class="snippet"><p>请用同一份代码，按我已指定的仿真档案做离线对照。支持时用 autodev 的 --also-profile，给各档案分配独立会话，共享并行预算，保持原目标锁。每个档案分别验收，合并相同的问题，一次汇报哪些通过、哪些失败、哪些缺证据。不要连接真机。</p></div>
+          </article>
+        </details>
         <details class="tool-index auto-details" id="tune-results">
           <summary>改一次参数，要等多久才能看到结果？</summary>
           <p>另一组开发机实验比较了 20 组预设参数，共 58 个不同倍率。下面是整批仿真和独立复核用时，不包含 AI 写代码、部署和真实动作。</p>
@@ -1331,7 +1343,7 @@ uv run --frozen python scripts/verify_shared_skills.py --machine sim6 --out outp
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/sudo.svg" alt="sudo" width="84" height="24"><span>Robot Harness</span></a>
-  <a class="offline" download href="downloads/robot-harness-guide.zip?v=collab1">下载指南 ZIP</a>
+  <a class="offline" download href="downloads/robot-harness-guide.zip?v=collab2">下载指南 ZIP</a>
   <a href="https://www.sudo.ai/zh">sudo robotics 官网</a>
   <a href="https://git.sudoai.cc/guiliangz/robot-harness" rel="noreferrer" title="Robot Harness 工具源码 · 需项目权限">GitLab 项目仓库</a>
   <a href="https://git.sudoai.cc/guiliangz/robot-harness-guide" rel="noreferrer" title="介绍网页源码 · 需 GitLab 项目权限">指南源码</a>

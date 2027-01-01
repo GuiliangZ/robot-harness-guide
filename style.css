@@ -1017,3 +1017,8 @@ nav{gap:clamp(1rem,1.75vw,2.05rem)}
   .reset-rule li {padding-top:.9rem}
   #reset .handoff {margin-top:2rem}
 }
+.short-choice {display:flex;align-items:center;gap:.5rem;width:fit-content;min-height:2.5rem;margin-top:.95rem;font-size:.96rem;color:var(--slate);cursor:pointer}
+.short-choice input {width:1.03rem;height:1.03rem;margin:0;accent-color:var(--blue);cursor:pointer}
+.prompt-preview:has(#short-text:not([hidden])) {align-self:start}
+#prompt-text p:first-child:not([hidden]),#prompt-text #prompt-intro {margin-top:0}
+@media(max-width:54rem) { .short-choice {margin-top:.24rem;min-height:2rem} }

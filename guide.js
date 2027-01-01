@@ -264,7 +264,8 @@ const resetTemplates = {
 };
 const replyTemplate = one('#reset-response').textContent;
 function updateHandoff(station, name) {
-  const [reason, instruction] = resetTemplates[activeExample];
+  const kind = fields.task.value.trim() === examples[activeExample][0] ? activeExample : 'general';
+  const [reason, instruction] = resetTemplates[kind];
   const where = '【' + (station || '台号／工位') + '】';
   one('#reset-name').textContent = name + ' · 按实际情况填写';
   one('#reset-request').textContent = where + '下一轮需要' + reason +
@@ -287,15 +288,23 @@ function renderPrompt() {
     sentences.push(criteria ? '验收时请确认' + sentence(criteria) : '沿用项目中已确认的验收标准。');
   }
   one('#prompt-intro').textContent = sentences.join('\n') || defaultIntro;
-  one('#scope-offline').hidden = fieldWork;
-  one('#scope-field').hidden = one('#scope-material').hidden = !fieldWork;
+  const short = one('#short-prompt').checked;
+  const scope = fieldWork
+    ? '先离线。真机仅在已有明确授权和本机预检、清场通过后分步验证。轮间摆料优先用已验证、获准的快捷方法，没有现成办法、试过没成或耗时大，先确认停稳和安全，再请人协助，别专门开发。复位后重新核验，不能凭回复复跑。异常立即按规程停机，停稳不明或失联立即通知现场人员按规程拍实体急停。'
+    : '本轮只做离线研发，不连接、部署或操作真机。';
+  one('#short-text').textContent = one('#prompt-intro').textContent.replaceAll('\n', ' ') +
+    '请自主查档、锁定目标、开发和复测，用独立证据验收，不降低标准或放宽保护。' + scope +
+    '能自己解决的直接做，确需人时集中说明原因和最少要做的事。分别汇报仿真、实机、人工协助和未验证项。';
+  all('#prompt-text p').forEach(p => { p.hidden = p.id === 'short-text' ? !short : short; });
+  one('#scope-offline').hidden = short || fieldWork;
+  one('#scope-field').hidden = one('#scope-material').hidden = short || !fieldWork;
   const template = presetButtons.find(button => button.dataset.example === activeExample);
   const name = activeExample === 'general' && sentences.length ? '自定义' : template.textContent;
-  one('#prompt-name').textContent = name + '提示词';
+  one('#prompt-name').textContent = name + (short ? '精简版' : '提示词');
   updateHandoff(station, name);
   one('#copy-prompt').dispatchEvent(new Event('contentchange'));
   one('#clear-prompt').disabled = !Object.values(fields).some(f => f.value) &&
-    fieldWork && activeExample === 'general' &&
+    !short && fieldWork && activeExample === 'general' &&
     [...drafts].every(([key, values]) => values.every((s, i) => s === examples[key][i]));
 }
 function stashDraft() {
@@ -308,12 +317,13 @@ const chooseExample = bindGroup('[data-example]', index => {
   renderPrompt();
 });
 Object.values(fields).forEach(f => f.addEventListener('input', renderPrompt));
-all('[name=scope]').forEach(radio => radio.addEventListener('change', renderPrompt));
+all('[name=scope], #short-prompt').forEach(radio => radio.addEventListener('change', renderPrompt));
 one('#clear-prompt').addEventListener('click', () => {
   fields.station.value = fields.task.value = fields.criteria.value = '';
   for (const [key, values] of Object.entries(examples)) drafts.set(key, values);
   activeExample = 'general';
   one('[name=scope][value=field]').checked = true;
+  one('#short-prompt').checked = false;
   chooseExample(0);
   if (one('#prompt-fields').offsetHeight) fields.station.focus({preventScroll:true});
   else one('#edit-brief').focus({preventScroll:true});
